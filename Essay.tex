@@ -1,0 +1,163 @@
+% This is a "bare-bones" thesis template file.  For examples of how to
+% use a few more LaTeX features, look in the 'sample' folder.  Read
+% the User Guide for documentation of the 'fsuthesis' class features.
+
+\documentclass[11pt,expanded,copyright]{fsuthesis}
+
+% Additional packages may be loaded here.
+\usepackage{amsfonts,amsmath,amsthm,amssymb,times}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{upgreek}
+\usepackage{enumerate}
+\usepackage{color}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{rotating}
+\usepackage{makeidx}
+\usepackage{float}
+\usepackage[all]{xypic}
+\usepackage[hidelinks]{hyperref}
+\usepackage{listings}
+
+\def\ds{\displaystyle}
+
+\newtheorem{theorem}{THEOREM}[section]
+\newtheorem{lemma}{LEMMA} [section]
+\newtheorem{definition}{DEFINITION}[section]
+\newtheorem{corollary}{COROLLARY}[section]
+\newtheorem{problem}[theorem]{PROBLEM}
+\newtheorem{remark}{REMARK}[section]
+\newtheorem{property}{PROPERTY}[section]
+\newtheorem{algorithm}{Algorithm}[section]
+\newtheorem{proposition}{PROPOSITION}[section]
+\newtheorem{notation}{NOTATION}[section]
+\newtheorem{example}{Example}[section]
+\hyphenation{mul-ti-va-riate} \hyphenation{con-fi-gu-ra-tion}
+\hyphenation{pro-ba-bi-li-ty} \hyphenation{re-pe-ti-tion}
+\hyphenation{a-na-ly-sis} \hyphenation{ma-ni-fold}
+\hyphenation{e-xam-ple} \hyphenation{pro-ducts}
+\hyphenation{a-xi-al} \hyphenation{a-no-ther}
+\hyphenation{ne-ce-ssa-ri-ly}\hyphenation{ca-me-ra}
+\hyphenation{cor-res-pon-ding} \hyphenation{vi-sua-lize}
+\hyphenation{re-fe-ren-ces} \theoremstyle{definition}
+\newcommand{\bfalpha}{{\pmb \alpha}}
+\newcommand{\bfbeta}{{\pmb \beta}}
+\newcommand{\bfdelta}{{\pmb \delta}}
+\newcommand{\bfell}{{\pmb \ell}}
+\newcommand{\bfvailon}{{\pmb ilon}}
+\newcommand{\bfgamma}{{\pmb \gamma}}%{\mbox{\boldmath $\gamma$}}
+\newcommand{\bfmu}{{\pmb \mu}}%{\mbox{\boldmath $\mu$}}
+\newcommand{\bfnu}{{\pmb \nu}}
+\newcommand{\bfpi}{{\pmb \pi}}
+\newcommand{\bfPhi}{{\pmb \Phi}}
+\newcommand{\bfTheta}{{\pmb \Theta}}%{\mbox{\boldmath $\Theta$}}
+\newcommand{\bftheta}{{\pmb \theta}}%{\mbox{\boldmath $\theta$}}
+\newcommand{\bfOmega}{{\pmb \Omega}}%{\mbox{\boldmath $\Omega$}}
+\newcommand{\bfxi}{{\pmb \xi}}%{{\pmb \xi}}
+\newcommand{\bfzeta}{{\pmb \zeta}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\kmax}{kmax}
+\DeclareUnicodeCharacter{2009}{\,}
+
+% Do NOT use 'geometry' or 'setspace' packages! They will
+% mess up the spacing provided by 'fsuthesis'.
+
+\title{Essay: A Tree Space Application to Language Ancestry and Prospects for Future Research }
+\author{Garett Ordway}
+\college{College of Arts and Sciences}
+\department{Department of Statistics} % Delete if no department
+\manuscripttype{Dissertation}                % [Thesis, Dissertation, Treatise]
+\degree{Doctor of Philosophy}
+\degreeyear{2025}
+\defensedate{19 May 2025}
+
+%\subject{My Topic}
+%\keywords{keyterm1; keyterm2; keyterm3; ...}
+
+\committeeperson{Victor Patrangenaru}{Professor Directing Dissertation}
+\committeeperson{Petru Andrei}{University Representative}
+\committeeperson{Robert Paige}{Committee Member}
+\committeeperson{Adrian Barbu}{Committee Member}
+\committeeperson{Yiyuan She}{Committee Member}
+
+\clubpenalty=9999
+\widowpenalty=9999
+
+\begin{document}
+
+\frontmatter
+\maketitle
+\makecommitteepage
+
+%\begin{dedication}
+%\end{dedication}
+
+\begin{acknowledgments}
+I would like to thank Dr. Vic Patrangenaru for his exceptional patience and direction during this process. He willingly worked with my timeline and genuinely cared and showed concern for my and my family's well-being. I am deeply indebted to my wife, Carrie, for always encouraging me as I pursued this degree. She consistently supported me during times of intense travel over the past few years. I owe much to my colleagues, the math faculty, at Pensacola Christian College for listening to my babblings as I learned to explain things more clearly. Finally, I must thank Dr. Chen Shen, Dr. Roland Moore, and Mr. Adam Dixon for their contributions through prior work with Dr. Patrangenaru which greatly aided my own research.
+
+\end{acknowledgments}
+
+
+\tableofcontents
+%\listoftables
+\listoffigures
+%\listofmusex
+
+%\begin{listofsymbols}
+%\end{listofsymbols}
+
+
+%\begin{listofabbrevs}
+%\end{listofabbrevs}
+
+\begin{abstract}
+Phylogenetic analyses can play a role in traceable ancestry. Two types of analyses using $\mathcal{T}_3$, the 3-spider, are conducted related to language ancestry and SARS-Cov-2 origins. Since communication plays a vital role in human interaction, studying language is a worthwhile task and more recently has become quantitative in nature with developments of fields like quantitative comparative linguistics and lexicostatistics. With respect to the author's own language, the ancestry of the English language is of the primary interest. The Indo-European Tree traces many modern languages back to the Proto-Indo-European root. Swadesh's cognates played a large role in developing that historical perspective where some of the primary branches are Germanic, Celtic, Italic, and Balto-Slavic. This paper will introduce use of inference on open books where the simplest singular space is the 3-spider - a union $\mathcal{T}_3$ of three rays with their endpoints glued at a point 0 -  which can represent these tree spaces for language clustering. Some initial results have found both non-sticky and sticky means of the 3-spider. If the mean exhibits non-sticky properties, then one language may come from a different ancestor than the other two. If the mean is considered sticky, then the languages may share a common ancestor or all three have distinct ancestry. As SARS-Cov-2 lingers as a worldwide disease, it continues to evolve. From the original strain, multiple variants have appeared and dominated the discourse for a time. One can analyze the phylogeny of RNA viruses and their mutations using tree spaces. Three-leaf trees, called 3-spiders can provide analyses of similar (or different) strains. Sampling sequences and computing distances will give perspectives on the evolution of the virus through intrinsic means on tree spaces based on previous works. The primary focus of the analysis is to see the distinction between early strains of SARS-Cov-2 in Wuhan and SARS-like viruses in bat species by comparing the mean stem (root) length. An additional analysis is performed using $\mathcal{T}_4$ on SARS-Cov-2 variants. To conduct this, a new representation is introduced, the Projective Excavated Dodecahedron (PED). Sample phylogenetic trees are built by taking samples from 4 main variant lines. The trees result in coordinate points on the new PED. A distance measure between points is constructed on the PED. The mean of these trees is found.
+
+\end{abstract}
+
+\mainmatter
+
+\input 1-Overview
+\input 2-Preliminaries
+\input 3-Data_Analysis_Tree_spaces
+\input 4-App_Lang_Ancestry
+\input 5-SARS-Cov-2_stems
+\input 6-new_t4
+\input 7-Conclusion
+
+\appendix
+\input code_langapp
+\input Grant_ack
+
+
+
+
+% You have your choice of bibliography sections, either
+% hand-crafted or BibTeX.
+
+% This is the "hand-crafted" bibliography/references section:
+%\begin{references}
+%Mybib, Sample. \textit{An Example of a Bibliographic Entry
+% Created Manually}. Tallahassee, Florida: Fornish and Frak, 2010.
+
+%Smith, Marigold. \textit{Lots and Lots of Bibliographic Entries
+% and How to Display Them}. Tallahassee, Florida: Gibson and Goulash, 2010.
+%\end{references}
+
+% Or use the BibTeX bibliography/references section below.  View the
+% file 'myrefs.bib' to get a feel for what these entries may look
+% like.  See the document in the 'sample' folder for more citation and
+% BibTeX examples.
+
+\bibliographystyle{plain}
+\bibliography{myreferences_chen_03_11}
+
+\begin{biosketch}
+The author was born in Pensacola, Florida, in 1991. After receiving a Bachelor of Science in Humanities: Applied Science from Maranatha Baptist University in 2013, he continued his education in the Master of Science in Statistics program at the University of Nebraska-Lincoln terminating in 2015. He then began teaching in the Natural Science Department at Pensacola Christian College. In Fall 2020, he started work toward his Doctor of Philosophy degree at Florida State University and passed the qualifying exam in August 2022. For language analysis, he has a poster presentation at the Data Science Week 2023 at Ball State University and an arXiv pre-print paper. For Sars-COV-2 analysis, he has a conference talk at the AISC conference at UNC-Greensboro and an arXiv pre-print paper. Finally, for $\mathcal{T}_4$, he has a poster submission and paper in the works. His primary interests include sports, education, and his family.
+\end{biosketch}
+
+\end{document}

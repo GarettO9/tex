@@ -1,0 +1,198 @@
+\chapter{Applications to Language Ancestry}
+\section{Data Collection}
+\subsection{Description of Word Data}
+Of the varieties of cognate lists for language ancestry, one of the original lists developed by Morris Swadesh contains 207 words \cite{Swadesh:1952}\cite{Swadesh:1955}\cite{Swadesh:1971}\cite{wiki:2023}. These words range from familial relations and numbers to action verbs and anatomy. Each language has a representation of these words. The lists were accessed through the Wikipedia Module ``Swadesh modules" which contains the 207 words in hundreds of languages. The languages chosen for analysis are English, German, French, Italian, and Spanish. Words were input into a data frame in R for analysis. To imagine two populations, words were randomly sampled into groups of 102 and 105. Words were then randomly sampled 3 at a time to create 34 samples for population 1 and 35 for 
+Randomly sample into 2 groups of 105 and 102 words
+Randomly sample into groups of 3 words for 35 samples and 34 samples respectively. Two analyses will be run involving English, German, and French first then French, Italian, and Spanish second.
+\subsection{Distance Calculations}
+Per Johnson and Wichern's example \cite{JohnsonWichern:2019}, the first letter of each word is used to check for similarity. If the letter is the same, then a distance of zero is assigned. If the letter is different, then a distance of one is assigned. This is done for each of the 207 words between each pair of languages to be analyzed: English and German, English and French, German and French, French and Italian, French and Spanish, and Italian and Spanish. Sum the distances within each of the 69 samples for two languages at a time. The minimum possible distance is 0 when all 3 languages begin with the same letter for all 3 words and the maximum possible distance is 3 when all 3 languages begin with different letters for all 3 words. This produces a $3\times 3$ distance matrix. 
+
+These distances are used for clustering, but the distances actually used in the analysis are interior edge distance (called height or \emph{length} by BHV \cite{BILLERA:2001}). For $\mathcal{T}_3$, only one interior edge may be present. No interior edges may be present if languages are equidistant from one another. To get the interior edge distance, subtract the distance where the last language joins the first two from the distance where the first two languages join initially. This will be illustrated in the figures to follow.
+
+%Manuscript Clearance office wants these changed to Figures instead of examples
+\begin{example}\index{d1}\label{ex:d1} This is an example where all three languages are equidistant in the sample.
+\end{example}
+\begin{table}[H]
+\centering
+\caption{A First Sample of 3 Words}
+\begin{tabular}{c|c|c} \hline
+    English & French & German \\ \hline
+    yellow &  jaune  & gelb\\ \hline
+    rope &  corde  &  leine\\ \hline
+    tooth &  dent  & zahn \\ \hline
+\end{tabular}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.8]{dendro_equi.png}
+\includegraphics[scale=0.75]{origin.png}
+\caption{Dendrogram and Spider for First Sample}
+\end{figure}
+In this example, the distance between all 3 languages is 3. 
+\begin{example}\index{d2}\label{ex:d2}
+This is an example where one language is furthest away and equidistant from the other two.
+\end{example}
+\begin{table}[H]
+\centering
+\caption{A Second Sample of 3 Words}
+\begin{tabular}{c|c|c} \hline
+    English & French & German \\ \hline
+    child &  enfant  & kind\\ \hline
+    we &  nous  &  wir\\ \hline
+    stab &  poignarder  & stechen \\ \hline 
+\end{tabular}
+
+\end{table}
+\quad \quad
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.8]{dendro_f3.png} 
+\includegraphics[scale=0.4]{spider_f2.png} \\
+\caption{Dendrogram and Spider for Second Sample}
+\end{figure}
+Here, the distance between English and German is 1 while both are 3 from French.
+\begin{example}\index{d3}\label{ex:d3}
+This is an example where one language is furthest away, but is closer to one language than it is to the other.
+\end{example}
+\begin{table}[H]
+\centering
+\caption{A Third Sample of 3 Words}
+\begin{tabular}{c|c|c} \hline
+    English & French & German \\ \hline
+    blood &  sang  & blut\\ \hline
+    grass &  herbe  &  gras\\ \hline
+    lake &  lac  & see \\ \hline
+\end{tabular}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.35]{dendro_f2.png} 
+\includegraphics[scale=0.4]{spider_f1.png}
+\caption{Dendrogram and Spider for Third Sample}
+\end{figure}
+
+In this example, the distance between English and French is 2, between English and German is 1, and between French and German is 3. 
+\begin{example}\index{d4}\label{ex:d4}
+This is an example where two groups of languages tie for the minimum distance.
+\end{example}
+\begin{table}[H]
+\centering
+\caption{A Fourth Sample of 3 Words}
+\begin{tabular}{c|c|c} \hline
+    English & French & German \\ \hline
+    road &  route  & stra{\ss}e\\ \hline
+    freeze &  geler  &  frieren\\ \hline
+    because &  parce que  & weil \\ \hline
+\end{tabular} \end{table}
+
+In this example, the distance between English and French is 2, between English and German is 2, and between French and German is 3. 
+\subsection{Points on a 3-spider}
+The distances are used to cluster as discussed in the Preliminaries for single linkage and then given as points on a 3-spider. Here, the three individuals are three languages with the following four possible ways to cluster and assign points on leaves. \begin{enumerate}
+    \item All languages are equidistant so only one cluster is needed. In the context of a 3-spider, the point is at the origin. See \ref{ex:d1}.
+    \item One language is furthest away and is equidistant from the other two. For a 3-spider, the point is on that language's leaf with a distance equal to the distance to the other languages. See \ref{ex:d2}. The point is at 3 on the French leaf.
+    \item One language is furthest away, but is closer to one language than the other. For a 3-spider, the point is on that language's leaf with a distance equal to the minimum distance from that language to the other two. See \ref{ex:d3}. The point is 2 on the French leaf.
+    \item Two groups of languages tie for the minimum distance. For example, Language 1 is distance $c_1$ from Language 2 and Language 2 is also distance $c_1$ from Language 3, but Language 1 is a distance greater than $c_1$ (say $c_2$) from Language 3. In this case, \textit{randomly} decide whether to cluster 1 with 2 or 2 with 3. For a 3-spider, then use the $c_2$ distance as the point on the Language's leaf that was not clustered originally (the point would be at $c_2$ on leaf 1 or leaf 3). See \ref{ex:d4}. The point is 2 and was randomly assigned to the French leaf.
+\end{enumerate}
+The distances are then points on a 3-spider where a point is on a particular leaf $L_i$ where $i=E,G,F$ or $i=F,I,S$ if that language is the furthest (added to the cluster last). 
+\subsection{Mean and Variance}
+The leaf by leaf mean is calculated using positive values for points on the leaf and negative values for points on a different leaf as discussed in the previous chapter.
+The sample variance of the tree must be calculated as well using the mean determined above. The sample variance is calculated differently depending on whether the mean is non-sticky. Furthermore, when the mean is non-sticky, the folding map must be used for the data points to get the correct deviations. \begin{equation*}
+    s^2=\begin{cases} \frac{1}{n-1}\sum_{n=1}^N(F_kp_n-\bar{x}_I)^2 & \text{ if }\bar{x}_I>0 \\
+    \frac{1}{n-1}\sum_{n=1}^Nx_n^2 & \text{ if }\bar{x}_I=0
+    \end{cases}
+\end{equation*}
+
+\section{Non-sticky Sample Mean}
+English, French, and German are the first three chosen languages. English is classified as a Germanic language while French is classified as a Romance (Italic or Latin) language. As discussed in the previous sections, only one leaf may have a positive mean (although none are guaranteed). In this case, one language seems to be more different than the other two.
+
+\begin{table}[h]
+    \centering
+    \caption{Means for Languages with Two Ancestors}
+    \begin{tabular}{|c|c|c|} \hline
+    Language & Mean Distance 1 & Mean Distance 2 \\ \hline
+    English &  -1.17  & -1.24\\ \hline
+    German &  -1.00 &  -0.82\\ \hline
+    French &  0.94  & 0.82 \\ \hline
+\end{tabular} \label{tab:means_onediff}
+\end{table}
+
+Since French has a positive mean distance, it is considered the sample mean (barycenter) and is used to calculate the measures of variability. This is the non-sticky case for the mean. The variance of the first sample is 1.47 and the second is 1.18. This gives t-statistics of 4.59 and 4.40 respectively for being significantly different from 0. Using the Non-sticky Central Limit Theorem, traditional asymptotic inference can be performed. The typical pooled sample variance formula for two samples is \begin{equation*}
+    s_p^2=\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1-1+n_2-1}
+\end{equation*} which yields a value of 1.33. These statistics yield the two sample t-statistic value of 0.432 which is far from significant. This is to be expected since the samples had no necessary distinction; they were randomly assigned. If two groups of words were different for some reason, say medical terms versus agricultural terms, then perhaps some significant difference may be found.
+
+The nonpivotal 95\% percentile bootstrap for each language leaf is shown in the table below confirming that the French mean is significantly above 0.
+
+\begin{table}[h]
+    \centering
+    \caption{Bootstrap Intervals for Means with Two Ancestors}
+    \begin{tabular}{|c|c|c|} \hline
+    Language & Confidence Interval for Mean 1 & Confidence Interval for Mean 2 \\ \hline
+    English &  (-1.486,-0.860)  & (-1.412,-1.029) \\ \hline
+    German &  (-1.343,-0.629)  &  (-1.147,-0.441)\\ \hline
+    French &  (0.514,1.314)  & (0.471,1.177) \\ \hline
+\end{tabular}      \label{tab:BI_onediff}
+\end{table}
+
+For data like this where the values can only range from -3 to +3 and many values for languages like English and German are -1 and -2, the distribution may be fairly asymmetric. The nonpivotal bootstrap seemed like a good choice.
+\section{Sticky Sample Mean}
+French, Spanish, and Italian are 3 popular Romance languages sharing many commonalities. Latin was the language of the ancient boot peninsula and used prominently by the Roman Catholic church for centuries. However, with no speakers today, Latin is considered a dead language. In this case, we may expect many observations at the origin and no starkly different language.
+
+\begin{table}[h]
+    \centering
+    \caption{Means for Languages with Same Ancestor}
+    \begin{tabular}{|c|c|c|} \hline
+    Language &  Mean Distance 1  & Mean Distance 2 \\ \hline
+    Italian  & -0.37 &  -0.56\\ \hline
+    French  & -0.49 &   -0.21\\ \hline
+    Spanish  & 0.03 &  -0.03 \\ \hline
+\end{tabular}     \label{tab:Mean_allsame}
+\end{table}
+
+For the first sample, Spanish has a barely positive mean. With a variance of 1.03, it has a t-statistic of 0.17 and is not significantly different from zero. The second sample has no positive means leaving us in a sticky situation as well. The barycenter will be zero to calculate the sample variance of 1.12.
+
+The nonpivotal 95\% percentile bootstrap for each language leaf is shown in the table below.
+
+\begin{table}[h]
+    \centering
+    \caption{Bootstrap Intervals for All Same Ancestor}
+    \begin{tabular}{|c|c|c|} \hline
+    Language & Confidence Interval for Mean 1 & Confidence Interval for Mean 2 \\ \hline
+    Italian &  (-0.6857,-0.0571)  & (-0.8529,-0.2647)\\ \hline
+    French &  (-0.7714,-0.2286)   &  (-0.5588,0.1176)\\ \hline
+    Spanish &  (-0.3143,0.3714)  & (-0.3824,0.3529) \\ \hline
+\end{tabular}
+    \label{tab:BI_allsame}
+\end{table}
+
+\section{Another Sticky Sample Mean}
+So far, two cases have been considered where one language has been from a different ancestor and where all three languages are from the same ancestor. This case will consider all three languages from different ancestors. German, French, and Irish (Gaelic, from the Celtic ancestor) words from the Swadesh 207 list were used from the earlier procedures to find the following mean distances.
+
+\begin{table}[h]
+    \centering
+    \caption{Means for 2 Samples of 3 Languages with Different Ancestors}
+    \begin{tabular}{|c|c|c|} \hline
+    Language & Mean Distance 1 & Mean Distance 2 \\ \hline
+    German &  -0.26  &  0.12\\ \hline
+    French &  -0.14  & -0.47 \\ \hline
+    Irish & -0.14 & -0.41\\ \hline
+\end{tabular}
+    \label{tab:Mean_alldiff}
+\end{table}
+
+In the first sample, all 3 means are negative values indicating a sticky sample mean to be placed at the origin. The sample variance is 0.56. For the second sample, German is barely positive at 0.12. The sample variance using that mean is 1.12. Calculating a t-statistic to see if this mean is different from zero gives 0.66 which does not show significant difference from zero. Unlike the previous case of a sticky sample mean where the languages were considered to be of the same ancestor, here, the languages are believed to all be of different ancestors.
+
+The nonpivotal 95\% percentile bootstrap for each language leaf is shown in the table below.
+
+\begin{table}[h]
+    \centering
+    \caption{Bootstrap Intervals for All Different Ancestors}
+    \begin{tabular}{|c|c|c|} \hline
+    Language & Confidence Interval for Mean 1 & Confidence Interval for Mean 2 \\ \hline
+    German &  (-0.4857,-0.0286)  & (-0.2059,0.4706)\\ \hline
+    French &  (-0.3714,0.0857)   &  (-0.7941,-0.1471)\\ \hline
+    Irish &  (-0.4000,0.0857)   & (-0.7353,-0.0882) \\ \hline
+\end{tabular}
+    \label{tab:BI_alldiff}
+\end{table}
+
+It is difficult to discern any differences between the two sticky cases. Considering all languages are considered to come from the Proto-Indo-European, perhaps the Italian,French, and Spanish stickiness stems from their close ancestry with Latin while the stickiness of German, French, and Irish relates to their distant ancestry in the Proto-Indo-European. This phylogenetic analysis only considers the interior edge distance and not the edges leading to leaves. In these sticky cases, perhaps an analysis of \emph{exterior} edges could lend insight into whether the languages are related to a close or distant ancestor. Many exterior edges for the Italian, French, and Spanish trees are only 0 or 1 while many exterior edges for German, French, and Irish are 2 or 3. Levels or degrees of stickiness based on exterior edge distance may be of interest for future study.

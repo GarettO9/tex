@@ -1,0 +1,74 @@
+\chapter{TDA Application}
+
+\section{The Brain Images and an Initial Analysis}
+This data collection contains subjects from the National Cancer Institute’s \cite{TCIA:2013} Clinical Proteomic Tumor Analysis Consortium Glioblastoma Multiforme (CPTAC-GBM) cohort\cite{CPTAC:2018} . Radiology and pathology images from CPTAC Phase 3 patients are being collected and stored in DICOM format.
+
+Radiology imaging is collected from standard of care imaging performed on patients immediately before the pathological diagnosis, and from follow-up scans where available.  For this reason the radiology image data sets are heterogeneous in terms of scanner modalities, manufacturers and acquisition protocols.
+
+Brain tumors are classified by the types of cells within the tumor. Each type of brain tumor grows and is treated in a different way. Glioblastoma is a type of Grade IV astrocytomas and the most common malignant (cancerous) adult brain tumor and one of the fastest-growing tumors of the central nervous system. Imaging tests, which include CT(computed tomography) scans and MRI(magnetic resonance imaging), are most common diagnostic tests for detecting brain tumors. In this study, CT scan images are used to study the GBM.(see figures \ref{fig:ctscans})
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.4\linewidth]{figures/normal_group.jpg} \quad
+  \includegraphics[width=0.4\linewidth]{figures/tumor_group.jpg}
+  \caption{Brain CT scans: normal (left) and tumor (right).}
+  \label{fig:ctscans}
+\end{figure}
+
+
+There are several levels of CT scans which detect different areas of normal anatomy of human brain. {\color{green} We selected two levels that are representative for the diseased group. These levels of CT scans (see figure \ref{fig:ctscanlevel}) are used here to form two groups of images, for a nonparametric statistical TDA, along the lines of Chapter 4}. The data used in this chapter contains total twenty nine brain CT scan images. For the Centrum semiovale level, eight images are from the normal group and eleven images are from the tumor group. For the Lateral ventricles level, four images are from the normal group and six images are from the tumor group.
+
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[width=0.4\linewidth]{figures/CTscan_level_2.jpg}\quad%
+\includegraphics[width=0.4\linewidth]{figures/CTscan_level_1.jpg}
+\end{center}
+\caption{Left:Centrum semiovale(Grey/White interface, subcortical white matter)\newline
+Right: Lateral ventricles(Paired of crescent-shape:'Twin bananas')}%
+\label{fig:ctscanlevel}%
+\end{figure}
+
+Next, each of the 29 images was extracted in MATLAB, using Image Segmenter and edge map detection and then pairs of 2-dimensional points were selected and prepared for computations.  Our computations were performed in MATLAB and Image Processing Toolbox Release 2016b, in R-3.5.2 with Jose Bouza's tda-tools\cite{tdatool:2018} and in C++ with Ulrich Bauer's Ripser code \cite{ripser:2019}. First image segmentation was performed in MATLAB's Image Segmenter with using Otsu's global threshold. Then, from segmented images, by using edge detection function, point clouds for each CT scan image were obtained. From these brain edges point clouds consisting of approximately 1000 points were sampled. See figure \ref{fig:dataprocessing}.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=1\linewidth]{figures/data_p1.jpg}
+  \caption{Data processing, A:image segmentation, B:edge detection, C:R-TDA-tools}
+  \label{fig:dataprocessing}
+\end{figure}
+
+
+Next, the persistence diagrams for the Vietoris-Rips complexes of all the point cloud data sets were computed using Ripser. These persistence diagrams were then converted into vectors to facilitate statistical analysis. Specifically, the persistence diagrams for homology in degree 0 were converted into death vector and the persistence diagrams for homology in degree 1 were converted into persistence landscapes using Jose Bouza's TDA-tools.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.3\linewidth]{figures/normal11.jpg} \quad
+  \includegraphics[width=0.4\linewidth]{figures/normal_pl.jpeg} \quad
+  \includegraphics[width=0.3\linewidth]{figures/tumor11.jpg}\quad
+  \includegraphics[width=0.4\linewidth]{figures/tumor_pl.jpeg}
+  \caption{CT scan of individual from normal group and corresponding PLs (left), and CT scan of individual from GBM group and corresponding PLs (right).}
+  \label{fig:samples}
+\end{figure}
+
+Figure \ref{fig:samples} shows the PLs for each sample from the normal group and GBM group. Next, we consider the average persistence landscapes for the normal group and tumor group and the differences between these averages. See Figure \ref{fig:avg-diff}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\linewidth]{figures/avg_pl_1_normal.jpeg} \quad
+  \includegraphics[width=0.4\linewidth]{figures/avg_pl_1_tumor.jpeg} \quad
+  \includegraphics[width=0.4\linewidth]{figures/diff_avg_pl_1.jpeg}
+  \caption{Average persistence landscapes for normal group (left) and tumor group (middle) and their difference (right).}
+  \label{fig:avg-diff}
+\end{figure}
+
+The two groups highly {\color{green} significantly} differ in their topological type, as the p-value found was 0.007.
+Upon inspection, the difference between normal group and tumor group shows the two groups have difference topological features. A similar
+conclusion is reached, if the nonparametric $T^2$ like test in Section 3.1.4 is used instead.
+After computing the pooled sample covariance matrix, the distribution of the statistic could be obtained, leading to a p-value smaller than $.00001.$
+In summary, CT scan based PLs, could be used to differentiate between the GBM group and the healthy group, using brain CT scan images.
+
+\section{Discussion}
+We also applied the method and procedure to analyze Screening Mammography data to detect the benign and malignant mass of breast cancer.\cite{Dixon:2020} The result shows there is no significant difference that has been detected for recognizing the benign and malignant mass group. The reason for the limitations to this case could be considered from several aspects. First, we only consider five samples for each group; the significant small sample size may affect the asymptotic results introduced in Chapter 3. Second, instead of using the entire image cloud points, we randomly selected 500 points for each point cloud, which may lose some information. The quality of the image could be another reason which is affecting the method.
+
+In recent years, there has been an explosion of work in the TDA area. Although the field is sufficiently mature for there to be many exciting applications to biological data, many problems remain to be solved. For example, there are still questions about the relationship between statistical practice and the invariants of TDA. Another issue that might be contained in TDA is local geometry versus noises. Traditionally, TDA has been seen as a tool for capturing global topological features of the data. For example, we apply TDA to points sampled from a circle; then, one hopes to see a single point far from the diagonal representing a 'hole' inside the {\color{green} disk}. In practice, the persistence diagram also contains many points close to the diagonal, which {\color{green} often times are} dismissed as noise. However, those points may provide a significant signal of the local structure of the data.

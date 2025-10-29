@@ -1,0 +1,281 @@
+\chapter{Topological Object Data Analysis}
+
+Topological data analysis (TDA) summarizes the topological and geometric structure of data by applying tools from algebraic topology to certain geometric structures built from the data at hand.
+
+\section{Simplicial Complexes}
+The basic building block is a \emph{simplex}, which we will now define.
+A $0$-simplex is a single point or vertex, a $1$-simplex is the line segment
+or edge determined by $2$ distinct vertices, $2$-simplex is the solid triangle
+determined by $3$ vertices, that do not lie on a line, and so on.
+More formally, a $p$-simplex is %defined in the following manner.
+the convex hull of %$p+1$
+points $x_0,x_1,\ldots,x_p \in \mathbb{R}^d$ such that the vectors $x_{1}-x_{0},\ldots,x_{p}-x_{0}$ are linearly independent.
+
+\begin{definition}
+(The $p$-simplex) Let $x_{0},x_{1},\ldots,x_{p}$ be points in $\mathbb{R}^{d}$.
+
+The convex hull of these points consists of all points
+\[
+u=\sum_{i=0}^{p}\lambda_{i}x_{i}%
+\]
+where the $\lambda_{i}$ are nonnegative and sum to 1.
+
+This convex hull is a $p$-simplex if the $p+1$ points are affinely
+independent, meaning that two convex combinations $\sum_{i=0}^{p}\lambda
+_{i}x_{i}$, $\sum_{i=0}^{p}\theta_{i}x_{i}$ are equal iff $\lambda_{i}%
+=\theta_{i}$ for all $i$, or equivalently iff the vectors
+
+\[
+x_{1}-x_{0},\ldots,x_{p}-x_{0}%
+\]
+
+are linearly independent.
+\end{definition}
+
+In data-analytic applications, one treats a data point cloud, $\mathcal{X}$,
+as a noisy sampling of a metric space $\mathcal{M}$. In topological data analysis, one obtains
+summaries of the topology and geometry of $\mathcal{M}$ by defining
+
+a parametric family of nested simplicial complexes which is built on top of
+$\mathcal{X}$ and considering its topology. This family is known as a
+\emph{filtered simplicial complex} or simply a \emph{filtration}.
+
+
+
+There are a number of different complexes which are used in topological data analysis.
+For example, we may consider a coarse-graining of $\mathcal{X}$ by taking the
+union of closed $\varepsilon$-neighborhoods;%
+\[
+\mathcal{X}_{\varepsilon}= \bigcup_{x \in\mathcal{X}} B_{\varepsilon}(x),
+\text{ where } B_{\varepsilon}(x) \left\{  y \in\mathcal{M} :d\left(  x,
+y\right)  \leq\varepsilon\right\}  .
+\]
+
+The \v{C}ech complex is mainly of theoretical interest and is defined as follows.
+
+\begin{definition}
+The \v{C}ech complex, $\mathcal{C}_{\varepsilon}$, generated from
+$\mathcal{X}$
+
+is the simplicial complex
+which has a $p$-simplex whenever the
+closed $\varepsilon$-neighborhoods of subset of $p$ data cloud points have a
+common intersection
+(this is also called the nerve of cover $\mathcal{X}_{\varepsilon}$).
+\end{definition}
+
+Figure1 shows for a certain finite set of points $\mathcal{X}$ in the plane, the disks composing $\mathcal{X}_{\varepsilon}$ and the corresponding \v{C}ech complexes, $\mathcal{C}_{\eps}$, for disks of
+radii $\varepsilon=0.053,0.184,0.316$ and $0.5$.
+
+\begin{figure}[h]
+\begin{center}
+\reflectbox{\includegraphics[scale = 0.45]{figures/epsilon0-053.jpg}}
+\reflectbox{\includegraphics[scale = 0.45]{figures/epsilon0-184.jpg}}\newline%
+\reflectbox{\includegraphics[scale = 0.45]{figures/epsilon0-316.jpg}}
+\reflectbox{\includegraphics[scale = 0.45]{figures/epsilon0-5.jpg}}
+\end{center}
+\caption{{\small \v{C}ech complexes of a point cloud for various radii.}}%
+\label{fig:epsilon-disks}%
+\end{figure}
+
+The Nerve theorem states that if $\mathcal{M}=\mathbb{R}^{d}$ then the
+homotopy types of $\mathcal{C}_{\varepsilon}$ and $\mathcal{X}_{\varepsilon}$
+are the same. This means that \v{C}ech complex, $\mathcal{C}_{\varepsilon}$,
+is a topologically faithful simplicial model for the topology of
+$\mathcal{X}_{\varepsilon}$, a point cloud fattened by balls. Unfortunately,
+it is often expensive to compute and to store the \v{C}ech complex since to
+determine the $p$-simplices one has to compute all subsets of size $p$ of
+which there are a total of $2^{p}$. The Vietoris-Rips complex, which we now define,
+is a more computationally efficient alternative to the \v{C}ech complex.
+
+\begin{definition}
+The Vietoris-Rips (VR) complex, $\mathcal{R}_{\varepsilon}$, generated from
+open cover $\mathcal{X}_{\varepsilon}$ is the simplicial complex which has a
+$p$-simplex any time that the closed $\varepsilon$-neighborhoods for subset of
+$p$ points all have pairwise nonempty intersections.
+\end{definition}
+
+All Vietoris-Rips complexes $\mathcal{R}_{\varepsilon}$ (for all $\eps$) can be computed for $n$
+data cloud points once one has computed all $\binom{n}{2}$ pairwise distances.
+
+In general, there is no single proximity parameter $\varepsilon$ that yields a
+Vietoris-Rips complex $\mathcal{R}_{\varepsilon}$ which best describes the topological
+and geometric structure from which that data point cloud was sampled. Instead
+one considers all possible values of $\varepsilon$ and one determines which
+topological features persist as $\varepsilon$ increases.
+
+\section{Persistent Homology}
+
+Persistent homology completely describes how homology persists as one steps
+through the filtration. For example, consider a filtration of Vietoris-Rips
+complexes%
+\[
+\mathcal{R}_{\varepsilon_{0}}\subset\mathcal{R}_{\varepsilon_{1}}\subset
+\cdots\subset\mathcal{R}_{\varepsilon_{m}},%
+\]
+for $\eps_0 < \eps_1 < \cdots < \eps_m$.
+One is interested in topological features that persist as the proximity parameter
+$\varepsilon$ ranges from $\varepsilon_{0}$ to $\varepsilon_{m}$. For a given
+value of $\varepsilon$, the number of $p$-dimensional holes of the Vietoris-Rips
+complex $\mathcal{R}_{\varepsilon}$ is determined as the dimension of the vector space given by the $p$th
+homology group $H_{p}(\mathcal{R}_{\varepsilon})$, where coefficients are
+taken to be in some fixed field, typically $\mathbb{Z}/2$. Let
+\[
+\beta_{p}\left(  \mathcal{R}_{\varepsilon}\right)  =\dim\left[  H_{p}\left(
+\mathcal{R}_{\varepsilon}\right)  \right]
+\]
+which is known as the \emph{$p$th Betti number}. For instance, $\beta_{0}\left(
+\mathcal{R}_{\varepsilon}\right)  $ is the number of connected components or
+clusters of the point cloud data set while $\beta_{1}\left(  \mathcal{R}%
+_{\varepsilon}\right)  $ the number of holes or tunnels in the Vietoris-Rips complex
+$\mathcal{R}_{\varepsilon}$.
+However, even knowing the Betti numbers at all values of $\varepsilon$, one has no information on whether or not the corresponding topological features persist from one value of $\varepsilon$ to the next.
+Persistent homology remedies this defect by encoding not only the Betti numbers, but the \emph{persistent Betti numbers}, given by
+\[
+  \beta_i^j = \rank \left( H_p(\mathcal{R}_{\varepsilon_i}) \to H_p(\mathcal{R}_{\varepsilon_j}) \right)
+\]
+where $H_p(\mathcal{R}_{\varepsilon_i}) \to H_p(\mathcal{R}_{\varepsilon_j})$ is the linear map induced by the inclusions $\mathcal{R}_{\varepsilon_i} \subset \mathcal{R}_{\varepsilon_j}$. The image of this linear map is called a \emph{persistent homology group}.
+
+The \emph{persistence diagram} gives a complete summary of persistent homology as a collection of points $\{(b,d)\}$, where each $(\varepsilon_i,\varepsilon_j)$ represents a homology class that is born at $\varepsilon_i$ and dies at $\varepsilon_j$. To be precise, the multiplicity of the point $(\eps_i,\eps_j)$ in the persistence diagram is given by
+\[
+  \mu_i^j = \beta_{i-1}^j - \beta_i^j + \beta_i^{j-1} -\beta_{i-1}^{j-1}.
+\]
+
+Two persistence diagrams are given in Figure \ref{fig:pd}.
+For a point $(b,d)$ in the persistence diagram, the quantity $d-b$ is called its \emph{persistence}.
+
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=60mm]{figures/pd_0_tumor_01.jpeg} \quad
+  \includegraphics[width=60mm]{figures/pd_1_tumor_01.jpeg}
+  \caption{Persistence diagrams for homology in degree 0 (left) and degree 1 (right) of a Vietoris-Rips complex.}
+  \label{fig:pd}
+\end{figure}
+
+It is sometimes said that proximity parameter $\varepsilon$ ranges from
+$\varepsilon_{0}$ to $\varepsilon_{m}$ short-lived topological features are
+assumed to represent topological (statistical) noise while the features which
+persist over a wide range proximity parameter $\varepsilon$ values represent a
+topological signal.
+
+However, we will show that it can be the case that long-lived features
+represent noise and that short-lived features represent a geometric signal.
+
+\begin{remark}
+\emph{Persistent homology of the \v Cech complex and the Vietoris-Rips complex.}
+  Note that while, in general, the homotopy types of $\mathcal{R}_{\varepsilon}$
+and $\mathcal{X}_{\varepsilon}$ are not the same, it is true that for all
+$\varepsilon$%
+\[
+\mathcal{C}_{\varepsilon}\subset\mathcal{R}_{\varepsilon}\subset
+\mathcal{C}_{2\varepsilon}%
+\]
+Which means that if \v{C}ech complexes $\mathcal{C}_{\varepsilon}$ and
+$\mathcal{C}_{2\varepsilon}$ are effective in detecting persistent topological
+and geometric features then $\mathcal{R}_{\varepsilon}$ will also be effective.
+\end{remark}
+
+\section{Death Vectors and Persistence Landscapes}
+In order to facilitate statistical inference we wish to give a complete (i.e. invertible) unique (i.e. injective) encoding of the persistence diagram as a vector.
+
+For the Vietoris-Rips complex, since all vertices appear at filtration value $0$, all of the points in the persistence diagram for homology in degree 0 have birth coordinate 0
+Thus,
+all of the information is included in the death times (the times when connected
+components merge). As such, we encode the persistence diagram using the corresponding order
+statistic. We call this the \emph{death vector}. See the left hand side of Figure 3.
+
+For more general persistence diagrams, such as for homology in degree 1 for the Vietoris-Rips complex (see the right hand figure in Figure \ref{fig:dv-pl}), we use the persistence landscape (see Bubenik(2015))\cite{Bp:2015}, which we now describe.
+
+For each point $(b,d)$ in the persistence diagram, consider the following function
+\[
+  f_{(b,d)}(t) =
+  \begin{cases}
+    t-b, \quad \text{if } b \leq t < \frac{b+d}{2},\\
+    d-t, \quad \text{if } \frac{b+d}{2} \leq t < d,\\
+    0, \quad \text{otherwise}.
+  \end{cases}
+\]
+Then for $k \geq 1$, the \emph{$k$th persistence landscape function} of the persistence diagram $\mathcal{D}$ is given by
+\begin{equation*}
+  \lambda_k(t) = \kmax_{(b_i,d_i) \in \mathcal{D}} f_{(b_i,d_i)}(t),
+\end{equation*}
+where $\kmax$ denotes the $k$th largest element. The \emph{persistence landscape} consists of the sequence of functions $\{\lambda_1,\lambda_2,\lambda_3,\ldots\}$. Note that by definition,
+for all $t \in \mathbb{R}$, $\lambda_1(t) \geq \lambda_2(t) \geq \lambda_3(t) \geq \ldots$.
+That is, the persistence landscape is a decreasing sequence of functions; that is, the persistence landscape is a decreasing sequence of functions, therefore one may apply data analysis techniques for a statistical inference.
+
+It remains to turn this sequence of functions into a vector. This is done be evaluating the functions on a grid. Specifically, we evaluate the persistence landscape functions $\lambda_1, \ldots, \lambda_K$ for some sufficiently large $K$ at the values $a,a+\delta,a+2\delta,a+3\delta,\ldots,a+m\delta$ for appropriate choices of $a$, $\delta$ and $m$. The resulting values are concatenated to obtain a vector in $\mathbb{R}^{K(m+1)}$.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=60mm]{figures/dv_tumor_01.jpeg} \quad
+  \includegraphics[width=60mm]{figures/pl_1_tumor_01.jpeg}
+  \caption{The death vector and persistence landscape corresponding to the persistence diagrams in Figure2.}
+  \label{fig:dv-pl}
+\end{figure}
+
+
+\section{Statistics with Persistence Landscapes}
+
+Bubenik and Kim (2007)\cite{BuKi:2007} showed that persistence landscapes belong to a separable Banach space $L^p(\N \times \R)$; and when $p \geq 2$ with finite first and second moments, asymptotic results are applicable. Let $X_1,\dots,X_n$ be iidr vectors and let $\Lambda_1,\dots,\Lambda_n$ be the corresponding persistence landscapes. Using the vector space structure, the sample mean landscape $\overline{\Lambda}_n$ is given by the pointwise mean. That is, $\overline{\Lambda}_n(\omega)=\overline{\lambda}_n$,where $\overline{\lambda}_n(k,t)=\frac{1}{n}\sum_{i=1}^{n}\lambda_i (k,t)$. On $L^p(\N \times \R)$, when $p \geq 2$ and under the assumption of finite first and second moments, by delta method one can prove that for any continuous differentiable function $f$, the random variable $f(\lambda)$ also satisfies SLLN and CLT. One could therefore set an asymptotic $z-test$ to run statistical inference for persistence landscapes.
+Let $X_1,\dots,X_n$ be i.i.d.r, vectors from  $Q$ , and $X_1',\dots,X'_{{n}'}$ be i.i.d.r, vectors from  $Q'$ with corresponding persistence landscapes $\Lambda$ and $\Lambda'.$  We set $Y=||\Lambda||$, $Y'=||\Lambda'||$. Let $\mu = EY$ and $\mu'=EY'$. {\color{green} Given the novelty and complexity of TDA, in this manuscript we consider only the type I error for the null hypothesis $H_0:\mu=\mu'$ vs $H_a:\mu \neq \mu'.$} For the corresponding real random variables $Y_n, Y'_{n'},$ we have $\sqrt{n}(\overline{Y_n}-\mu)\to_{d} N(0,\sigma_Y^2)$, and under $H_0,$  similarly $\sqrt{n}(\overline{Y'}_{n'}-\mu)\to_{d} N(0,\sigma_{Y'}^2),$
+where $\overline{Y}_n, \overline{Y'}_{n'}$ are the sample means and $\sigma_Y^2,\sigma_{Y'}^2$ are the corresponding variances. By Slutsky's theorem, if ${S_n^2},{S_{n'}^2}$ are the corresponding sample variances, in case $\frac{n}{n+n'}\to \theta\in (0,1)$ as $n+n'\to \infty,$   we may use the two-sample z-test asymptotically, as
+\[
+Z=\frac{\overline{Y}_n-\overline{Y'}_{n'}}{\sqrt{{S_n^2}/n+{{S_{n'}^2}}/n'}}
+\]
+converges in distribution to standard normal distributed random variable, as the total sample size goes to infinity.
+From this nonparametric large sample z-like test, a p-value could be obtained.
+For small samples, we consider $X_1^*,\dots,X_n^*$ and $X_1'^*,\dots,X_{n'}^*$ be bootstrap resamples corresponding to samples from $Q,Q'$ and corresponding norms of persistence landscapes resamples with repetition $Y_n^*, {{Y'}_{n'}}^*$, for both populations.
+Let $Y_n^*, {Y'_{n'}}^*.$ By nonparametric bootstrap, we may obtain a two-sample test statistic, by taking for each resample from the two populations
+\[
+Z^*=\frac{\overline{Y}_n^*-\overline{Y'}_{n'}^*}{\sqrt{{{S^{2*}_{n}}/n+{S^{2*}_{n'}}/n'}}}
+\]
+Based on  the nonparametric bootstrap distribution of $Z^*$, a p-value could be obtained as well.
+
+\subsection{Nonparametric $\chi^2$ test for mean PL based difference}
+Alternately, one may consider a multivariate two sample test for mean PL's. Consider
+\begin{itemize}
+  \item $\mathbf{Y}=(\mathbf{Y_1},\dots,\mathbf{Y_{n_1}})^T$ , $\mathbf{Y_1}=(\|\Lambda_1^1|\,\dots,\|\Lambda_1^p\|),\dots,\mathbf{Y_{n_1}}=(\|\Lambda_{n_1}^1\|,\dots,\|\Lambda_{n_1}^p\|)$;
+  \item $\mathbf{Y'}=(\mathbf{Y'_1},\dots,\mathbf{Y'_{n_1}})^T$, $\mathbf{Y'_1}=(\|{\Lambda'}_1^1\|,\dots,\|{\Lambda'}_1^p\|),\dots,\mathbf{Y'_{n_2}}=(\|{\Lambda'}_{n_2}^1\|,\dots,\|{\Lambda'}_{n_1}^p\|)$,
+\end{itemize}
+where $p\ll n_1+n_2$ represent the dimensionality of persistence landscape $\Lambda^1,\dots, \Lambda^p$ that contains the information of persistence homology of the data in dimensions $1,\dots, p.$
+
+If the two groups have sample sizes $n_1 \neq n_2$, with total sample size $n=n_1+n_2$, and $\lim_{n\to\infty}\frac{n_1}{n} = \theta \in (0,1),$ let ${\overline{Y}_{n_1},\overline{Y'}_{n_2}},S_{1,{n_1}},S_{2,{n_2}}$ denote sample means and sample covariance matrices. Then
+%
+\begin{equation} \label{e:pooled-asym-ext-two-sample}
+(\bar Y_{n_1} -\bar{Y'}_{n_2})^T[(\frac{1}{n_1}S_{1,{n_1}} + \frac{1}{n_2}S_{2,{n_2}})]^{-1}
+(\bar Y_{n_1} -\bar{Y'}_{n_2})\nonumber \\
+\to_d \chi_p^2 \ \text{as}  \ n  \to \infty.
+\end{equation}
+
+For $n$ large, we use the quantity on the left hand side to evaluate the p-value based on from the $\chi^2_p$ tables.
+
+Similarly, if the sample sizes of the two PL groups are small, we use nonparametric bootstrap to form a statistic test:
+Let $Y_1^*,\dots,Y_{n_1}^*$ and $Y_1'^*,\dots,Y'^*_{n_2}$ be bootstrap resamples corresponding to $p$-dimensional persistence landscapes $\Lambda$,$\Lambda'$.
+If the samples sizes are small, by nonparametric bootstrap, we may use a test based on the $\chi^2$ asymptotics.  let ${\overline{Y}^*_{n_1},\overline{Y'}^*_{n_2}},S^*_{1,{n_1}},S^*_{2,{n_2}}$ denote the bootstrap counterparts of sample means and sample covariances. Let $n=n_1+n_2$ be the total sample size. Then, the boostrap distribution of the $T^{2,*}$ statistic
+\begin{equation}\label{e:pooled-boot-ext-two-sample}T^{2,*}=(\overline{Y}^*_{n_1}-\overline{Y'}^*_{n_2})^T[(\frac{1}{n_1}S^*_{1,{n_1}} + \frac{1}{n_2}S^*_{2,{n_2}})]^{-1}
+(\overline{Y}^*_{n_1}-\overline{Y'}^*_{n_2}),
+\end{equation}
+can be used to derive a p-value for the $H_0: \mu_{Y}=\mu_{Y'}.$
+
+\subsection{Simulation study}
+{\color{green} Considering the following simple example, see figure \ref{fig:simu-study}. We sample 500 points uniformly from an annulus with outer radius =1 and inner radius = 0.5; and an annulus with outer radius =1 and inner radius = 0.25. We repeat sampling 10 times for each type of annulus to form 10 samples for each group. From such point cloud data we construct Vietoris-Rips complex, calculate the corresponding persistence landscapes, and compute average persistence landscapes for each group. In degree 1, a two-sample z-test produces a p-value of 0.0003, which is expected since the two annuluses have different inner radius. Hence, at the significance level $\alpha =0.05$ we have compelling evidence that two annulus groups are significantly different.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=60mm]{figures/simulation_sample_1.png} \quad
+  \includegraphics[width=60mm]{figures/simulation_sample_2.png}
+  \caption{Examples of simulated samples: two annulus with different inner radius}
+  \label{fig:simu-study-diff}
+\end{figure}
+
+Furthermore, we continue to sample 500 points uniformly from an annulus with outer radius =1 and inner radius = 0.5, see figure \ref{fig:simu-study-same}. We repeat sampling 20 times and randomly divided them into two groups. We also construct Vietoris-Rips complex, calculate the corresponding persistence landscapes, and compute average persistence landscapes for each group. In degree 1, a two-sample z-test produces a p-value of 0.873. Hence, at the significance level $\alpha =0.05$ we do not have significant evidence showing that two groups differ from each other.
+}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=60mm]{figures/simulation_sample_3.png} \quad
+  \includegraphics[width=60mm]{figures/simulation_sample_4.png}
+  \caption{Examples of simulated samples: two annulus with same inner radius}
+  \label{fig:simu-study-same}
+\end{figure} 

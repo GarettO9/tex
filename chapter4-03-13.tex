@@ -1,0 +1,220 @@
+\chapter{Data Analysis on Stratified Spaces}
+
+\section{Sticky C.L.T. on Spiders}
+
+{\color{green} Results in this section are presenting  an elementary proof of the {\em Sticky CLT} in Hotz et al(2013)\cite{Hotz:2013}. To define a Spider, consider an arbitrary nonempty set $K$ of size at least $3$ and, for each of its elements, $i$, define the ray(leg) $L_i=\{(i,x):x\in [0,\infty)\}$. The Spider is formed by identifying the origins $(i,0),$ foal all $i \in K,$ which corresponds to joining the rays together at a common center $C$ (see figure \ref{fig:spider}).}
+
+\[
+S_K=\{(i,x):i\in K,x\in [0,\infty )\}
+\]
+where $(i,0),\dots,(j,0)$ for all $i,j \in K$, the equivalence class of all points of the form $(i,0)$, we denote by $C$, named {\em center of the spider}.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale = 0.6]{figures/spider_sp.jpg}
+\end{center}
+\caption{Spider, $S_p$}%
+\label{fig:spider}%
+\end{figure}
+
+Assume $X_i,i=1,\dots,n$ are i.i.d. random objects on a spider $S_K$, having legs $L_i,i=1,\dots,K$ and center $C$. Further, assume the intrinsic mean $\mu_I$ exists and the intrinsic variance is finite. Any probability measure $Q$ on $S_K$ decomposes uniquely as a weighted sum of probability measures $Q_K$ on the legs $L_K$ and an atom $Q_0$ at $C$. More precisely, there are nonnegative real numbers $\{w_k\}_{k=0}^p$ summing to 1 such that, for any Borel set $A\subseteq S_p$ , the measure $Q$ takes the value
+\[
+Q(A)=w_0Q_0(A\cap C)+\sum_{k=1}^p w_k Q_k(A\cap L_k).
+\]
+
+{\color{green} Assume $w_0=0$ and $x\in L_a$, the Fr\'echet function $F_X(x) = F(x) = E(\rho^2(X,x)).$ If there exists an unique minimizer for the Fr\'echet function $F(x)$, the minimizer is called intrinsic mean $\mu_I$ (based on the intrinsic distance $\rho$). If on each leg, the distance is Euclidean,} $F(x)$ is defined as follows,
+\begin{align*}
+ F(x) &= \sum_{i=1,i\neq a}^K \int_0^{\infty} (x+u)^2w_iQ_i(du) + \int_0^{\infty}(x-u)^2w_aQ_a(du) \\
+ &= x^2\sum_{i=1}^K \int_0^{\infty}w_iQ_i(du) +2x[\sum_{i=1,i\neq a}^K  \int_0^{\infty} uw_iQ_i(du) -  \int_0^{\infty} uw_aQ_a(du)]+ \sum_{i=1}^K  \int_0^{\infty}u^2w_iQ_i(du)\\
+ &=x^2+2[\sum_{i=1,i\neq a}^K v_i - v_a]x +const.
+\end{align*}
+where $v_i= \int_0^{\infty}uw_iQ_i(du)$.
+
+The minimizer of the quadratic form is $x^*=v_a-\sum_{i\neq a}v_i$, where $x \in L_a =\{(a,u):u\in [0,\infty)\}$. Thus, we have three situations:(i)$v_a-\sum_{i\neq a}v_i>0$ or $v_a>\sum_{i\neq a}v_i$, (ii)$v_a-\sum_{i\neq a}v_i=0$ or $v_a=\sum_{i\neq a}v_i$ and {iii} $v_a-\sum_{i\neq a}v_i<0$ or $v_a<\sum_{i\neq a}v_i$. In case(i), we have $\mu_I$ well defined on $L_a$, then classical C.L.T is applied. In case (ii), we can fold other legs into that half line opposite to $L_a$ then apply C.L.T. and since the negative part is undefined, so the result goes to a positive truncated normal distribution. In case (iii), for any $a\in \{1,\dots,K\}$, we have $\mu_I=C$, which shows that intrinsic mean $\mu_I$ sticks to the center $C$.
+
+
+\begin{enumerate}
+  \item $v_a>\sum_{i\neq a}v_i$ for some (unique) $a\in \{1,\dots,K\}$, then $\mu_I \in L_a$ and {\color{green} due to the consistency of the intrinsic sample mean, for $n$ large enough $\bar{X}_{I,n} \in L_a$ and $\sqrt{n}(\bar{X}_{I,n}-\mu_I)$} has asymptotically a normal distribution.
+  \item $v_a=\sum_{i\neq a}v_i$ for some (unique) $a\in \{1,\dots,K\}$, then after folding the legs $L_i,i\neq a$, into one half line opposite to $L_a$, $\sqrt{n}(\bar{X_n}-\mu_I)$ has asymptotically a positive truncated normal distribution.
+  \item $v_a<\sum_{i\neq a}v_i$ for all $a\in \{1,\dots,K\}$, then $\mu_I=C$ and there is $n_0$ s.t. $\forall n \geq n_0$, then $\bar{X}_{I,n}=C$ a.s.
+\end{enumerate}
+
+
+\section{Sticky C.L.T. on Piece-wise Linear Stratified Spaces}
+\subsection{Graphs}
+Consider the simplest graph $G$ (see figure \ref{f:graph}), which is formed from a spider $S_3$ with finite legs and connected two legs. Assume $X_i,i=1,\dots,n$ are i.i.d. random objects on $G$. Denote a weighted sum of probability measures $Q_k$ on the legs $L_k$ and an atom $Q_0$ at $C$. To build Fr\'echet function, we could cut $L_4$ at a point then bend the two pieces to form new legs $\tilde{L_2}$ and $\tilde{L_3}$(see figure 9), and then rescale legs to unit length. Thus, $X_i,i=1,\dots,n$ are i.i.d. random objects on $G$ with probability measures $\tilde{Q_k}$ on the legs $\tilde{L_k}$, ${\{\tilde{w_k}\}}^p_{k=0}$ summing to 1.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale = 0.6]{figures/graph.jpg}
+\end{center}
+\caption{Graph, $G$}%
+\label{fig:graph}%
+\end{figure}
+
+Therefore, the problem become s computing intrinsic mean on unit-length spider $S_3$. Assume $x\in L_a$, the Fr\'echet function is defined as follows,
+\begin{align*}
+  F(x) &= \sum_{i=1,i\neq a}^3 \int_0^1 (x+u)^2\tilde{w_i}\tilde{Q_i}(du)+\int_0^1(x-u)^2\tilde{w_a}\tilde{Q_a}(du) \\
+   &= x^2+2[\sum_{i=1,i\neq a}^3 \tilde{v_i}-\tilde{v_a}]x+const.
+\end{align*}
+where $\tilde{v_i}=\int_0^1u\tilde{w_i}\tilde{Q_i}(du)$.
+
+The intrinsic mean $\mu_I$ on the graph $G$ would follow a sticky C.L.T., if certain inequalities hold true.
+
+\subsection{Open books}
+Consider a 2-dimension Spider, which is called Open Book(see figure \ref{fig:openbook}). The Open Book is formed by joining half spaces(leaves), which are defined as $L_i=\{(i,x_1,x_2):x_1,x_2\in [0,\infty)\} i=1,\dots,K$, together at the spine $S=[0,\infty)$.
+\[
+O_K = \{(i,x_1,x_2):i\in K, x_1,x_2\in [0,\infty)\}.
+\]
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale = 0.8]{figures/open_book.jpg}
+\end{center}
+\caption{Open Book, $O_K$}%
+\label{fig:openbook}%
+\end{figure}
+
+Before discussing the Fr\'echet function and stickiness of the intrinsic mean, one have to define the distance $d(\textbf{x},\textbf{y})$. If two points $\textbf{x}=(x_1,x_2),\textbf{y}=(y_1,y_2)$ are on the same leaf, the distance between two points $d(\textbf{x},\textbf{y})=\|\textbf{x}-\textbf{y}\|$. If two points $\textbf{x},\textbf{y}$ are on the different leaves(see figure 11), one could replace point $\textbf{x}$ by $\textbf{x'}$ onto the half space opposite to $L_a$, then the distance is defined as $d(\textbf{x},\textbf{y})=\|\textbf{x'}-\textbf{y}\|$, where $\textbf{x'}=(x_1,-x_2)$.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale = 0.8]{figures/d_open_book.jpg}
+\end{center}
+\caption{Distance between points on different leaves}%
+\label{fig:op_diffleaves}%
+\end{figure}
+
+Assume $X_i, i=1,\dots,n$ are i.i.d. random objects on $O_k$. Denote a weighted sum of probability measure $Q_k$ on the legs $L_k$ and an atom $Q_0$ at $C$. Further, assume the intrinsic mean $\mu_I$ exists and the intrinsic variance is finite. W.L.O.G., assume $w_0=0$ and $x\in L_a$, the Fr\'echet function is defined as follows,
+
+\begin{align*}
+  F(\textbf{x}) & =  \sum_{i=1,i\neq a}^K \int_{O_K} \|\textbf{x'}-\textbf{u}\|^2w_iQ_i(d\textbf{u})+ \int_{O_K} \|\textbf{x}-\textbf{u}\|^2w_aQ_a(d\textbf{u}) \\
+   & =\|\textbf{x}\|^2-\sum_{i\neq a} 2\int_o^{\infty}\langle \textbf{x'},\textbf{u}\rangle w_iQ_i(d\textbf{u})-2\int_o^{\infty}\langle \textbf{x},\textbf{u}\rangle w_aQ_a(d\textbf{u})+\sum_{i=1}^K \int_0^{\infty}\|\textbf{u}\|^2w_iQ_i(d\textbf{u})\\
+   & =x_1^2-2[\sum_{i=1}^K \int_0^{\infty}u_1w_iQ_i^{(1)}(du_1)]x_1+x_2^2-2[\int_0^{\infty}u_2w_aQ_a^{(2)}(du_2)-\sum_{i\neq a}\int_0^{\infty}u_2w_iQ_i^{(2)}(du_2)]x_2+const. \\
+   & =x_1^2-2\sum_{i=1}^K v_i^{(1)}x_1+x_2^2-2[v_a^{(2)}-\sum_{i\neq a}v_i^{(2)}]x_2+const.
+\end{align*}
+where $v_i^{(j)}=\int_0^{\infty}uw_iQ_i^{(j)}(du)$.
+
+To minimize $F(\textbf{x})$ is to minimize the quadratic form for $x_1,x_2$ and the solution is $x_1^*=\sum_{i=1}^K v_i^{(1)}, x_2^*=v_a^{(2)}-\sum_{i\neq a}v_i^{(2)}$. Since $v_i^{(j)} \geq 0, x_1^*$ is always non-negative. Thus, one could apply C.L.T. on $x_1^*$ . However, for $x_2^*$, one have to discuss the three situations as did for the spider spaces. Therefore, in this case, if one separate the space into two directions, the stickiness of intrinsic mean would only occur on one direction, which is in a lower dimensional space. If for all a, $v_a^{(2)}<\sum_{i\neq a}v_i^{(2)}$, the intrinsic mean would stick to the spine S, but still has one direction free, mathematically, the intrinsic mean would follow a univariate normal distribution on the spine $S$.
+
+Also, we could consider 2D version graphs(see figure \ref{fig:2dgraph}). To discuss the stickiness, we could cut along a line on the top surface, then bend and re-scale to form an open book structure with boundaries. Therefore, the intrinsic mean would stick to the spine if for all $a, v_a^{(2)}<\sum_{i\neq a}v_i^{(2)}$.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale = 0.4]{figures/2Dgraph.jpg}
+\end{center}
+\caption{Distance between points on different leaves}%
+\label{fig:2dgraph}%
+\end{figure}
+
+
+\subsection{General case}
+Consider a piece-wise linear stratified space $M_K$, which is formed by joining n-dimensional half space $L_i=\{(i,x_1,\dots,x_n):x_1,\dots,x_n \in [0,\infty)\} i=1,\dots,K$, together at a m-dimensional space $(m<n)$. Let $d=n-m$, the space $M_K$ is defined as
+\[
+M_K=\{(i_1,\dots,i_d,x_1,\dots,x_n):i_1,\dots,i_d \in K,x_1,\dots,x_n \in [0,\infty)\}.
+\]
+Assume $x\in L_a$, the Fr\'echet function is defined as
+\[
+F(x)=\sum_{k=d+1}^n[x_k^2-2\sum_{i=1}^K v_i^{(k)}x_k]+\sum_{l=1}^d[x_l^2-2[v_a^{(l)}-\sum_{i\neq a}v_i^{(l)}]x_l]+const.
+\]
+{\color{green} Assume $E_l: \exists a\in \{1,\dots,K\}, v_a^{(l)} \geq \sum_{i\neq a}v_i^{(l)},$ and $\neg E_l : \forall a \in \{1,\dots,K\}, v_a^{(l)} < \sum_{i\neq a}v_i^{(l)},l =1,\dots, d.$}
+
+
+\begin{enumerate}
+{\color{green} \item For all $l=1,\dots,d$, $E_l$ occurs, for $n$ large enough, with probability 1, $\bar{X}_{I,n} \in L_a$ and $\sqrt{n}(\bar{X}_{I,n}-\mu_I) \to N_+$, where $N_+=max(0,N(0,\Sigma))$.
+\item For some $l=1,\dots,d, \neg E_l$ occurs, $\mu_I$ would stick to a lower dimensional spine space and asymptotically, $\sqrt{n}(\bar{X}_{I,n}-\mu_I)$ would follow a multivariate normal distribution on the low dimensional spine space}
+\end{enumerate}
+
+\section{Tree Spaces}
+Before introducing tree spaces, we first define stratified spaces. Stratified Space (Space With A Manifold Stratification) is a metric space $\mathcal{M}$ that admits a filtration $\emptyset= F_{-1} \subseteq F_0 \subseteq F_1 \dots \subseteq F_n \subset \dots =M = \cup_i F_i$, By closed subspaces, such that for each $ i=1,\dots,n, F_i/F_{i-1}$ is empty or is an $i$-dimensional manifold, called the $i$-th stratum. Tree space is an example of stratified space.
+
+
+A tree with $p$ leaves is a connected, simply connected graph , with
+a distinguished vertex, labeled $o$, called the root, and $p$ vertices of
+degree 1, called leaves, that are labeled from 1 to $p$. In addition, we
+assume that with all interior edges have positive lengths. (An edge
+of a p-tree is called interior if it is not connected to a leaf.)
+See Billera et. al.(2001)\cite{BILLERA:2001}.
+
+Now consider a tree $T$, with interior edges $e_1,…,e_r$ of lengths
+$l_1,…,l_r$, respectively. If $T$ is binary, then $r = p - 2$, otherwise $r < p - 2$. The vector${(l_1,…,l_r)}^T$ specifies a point in the positive open orthant ${(0,\infty)}^r$.
+
+An $p$-tree has the maximal possible number of interior edges $p-2$ and thus determines the largest possible dimensional orthant, when it is a binary tree; in this case the orthant is $p-2$ dimensional. The orthant corresponding to each tree which is not binary appears as a boundary face of the orthants corresponding to at least three binary trees; in particular the origin of each orthant corresponds to the (unique) tree with no interior edges. We construct the space $T_p$ by taking one $p-2$ dimensional orthant for each of the $(2p-3)!!$ possible binary trees, and gluing them together along their common faces.
+
+
+\subsection{CLT on tree space}
+
+Assume $X_i, i =1, \dots, n$ are i.i.d. random objects on a spider $S_p,$ having legs $L_a, a = 1, \dots p,$ and center $C.$ Further, assume the intrinsic mean $\mu_{X_1,I}$ exists and the intrinsic variance is finite. Any probability measure $Q$ on $S_p$ decomposes uniquely as a weighted sum of probability measures $Q_k$ on the legs $L_k$ and an atom $Q_0$ at $C$ (Hotz et. al.(2013))\cite{Hotzetal:2013}.  More precisely, there are nonnegative real numbers $\{w_k\}_{k=0}^p$ summing to~$1$ such that, for any Borel set $A
+\subseteq S_p$, the measure $Q$ takes the value
+\begin{equation}\label{e:prob-meas-on-spider}
+  Q(A) = w_0 Q_0(A \cap C) + \sum_{k=1}^p w_k Q_k(A \cap L_k).
+\end{equation}
+We will consider the nontrivial case when the moments $ \nu_a = E(Q_a), a = 1, \dots, p$ are all positive. See details in section 4.1, a similar result as (Hotz et. al.(2013))\cite{Hotzetal:2013} with different proof procedure. Basrak(2010)\cite{basrak:2010} proved a similar result for distributions on  metric binary trees.
+
+According to Basrak(2010)\cite{basrak:2010} : Limit theorems on ( binary ) trees will need minor adjustments, since on a general tree, the barycenter can split the tree into more than three subtrees. Nevertheless, asymptotically, the inductive mean will have one of the three types of behavior described in Theorem 3 in Basrak(2010)\cite{basrak:2010}, meaning that the stickiness phenomenon is still present for distributions on trees.
+
+\subsection{CLTs on graphs including cycles }
+The above comment from Basrak(2010)\cite{basrak:2010} does not extend to arbitrary finite, connected graphs, since graphs usually have cycles (see Figure \ref{f:graph}).
+\begin{figure}[b]
+\begin{center}
+\includegraphics[scale = 0.42]{figures/graph.png}
+\caption{Bicyclic graph } \label{f:graph}
+\end{center}
+\end{figure}
+The key property of metric acyclic graphs (trees), is that they are CAT(0) and that a random object on such a space with finite intrinsic variance has an intrinsic mean. There are random objects on a circle having an intrinsic mean set with at least two points. In fact the intrinsic mean set may contain an arbitrary number of points, or be even the entire circle.
+However, Basrak's condition for trees can be extended to the case of graphs in {\em some} general cases even if the graph $G$ has cycles with positive mass on any arc of a cycle. In our approach, we have in mind graphs with the structure of path metric spaces in the sense of Gromov (1999), p.11.\cite{Gromov:1999}\\
+%
+Consider the case that the Fr\'echet mean is unique, to be denoted by $\mu_I.$ In this case, by consistency of the intrinsic sample mean set (Ziezold(1977)\cite{Zi:1977}), any measurable intrinsic sample mean $\hat \nu_{I,n}$ selected from the sample mean set, converges a.s. to $\mu_I,$ and since around $\mu_I$ the graph is homeomorphic to $\mathbb R,$ the intrinsic sample mean behaves like in Theorem 2.2.6 (i).
+
+Assume $\mu_I$ is a vertex, and there is a small neighborhood of $\mu_I$ that looks like a spider $S_p$
+with center $C=\mu_I$ and with $p$ legs, $p\ge2$, such that each leg belongs to a different connected component
+of $G\backslash\mu_I$. Then the sample Fr\'echet mean behaves like in Theorem 2.2.6.
+More generally, given a unique Fr\'echet mean, $\mu_I$, there is a small neighborhood of $\mu_I$ that
+looks like a spider $S_p$ with center $C=\mu_I$ and legs $L_a$ oriented such that $C$ is the starting point of the leg.
+\\
+For each $x\in G$ and leg $L_a$, $d(x,\xi)$ is either increasing or decreasing for $\xi\in L_a$.
+We define $\varepsilon_a(x)=+1$ if increasing and $\varepsilon_a(x)=-1$ if decreasing.
+Then $\mu_I$ is sticky if for all legs $L_a$
+\begin{equation}\label{sticky} E(d(X,\mu_I)\varepsilon_a(X))>0.
+\end{equation}
+This is easily identified as a condition that implies that $\mu_I$ is a local minimum
+of the Fr\'echet variance. The quantity $M(a)= E(d(X,\mu_I)\varepsilon_a(X))$ is called
+the {\em net moment in the direction of } $L_a$.
+\\
+As an aside, one can consider for any $\xi\in G$ its star neighborhood $S_\xi$ and the ``derivative''
+in the direction of leg $L_a$ of $S_\xi,$ given by
+\begin{equation}\label{derivative}D_{L_a}F_d = E(2d(X,\xi)\varepsilon_a(X)).
+\end{equation}
+%
+\begin{remark} It would be useful to  consider the case when the probability distribution of $X$ is concentrated in a
+dense countable subset of the graph $G$. (For example in the circle $S^1$ at rational angles
+from some base point. At every rational angle the Fr\'echet function can not be minimal,
+since the antipodal point carries mass.)
+\iffalse\\
+Returning to the Fr\'echet mean $\mu_I$, it follows that for large $n$ and samples $X_1,\ldots,X_n$ and leg $L_a,$ then
+\begin{equation}\label{e:limit-h}\frac1n\sum_{i=1}^n d(X_i,\mu_I)\varepsilon_a(X_i)\toinD E(d(X,\mu_I)\varepsilon_a(X))>0 \hbox{ almost surely.}
+\end{equation}
+Therefore, as in Theorem\ref{t:clt-on-spider}(iii), with high probability $\mu_I$ is a local minimum for the Fr\'echet function corresponding to the sample.
+One should show that with high probability $\mu_I$ is a point of absolute minimum for the Fr\'echet function corresponding to the empirical.
+\fi
+\end{remark}
+%
+\begin{remark} One may note that in the case of trees, and in particular of in case of data on a spider, the condition of stickiness in this section is equivalent with the condition in Theorem 2.2.6. Details are given in Hendriks and Patrangenaru(2013)\cite{ElHePaVa:2014}. Consider the situation where $\mu_I$ is a vertex, and $C_a$ is a connected component of $G\backslash\{\mu_I\}$ that has a unique edge joined to $\mu_I.$
+Then $G_a=C_a\cup\mu_I$ is a subgraph of $G$. For each $x\in G_a$ there is the intrinsic distance from
+$x$ to $\mu_I$, and with respect to the probability $Q_a$ conditional to be in $C_a$ there is an
+expected intrinsic distance, called the moment (of $Q_a$ or $G_a$ with respect to $\mu_I$), which we label $m_a.$ The condition for stickiness is equivalent in this case to
+$m_a < \sum_{b \neq a}m_a,$ which in the case of a star tree (spider), neighborhood of the Fr\'echet mean, is the right notion to study the empirical limit behavior, equivalent to the condition in Theorem 2.2.6 (iii).
+\end{remark}
+\begin{remark} Certain complications arise in describing stickiness phenomena, in case
+when the graph includes a cycle of positive probability mass. Consider for example the case
+of a simple graph such as the circle, realizable as a one vertex, one edge graph.
+See Hotz and Huckemann (2014)\cite{HsHt:2014}. In this case, if $\mu_I$ is a Fr\'echet mean, then the antipodal point, $-\mu_I$, must have probability $0.$
+Even, if the density in a neighborhood of $-\mu_I$ is continuous, then the density at $-\mu_I$
+cannot exceed $(2\pi)^{-1}$.
+If the density is below $(2\pi)^{-1}$ Hotz and Huckemann (2014)\cite{HsHt:2014} prove a central limit theorem to normal distribution.
+\end{remark}
+
+From the discussion above, one have that central limit theorem hold for Fr\'echet means in the spaces of phylogenetic trees with three and four leaves and the sample Fr\'echet means would be closely associated with multivariate Gaussian distributions. From statistical theory, non-parametric bootstrap and hypothesis testing could be applied on the tree spaces.
+
+\subsection{Extrinsic analysis on tree spaces}
+As we discussed above, the stickiness might happen under certain conditions. The disadvantage of stickiness is that it would lead to a less meaningful interpretation of the statistical analysis. And since intrinsic mean is often unique, an extrinsic data analysis based on extrinsic mean sets may be helpful. Note that computations of extrinsic sample means on manifolds are faster than their intrinsic counterparts, see Bhattacharya et al. \cite{RbLeXlVpMc:2012}. In general $T_p$ can be embedded in $\mathbb{R}$, $k=2^p-p-2$ (see Ellingson et al.\cite{ElHePaVa:2014}). 

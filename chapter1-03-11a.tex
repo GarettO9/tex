@@ -1,0 +1,69 @@
+\chapter{Overview}
+
+
+Object data consists of objects represented as points on a manifold or on a stratified space(object space) whose structure is sufficiently complicated (e.g., has some non-Euclidean geometry, or nontrivial topology) to pose significant challenges to standard statistical analysis. Usually, one way to proceed with object data analysis consists of the following steps:
+\begin{itemize}
+  \item understanding the object space of features extracted from images, including 3D scenes
+  \item defining parameters associated with distributions on the object space and
+  \item performing statistical analysis of  the object space.
+\end{itemize}
+Each of these steps is highly nontrivial.
+
+{Algebraic} Topology produces \emph{homology invariants} that lend themselves to investigating holes or voids in the underlying structure { of a topological space}. A multi-scale summary of these topological features is provided by applying topological data analysis to distance (i.e., \emph{metric}) data.
+
+Topological data analysis(TDA) methods are quite flexible, and there are many possible ways to apply them to object data. In this paper, we will use \emph{persistent homology} and { \em{Fr\'echet function techniques}}. The crucial step is to encode the object data through an increasing sequence of spaces containing enough structure so that the subsequent statistical analysis would be successful. We will represent the object data by a finite sample of points { for persistent homology}. We will build an increasing family of \emph{simplicial complexes}, called \emph{Vietoris-Rips complexes}, from the pairwise distances between these points. We will calculate their persistent homology and use \emph{death vectors} and \emph{persistence landscapes} to convert this data to vectors. These vectors that constitute our topological summary of the object data would assist in our statistical analysis. We will introduce the new{ Fr\'echet function techniques }as well. One assumes that the expected square distance from a random point on a compact object space is a {\em Morse function} and in certain cases, one analyzes the asymptotic behavior of the set of critical points and values of this function.
+
+Data analysis on stratified spaces was first introduced in Statistics after a brainstorming meeting of V. Patrangenaru and E. Miller that concluded in the creation of a working group in a 2010-2011 program of Object Data Analysis organized by J. S. Marron at SAMSI (see Bhattacharya et al (2013)\cite{PaBuOs:2013}). A {\em stratified space (Space With A Manifold Stratification)} is a metric space $\mathcal{M}$ that admits a filtration $\emptyset= F_{-1} \subseteq F_0 \subseteq F_1 \dots \subseteq F_n \subset \dots =M = \cup_i F_i$, By closed subspaces, such that for each $ i=1,\dots,n, F_i/F_{i-1}$ is empty or is an $i$-dimensional manifold, called the $i$-th stratum.
+
+Examples of stratified sample spaces, which are not themselves manifolds include similarity shape spaces (Kendall et.al.(1999))\cite{Kbetal:1999}, affine shape spaces (Groisser \& Tagare (2009))\cite{GdTh:2009} and projective shape spaces (Mardia \& Patrangenaru (2005))\cite{MkPv:2005}. Spaces of positive semi-definite matrices, which arise as data points in Diffusion Tensor Imaging (Schwartzman et.al. (2008))\cite{Saetal:2008}, and tree spaces (Billera et.al. (2001)\cite{BILLERA:2001}, Wang \& Marron(2007)\cite{wang:2007}), are additional examples of stratified sample spaces.
+
+
+A phylogenetic tree is a directed tree (connected, simply connected graph), having a distinguished vertex, that is ancestor of all other vertices, called {\bf root}; all vertices that have no descendants are called {\bf leaves} of the phylogenetic tree. In a phylogenetic tree, each edge is called a {\bf branch.} Each vertex where the two branches meet is called a {\bf branching point}, or node. A node is the most recent common ancestor of all species on the other vertices of those branches.
+
+Deoxyribonucleic acid  (DNA) sequences can be used to draw a phylogenetic tree. A nucleotide consists of a sugar molecule (either ribose in ribonucleic acid (RNA) or deoxyribose in DNA) attached to a phosphate group and a nitrogen-containing base; the bases used in DNA are purines adenine (A) and guanine (G), pyrimidine cytosine (C) and pyrimidine thymine (T). In RNA, the base pyrimidine uracil (U) takes the place of T. To construct a tree, we’ll compare the RNA or DNA sequences of different species, or individuals. Related individuals have a common ancestor. Before species split into separate descendents, they had exactly the same RNA (or DNA). But as species evolve and diverge, they will accumulate changes in the DNA sequences. We can use these changes in the DNA to tell how closely related two individuals are. If there are not very many differences, they are probably closely related; if there are many changes, they might be distant relatives. \\
+%
+The DNA sequences are double stranded made of letters A,G, C and T, and RNA sequences made of letters A, G, C and U. Chromosomes are thread-like structures located inside the nucleus of animal and plant cells. Each chromosome is made of protein and a single molecule of DNA. Passed from parents to offspring, DNA contains the specific instructions that make each type of living creature unique. A gene is an ordered sequence of nucleotides located in a particular position on a particular chromosome that encodes a specific functional product (i.e., a protein or RNA molecule) Biologists usually use come from one homogenous sequence, which in the biologist's language concerns the relationship between gene trees and genes that are made from one tree. The gene sequence might be about 200 base pairs long. One of the problems that has occurred in the last 40 years is that biologists believe that the way evolution works is that there would only be one {\em species tree}. Different genes have different histories, so you get different gene trees. Putting them together is a statistical problem that helps the study of the evolutionary process.
+A phylogenetic tree with $p$ leaves is an equivalence class based on a certain equivalence, of a DNA-based connected directed graph of species with no loops, having an unobserved {\em root} (common ancestor) and $p$ observed {\em leaves} (current observed species of a certain family of living creatures). A tree with $p$ leaves is a simply connected graph with a distinguished vertex, labeled $o$, called the root, and $p$ vertices of degree 1, called leaves, that are labeled from 1 to p. In addition, we assume that all interior edges have positive lengths. An edge of a p-tree is called interior if it is not connected to a leaf.  Now consider a tree T, with interior edges $e_1,\dots, e_r$ of lengths $l_1,\dots, l_r$ respectively. If T is binary, then $r = p-2,$ otherwise $r < n - 2.$ The vector $(l_1,\dots, l_r)^T$ specifies a point in the positive open {\it orthant} $(0, \infty)^r.$  That is to say that a binary $p$-tree has the maximal possible number of interior edges and thus determines the largest possible dimensional orthant; in this case the orthant is $p - 2$-dimensional. The orthant corresponding to each non-binary tree appears as a boundary face of the orthants corresponding to at least three binary trees. In particular, the origin of each orthant corresponds to the (unique) tree with no interior edges, which is known as the {\em star tree}. The space $T_p$ is constructed by taking one $p-2$-dimensional orthant for each of the $(2p - 3)!!$ possible binary trees and gluing them together along their common faces. Note that tree spaces are {\it not} manifolds. Singularities (points where the space does not have a tangent space) are present in the tree space structure. For further detail on phylogenetic trees and the construction of the tree space, see Billera {\em et al.}(2001)\cite{BILLERA:2001}. Phylogenetic trees with $p$ leaves are points on a metric space $T_p$ that has $p-2$ dimensional stratification. In particular, the space of trees with 3 leaves is $T_3 = S_3$, a $3$-spider, which is the union of three line segments with a common end (see Figure \ref{f:ts}, left). For a probability measure on $S_p,$ if none of the the ``legs" of the $p$-spider has a dominant expected mean distance to the center of the spider, then the Fr\'echet mean is the star tree. This result will be stated more formally in the following section and extended to more general spaces. $T_4$ is a two dimensional stratified space obtained from $15 = (2\times 4 - 3)!!$ 2D quadrants glued according to tree identification rules (see Billera et. al.(2001)\cite{BILLERA:2001}). Interior points of these quadrants are combinatorial binary trees with four leaves, the coordinates of an interior point being given by the two interior edges of a binary tree in one of these combinatorial binary trees. Points on the boundaries of the quadrants, correspond to combinatorial trees with four leaves, which are obtained from a  combinatorial binary tree by shrinking one of the interior edges to zero length.
+\begin{figure}[h]\label{f:tree-spaces}
+%$T_3$.
+\includegraphics[scale = 0.42]{figures/t3.jpg}
+\includegraphics[scale = 0.42]{figures/t4.jpg}
+\includegraphics[scale = 0.40]{figures/t5.jpg}
+\caption{Tree spaces $T_3, T_4, T_5$.} \label{f:ts}
+\end{figure}
+ Therefore a representation of $T_4$ as a surface with singularities can be obtained from the polyhedral surface given in Figure \ref{f:t4} by identifying the edges labeled with the same letter. While this is a 3D pictorial representation only, in fact, as mentioned in Section 3, given that $2^4 - 4 - 2 = 10,$ $T_4$ is embedded in $\mathbb R^{10}$ having the {\em star tree} at the origin. In this representation, the intersection of a small sphere in $\mathbb R^{10}$ centered at the origin with $T_4$ is the so called {\em Petersen graph}. An edge of Petersen graph is the transverse intersection of one quadrant with a sphere, thus there are $15$ edges, and a vertex is the point where one of the coordinate axes pierces the sphere, therefore there are $10$ vertices ( see  figure \ref{f:Petersen}).
+\begin{figure}[!ht]
+\begin{center}
+\vspace{-0.45cm}
+\includegraphics[scale=0.3]{figures/t4-embedded.png}
+\caption{A 2D stratified space - $T_4$, space of trees with four leaves} \label{f:t4}
+\end{center}
+\end{figure}
+
+\begin{figure}[!ht]
+\begin{center}
+\vspace{-0.45cm}
+\includegraphics[scale=0.4]{figures/Petersen.png}
+\caption{Petersen graph} \label{f:Petersen}
+\end{center}
+\end{figure}
+
+The remainder of this paper will focus on data analysis for low-dimensional tree spaces and simple graphs.
+
+\section{Description of Contributions}
+
+In this section I clearly describe specifically what are the contributions to the various research results in
+this dissertation, and which of these have been published.
+\begin{itemize}
+  \item I introduced a framework of a asymptotic $\chi^2$-test for persistence landscapes.
+  \item I proved new proof for a Central Limit Theorem on low dimensional tree spaces.
+  \item I built a three steps procedure for analyzing RNA sequences on tree spaces.
+  \item I wrote codes for applying TDA for medical imaging data and visualizing phylogenetic trees on low-dimensional tree spaces.
+\end{itemize}
+
+My contributions to the publications, which are published, submitted or tentatively published, are:
+\begin{itemize}
+    \item C. Shen and V. Patrangenaru 2020 \cite{ScPv:2020}
+    \item C. Shen, V. Patrangenaru and R. Moore 2021 \cite{Shen:2021}
+    \item A. Dixon, V. Patrangenaru and C. Shen 2020 \cite{Dixon:2020}
+\end{itemize} 

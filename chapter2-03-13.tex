@@ -1,0 +1,1180 @@
+\chapter{Preliminaries}
+
+\section{Almost Sure Convergence, Convergence in Probability and
+Consistency of Estimators.}
+For details on the results in this preliminary section, see eg Chapter 2 in Patrangenaru and Ellingson (2015)\cite{PaEl:2015}.
+
+Given the i.i.d.r. vectors $X_1, \dots, X_n$ from a distribution $Q,$ a minimal requirement of any
+reasonable estimator $U_n:=U_n(X_1, \dots, X_n)$ of a population
+parameter $\gamma$ is that of \emph{consistency}.
+
+\begin{definition} \label{df6.1} The statistic $U_n$ $(n\ge 1)$ is said
+to be a \emph{consistent estimator} of a parameter $\gamma = \gamma(Q)$, if
+$U_n$ converges to $\gamma$ in probability: $U_n
+\,\overset{P}{\longrightarrow}\,\gamma$, that is to say
+\begin{equation}\label{conv_in_prob2const}
+P(\|U_n - \gamma\|>\varepsilon) \longrightarrow 0 \quad \text{as}\; n
+\to \infty, \;\text{for every}\; \varepsilon  >0.
+\end{equation}
+\end{definition}
+
+More generally, a sequence of random vectors $Y_n$ is said to
+\emph{converge to a random vector $Y$ in probability}, $Y_n
+\overset{P}{\longrightarrow} Y$, if
+\begin{equation}\label{conv_in_prob2var}
+P (\|Y_n - Y\|>\varepsilon) \longrightarrow 0 \quad \text{as}\; n \to
+\infty, \;\text{for every}\; \varepsilon > 0.
+\end{equation}
+In (\ref{conv_in_prob2const}), $Y$ is the constant random vector
+$Y = \gamma$.
+
+\begin{proposition}
+\label{conv-prob-stable-cont-lemma} Suppose $U_n$ and $V_n$ are two
+sequences of random vectors such that $U_n
+\overset{P}{\longrightarrow} a, V_n \overset{P}{\longrightarrow} b$.
+If $g (u,v)$ is a function (of two vector variables) which is continuous at
+$(a,b)$, then $g(U_n, V_n) \overset{P}{\longrightarrow} g (a,b)$.
+\end{proposition}
+
+\begin{remark}\label{conv-prob-stable_cont-remark}
+Proposition \ref{conv-prob-stable-cont-lemma} extends to any fixed
+number, say $k$, of sequences $U_n^{(i)}
+\overset{P}{\longrightarrow} a_i, 1 \leq i \leq k$, and a function
+$g(u_1, u_2, \dots, u_k)$ of $k$ vectors which is continuous at
+$(a_1, \dots, a_k)$, yielding: \\ $g(U_n^{(1)}, U^{(2)}_n, \dots,
+U^{(k)}_n) \overset{P}{\longrightarrow} g (a_1, a_2, \dots, a_k)$.
+\end{remark}
+\begin{proposition}\label{consistency_prop1}
+(a) If, for some $p > 0, E\|U_n - \gamma\|^p \to 0$, then $U_n$ is a
+consistent estimator of $\gamma)$.  (b)~If $U_n$ is an unbiased
+estimator of $\gamma$ and the total variance $tVar (U_n) \to 0$, then $U_n$ is a
+consistent estimator of~$\gamma$.
+\end{proposition}
+\begin{corollary} Assume $U_n, V_n$ are random variables.
+\label{co6.3}
+ If $U_n \overset{P}{\longrightarrow} a$,  $V_n
+\overset{P}{\longrightarrow}b$ then (i)~$U_n + V_n
+\overset{P}{\longrightarrow} a+b$, (ii)~$U_nV_n
+\overset{P}{\longrightarrow} ab$, and (iii)~assuming $b \neq 0$,
+$U_n/V_n \overset{P}{\longrightarrow} a/b$.
+\end{corollary}
+
+\subsection{Convergence in distribution ( weak convergence )}
+For this section, see eg Ferguson (1996)\cite{Fe:1996}.
+\begin{definition}\label{d:weak-conv} A sequence of random vectors $Y_n, n \in \mathbb N, $
+converges in distribution (or in law) to a random vector Y, if the
+sequence of joint c.d.f.'s $F_{Y_n}(y)$ converges to $F_Y(y)$ at all
+vectors $y$ where $F_Y$ is continuous. Notation
+$Y_n \,\to_d\, Y.$
+\end{definition}
+The following, including the proofs, is a combination of the Helly-Bray theorem with the
+continuity theorem.
+\begin{theorem}\label{t:Helly-Bray-continuity} Assume $X_n, n \in \mathbb N, $ is a
+sequence of random vectors in $\R^m.$ The following are equivalent:\\
+a. $X_n \,\to_d\, X.$\\
+b. $Ef(X_n) \longrightarrow Ef(X) = \int_{\R^m} f d P_X \quad
+\text{as}\; n \to \infty$ for all real-valued continuous functions
+$f$ on $\mathbb{R}^m,$ with compact support. \\ c. $X_n$ converges
+in distribution to $X$, that is
+\begin{equation}%\tag{2.39}
+\label{eq:weak-conv}
+ Ef(X_n) \longrightarrow Ef(X) \quad
+\text{as}\; n \to \infty
+\end{equation}
+for all bounded real-valued continuous functions $f$ on
+$\mathbb{R}^m.$ \\ d. $Ef(X_n) \longrightarrow Ef(X) \quad
+\text{as}\; n \to \infty$ for all measurable functions $f$ on
+$\mathbb{R}^m,$ such that $X$ takes values on the set of points of
+continuity of $f$ with probability $1.$ \\ e. The sequence of
+characteristic functions of $X_n$ converges to the characteristic
+function of $X.$
+\end{theorem}
+
+The most important convergence in distribution theorem is the following
+theorem, abbreviated as \emph{CLT}.
+\begin{theorem}[Central Limit Theorem\index{Central Limit Theorem}]
+\label{th:CLT} If $Y_n$ is a sequence of i.i.d.r.vec.'s in
+$\R^m$ with common mean vector zero and a finite common covariance
+matrix $\Sigma$, then
+\begin{equation}%\tag{2.43}
+\label{eq:clt}
+ n^{-\frac{1}{2}} (Y_1 + \dots + Y_n)
+\to_d V \sim N_m(0_m, \Sigma).
+\end{equation}
+\end{theorem}
+
+\subsection{Consistency of sample moments}
+\label{sc6.3}
+\begin{example}
+\label{ex6.1} \textit{(Consistency of the Sample Mean)}.
+%\index{consistency!of sample mean}
+Let $X_1, \dots, X_n$ be
+independent observations from an unknown multivariate distribution of which we
+assume a finite covariance matrix $\Sigma.$ Let $U_n (X) = \overline{X} =
+\frac{1}{n}(X_1 + \dots + X_n)$ be used as an estimator of the unknown
+population mean vector $\mu$.  Since $E \overline{X} = \mu$, and
+$\text{tvar} (\overline{X}) = \frac{1}{n}(\sigma_1^2+\dots \sigma_m^2) \to$ as $n \to \infty$, it
+follows from Proposition \ref{conv-prob-stable-cont-lemma}, that
+$\overline{X}$ is a consistent estimator of $\mu$.
+\end{example}
+\begin{example}
+\label{ex6.2} \textit{(Consistency of Sample Moments)}.
+%\index{consistency!of sample moments}
+Suppose a random sample $X_1$,
+$\dots$, $X_n$ is taken from a multivariate distribution with a finite $k$-th
+moment, for some $k \geq 1$ (i.e., $E\|X_1\|^k < \infty)$. Then it can
+be shown by the law of large numbers (LLN) that the sample
+moments $\widehat m_{r_1\dots r_m}$ are consistent estimators of
+population moments $m_{r_1\dots r_m}$ for ${r_1+\dots + r_m}=1,\dots, k$,
+\begin{eqnarray}
+\label{eq6.7b} \widehat{m}_{r_1\dots r_m} = \frac{1}{n} \sum^n_{j=1} X_j^{r_1}\dots X_j^{r_m}
+\overset{P}{\longrightarrow} E (X_1^{r_1}\dots X_1^{r_m}) &=& m_{r_1\dots r_m}
+\qquad(\text{the $r_1\dots r_m$-th
+`population moment')} \nonumber \\
+%\begin{equation}%\tag{2.7}
+ r_1+\dots + r_m &=& 1,2,\dots,k.
+\end{eqnarray}
+For the sake of simplicity, for a short while, in this section regarding sample moments, we consider only the
+univariate case. The results naturally extend in a multivariate setting. Note that in the univariate case, $\widehat{m}_r$ is an unbiased estimator of $m_{r}$ $(r =
+1,2,\dots, k)$. Hence if $E X^{2k} \equiv m_{2k} < \infty$, then it
+follows from Proposition \ref{consistency_prop1} that
+$\widehat{m}_r$ is a consistent estimator of $m_r$ $(r = 1,2, \dots,
+k)$.  The LLN implies that it is enough to assume $E|X|^k <
+\infty$.  Next, we consider the centered population moments $\mu_r = E
+(X - m_1)^r$, where $m_1 = \mu$ is the mean of the distribution
+(population).  A natural estimator of $\mu_r$ is the (corresponding)
+centered $r$-th sample moment $\widehat{\mu}_r = \frac{1}{n}
+\sum^n_{j=1} (X_j - \overline{X})^r$. Note that by the binomial
+expansion,
+\begin{eqnarray}\label{eq6.8}%\tag{2.8}
+\hat{\mu}_r = \frac{1}{n} \sum^n_{j = 1} \{X^r_j - {r\choose 1}
+%\begin{smallmatrix}r\\1\\\end{smallmatrix}
+ X^{r-1}_j \overline{X} + \cdots + (-1)^t
+{r \choose t}
+%\left(\begin{smallmatrix}r\\t\\\end{smallmatrix}\right)
+X^{r-t}_j \overline{X}^t + \nonumber\\
+\cdots + (-1)^r \overline{X}^r\}\nonumber\\
+= \frac{1}{n} \sum^n_{j = 1} \sum^r_{t = 0} (-1)^t {r\choose t}
+%\left(\begin{smallmatrix}r\\t\\\end{smallmatrix}\right)
+X^{r-t}_j \overline{X}^t
+= \sum^r_{t = 0} (-1)^t {r\choose t}% \left(\begin{smallmatrix}r\\t\\\end{smallmatrix}\right)
+\overline{X}^t \widehat{m}_{r - t} \cdot \nonumber\\
+ =\sum^r _{t = 0} (-1)^t {r\choose t} %\left(\begin{smallmatrix}r\\t\\\end{smallmatrix}\right)
+ \widehat{m}_{r - t} \widehat{m}^t_1.
+\end{eqnarray}
+\end{example}
+By repeated application of
+Proposition~\ref{conv-prob-stable-cont-lemma} it follows that the
+last sum converges in probability to
+\begin{equation}\label{eq6.9}%\tag{2.9}
+\sum^r_{t = 0} (-1)^t {r\choose t}
+%\left(\begin{smallmatrix}r\\t\\\end{smallmatrix}\right)
+ m_{r - t}
+m^t_1 = E (X - m_1)^r,
+\end{equation}
+provided $\widehat{m}_{r^\prime} \overset{p}{\rightarrow}
+m_{r^\prime}$ as $n \to \infty$ $(r^\prime = 1, \dots, r)$.  The
+latter (namely, (\ref{eq6.9})) is assured for all $r^\prime = 1,
+\dots, r$ if $E X^{2r} < \infty$ (by Proposition
+\ref{consistency_prop1}).  Once again this last requirement may be
+relaxed to $E|X^r| < \infty$, by the SLLN.  Thus \emph{sample
+moments}, raw as well as centered, are strongly \emph{consistent
+estimators} of the \emph{corresponding population moments} if the
+corresponding population moments are finite.
+
+\begin{remark}
+\label{rm6.3} Although the `raw' sample moments $\widehat{m}_r$ are
+unbiased estimators of the corresponding population moments $m_r$
+(if $m_r$ is finite), this is not true for centered sample moments
+$\mu_r$, $r \geq 2$.  For example, writing $\mu = m_1$, $\sigma^2 =
+\mu_2$, and assuming $\sigma^2>0$, one has
+\begin{eqnarray}\label{eq6.11} E \hat{\mu} _2 &=& E
+\left\{\frac{1}{n} \sum^n_{j = 1} (X_j - \overline{X})^2\right\} = E
+\left\{\frac{1}{n} \sum^n_{j = 1} [X_j -
+\mu - (\overline{X} - \mu)]^2\right\} \nonumber\\
+& =& E \left\{\frac{1}{n} \sum^n_{j = 1} (X_j - \mu)^2 +
+(\overline{X}
+- \mu)^2 - 2 (\overline{X} - \mu)^2\right\} \nonumber\\
+&=&E \left\{\frac{1}{n} \sum^n_{j = 1} (X_j - \mu)^2 - (\overline{X}
+- \mu)^2\right\} = \mu_2 - \frac{\mu_2}{n} = \sigma^2 -
+\frac{\sigma^2}{n}
+\nonumber\\
+%\tag{2.10}
+&=& \left(1 - \frac{1}{n}\right) \sigma^2 \neq \mu_2.
+\end{eqnarray}
+\end{remark}
+
+We now return to the multivariate case.
+%Slutsky is next
+
+\begin{theorem}[Generalized Slutsky Theorem]\label{thm:gen-slutsky}
+  Suppose $U_n, V_n, W_n$ $(n \geq 1)$ are three
+sequences of random vectors such that $U_n
+\overset{P}{\longrightarrow} a$, $V_n \overset{P}{\longrightarrow}
+b$, $W_n \to_d W$. Let $h (u, v,
+w)$ be a function valued in $\R^q,$ which is continuous on a neighborhood
+$B_{\delta_1}( a )\times B_{\delta_2}( b ) \times \R^m$ for some
+$\delta_1
+> 0$, $\delta_2 > 0$. Then $h(U_n, V_n, W_n)
+\to_d h$ $(a, b, W)$.
+\end{theorem}
+
+\begin{theorem}(Cramer's delta method\index{Cramer's delta method})
+\label{thm:Cramer} Theorem
+2.2 extends to the case where $Z_j$, $j \geq 1$, are
+i.i.d.\ $k$-dimensional random vectors with mean vector $\mu$ and
+covariance matrix $\Sigma = ((\sigma_{ij}))$, while $H$ is
+vector-valued and continuously differentiable (as a function of $k$
+variables) in a neighborhood of $\mu$.  In this case
+\begin{equation}%\tag{2.56}
+\label{eq6.56} \sqrt{n} [H (\overline{Z}) - H (\mu)]
+\to_d D_\mu H \cdot V = N_m(0,
+D_\mu H \Sigma D_\mu H^T),
+\end{equation}
+with $D_\mu H = (\partial H^j(z)/\partial z_i)_{i =1,\dots, k, j =
+1, \dots, p}|z = \mu, $ and $V$ is $N_k(0, \Sigma)$.
+\end{theorem}
+\begin{example}[asymptotic distribution of the studentized sample mean\index{asymptotic distribution of the studentized sample mean}]
+\label{ex:student-p} Let $Y_n$ be a sequence of i.i.d.
+$p$-dimensional random vectors with a positive covariance matrix
+$\Sigma.$ The studentized $p$-dimensional version of the
+$t$-statistic is given by
+\begin{eqnarray}
+\label{eq2.57} T_n &=& \sqrt{n} S_{u,n}^{-\frac{1}{2}}(\overline{Y}
+- \mu)=\sqrt{n-1} S_{n}^{-\frac{1}{2}}(\overline{Y}
+- \mu)\nonumber\\
+%\tag{2.57}
+&=& \sqrt{\frac{n - 1}{n}}\, \tilde{T}_n, \qquad\qquad \tilde{T}_n =
+\sqrt{n} S_{n}^{-\frac{1}{2}}(\overline{Y} - \mu)\,.
+\end{eqnarray}
+Here $EY_n = \mu$, $Cov( Y_n )= \Sigma > 0$ (finite).  Also note, by
+the CLT, that
+$$\sqrt{n} (\overline{Y} - \mu) \to_d
+N_m(0, \Sigma),$$ and
+$$S_n \overset{\text{P}}{\longrightarrow} \Sigma,$$
+so that Slutsky's theorem
+ applies to show that $T_n
+\to_d N_m(0, I_m)$.
+\end{example}
+\begin{example}[asymptotic distribution of Hotelling
+$T^2$\index{asymptotic distribution of Hotelling
+$T^2$}]\label{ex:hotell} For any random sample $X_1, \dots, X_n$ from
+a distribution on $\R^m$ with finite mean vector $\mu$ and
+positive definite covariance matrix $\Sigma,$ we consider the Hotelling
+like statistic $T_n^2$ given by
+\begin{equation} \label{eq:hotell-like}
+T^2_n = n(\bar X - \mu)^TS_n^{-1}(\bar X - \mu). \end{equation}
+Note
+that $T^2_n = \|T_n\|^2,$ where $T_n$ is the multivariate studentized sample mean
+vector\index{studentized sample mean
+vector} in Example \ref{ex:student-p}, and since the square norm is a
+continuous function on $\R^m,$ from Example \ref{ex:student-p} and
+Slutsky's theorem we see that $T_n^2
+\to_d \chi^2_m.$
+\end{example}
+
+\section{Intrinsic and Extrinsic Moments on Metric Space}
+ For mode details on this section see Patrangenru and Ellingson (2015, Ch.4)\cite{PaEl:2015}.
+ In a visionary paper, Fr\'echet (1948)\cite{Fr:1948} introduced the notion of {\em random element} in
+a metric space, and noted that those new concepts and results ``are
+setting the bases of a new Chapter, that we believe will insure a
+great future of Probability theory" as they have important
+implications in both Statistics and Experimental Sciences. In that
+paper, Fr\'echet defined the mean of a probability measure on a
+separable metric space $(\mathcal M, \rho),$ and hinted at a proof
+of the consistency of the sample mean for  a random sample from such
+a distribution. {\em Consistency}, this
+important feature required of an estimator, was given a complicated
+first proof by Ziezold (1977) \cite{Zi:1977}. Essentially Ziezold showed that the
+{\em Fr\'echet sample mean set} is
+a consistent estimator of the {\it Fr\'echet mean set}
+\index{Fr\'echet mean set} if $(\mathcal M, \rho)$ is compact.
+Bhattacharya and Patrangenaru (2003)\cite{BhPa:2003} gave a new proof of the
+consistency of the Fr\'echet sample mean on a complete separable
+metric space, which includes the case of a {\em random object (r.o.)} on a complete space with a
+manifold stratification. They also introduced the {\em Fr\'echet
+total variance}\index{Fr\'echet total variance} of a r.o. in a Bhattacharya and Patrangenaru(2002) \cite{BhPa:2002}, and showed
+that this parameter is consistently estimated by the {\em Fr\'echet
+total sample variance} \index{Fr\'echet sample total variance} if
+$(\mathcal M, \rho)$ is complete. Given a probability measure $Q$ on
+a manifold $\mathcal M,$\index{probability measure on
+a manifold} the Fr\'echet moments of $Q$ were called by
+Patrangenaru (1998)\cite{Pa:1998} {\em extrinsic moments}\index{extrinsic
+moments of a r.o.}, if $\rho$ is induced by the {\em chord distance}\index{chord distance} via an
+embedding of $\mathcal M$ into an Euclidean space, respectively {\em
+intrinsic moments}\index{intrinsic moments of a r.o.}, if $\rho$ is the
+Riemannian distance induced by a Riemannian structure $g$ on
+$\mathcal M.$ A generic consistency result for {\em extrinsic sample
+means on submanifolds}\index{extrinsic sample
+means on submanifolds}, due to Hendricks (1990a) \cite{He:1990}, was extended by
+Patrangenaru (1998) \cite{Pa:1998} and Bhattacharya and Patrangenaru (2003) \cite{BhPa:2003} to
+extrinsic sample means on {\em $j$-nonfocal distributions}
+\index{$j$-nonfocal distributions} on a manifold $\mathcal M,$ with an
+embedding $j$
+
+
+\subsection{Fr\'echet means and Cartan means}\label{sc4.1}
+In this section we consider a $\mathcal M$-{\em valued random object (r.o.)}\index{$\mathcal M$-valued random object}
+$X$, i.e. a measurable map on a probability space $(\Omega,{\mathcal
+A}, Pr)$ into $(\mathcal M,{\mathcal B}_{\mathcal M})$, where
+$\mathcal B_{\mathcal M}$ denotes the {\em Borel sigma-algebra
+generated by open subsets of $\mathcal M.$} To each r.o.
+$X,$ we associate a probability measure $Q = P_X$ on ${\mathcal
+B}_\mathcal M$\index{probability measure on $\mathcal M$ associated with a r.o.} given by $Q(B) = Pr (X^{-1}(B)),$ therefore from now,
+when we are referring to probability measures or distributions on
+$\mathcal M$\index{probability distribution on a manifold}, we mean probability measures defined on $\mathcal
+B_{\mathcal M}$. The aim of this section is to recapitulate nonparametric
+statistical inference procedures for {\em measures of location and
+spread of distributions on arbitrary complete manifolds}.
+
+\par
+A {\em Fr\'echet mean of a probability measure
+$Q$} on a complete manifold $(M,\rho)$ is a minimizer of the so called {\em Fr\'echet function} given by
+\begin{equation} \label{e:frechet}\mathcal F(x) = \int\rho^2(x,y)Q(dy),
+\end{equation} ( see Fr\'echet (1948)\cite{Fr:1948}). A Fr\'echet
+mean associated with a chord distance $\rho_j$
+determined by the embedding $j:M \rightarrow
+\mathbb{R}^N,$ given by $\rho_j(x_1, x_2) = \|j(x_1)-j(x_2)\|_0$ is
+ said to be an extrinsic mean. The set of all extrinsic means forms the extrinsic mean set. The extrinsic mean set is nonempty.
+Also recall that the {\em extrinsic mean} $\mu_{E}(Q)=\mu_{j,E}(Q)$ of a probability
+measure $Q$ on a complete manifold $\mathcal M$ relative to an embedding $j:M \rightarrow
+\mathbb{R}^N$ is the unique minimizer of the associated Fr\'echet function, whenever there is only one such minimizer. If the
+ordinary mean of $j(Q)$ is a {\em nonfocal point} of $j(\mathcal M)$, i.e.
+if there is a {\em unique} point $x_0$ on $j(\mathcal M)$ having the smallest
+distance from the mean of $j(Q);$ in this case
+$\mu_{j,E}(Q) = j^{-1}(x_0)$. \\
+%
+
+\par In Statistics one mainly considers two types of distances on a manifold $\mathcal M:$ a geodesic
+distance (arc distance), that is the Riemannian distance $\rho_g$\index{Riemannian distance $\rho_g$}
+associated with a Riemannian structure $g$ on $\mathcal M$ and a
+chord distance, the distance $\rho_j$\index{chord distance $\rho_j$} induced by the Euclidean
+distance on $\mathbb R^N$ via an embedding $j : \mathcal M \to
+\mathbb R^N,$ that is given by
+\begin{equation}\label{chord} \rho_j(p,q) = \| j(q) - j(p)\|_0^2.
+\end{equation}
+An {\em intrinsic data analysis}\index{intrinsic data analysis} on a manifold is a statistical analysis
+of a probability measure, using a Riemannian distance based statistics, while an
+{\em extrinsic data analysis}\index{extrinsic data analysis} is a statistical analysis based on a chord
+distance based statistics.
+%
+\begin{definition}\label{total-frechet-variance} If $ Q$ is a  probability measure on $\mathcal M$,
+the {\it total Fr\'echet variance}\index{total Fr\'echet variance} of $Q,$  $t\Sigma{_\mathcal
+F}(Q),$  is the the infimum of the value of the Fr\'echet function;
+this is the lowest value of $\mathcal F$ on $\mathcal M$ if
+$(\mathcal M, \rho)$ is complete. If $\rho$ is the chord
+distance induced on $\mathcal M$ via an embedding $j:\mathcal M \to
+\mathbb R^N$ the total Fr\'echet variance is called the total extrinsic
+variance\index{total extrinsic variance} $t\Sigma_{j,E}(Q)$. This index of spread is also
+labeled $t\Sigma_{E},$ if we consider a given embedding $j,$ and refer to one
+distribution $Q$ only.
+\end{definition}
+%
+For the rest of this chapter we will assume that for any distance
+$\rho$ considered, $(\mathcal M, \rho)$ is complete as a metric
+space.
+\begin{example} The terminology in definition \ref{total-frechet-variance} is
+motivated by the classical notion of total variance of a random
+vector in multivariate analysis. For a given multivariate
+distribution $Q$ of a random vector $X$ on $\mathbb R^N,$ having
+finite second moments, the intrinsic total variance of $X$ is the
+mean and the total variance of $X$, $\sum_{i=1}^N \sigma_i^2,$ sum
+of variances $\sigma_i$ of the marginal distributions $X_i$ of $X.$
+\end{example}
+%
+\begin{definition} \label{frechet-mean set}
+ Let $Q$ be a probability measure on $\mathcal M$ with a distance $\rho.$
+ The set of minimizers of $\mathcal F$ in \eqref{e:frechet} is called the
+ {\em Fr\'echet mean set}\index{Fr\'echet mean set}. If $\mathcal F$ has a unique minimizer,
+ this is called the Fr\'echet mean\index{Fr\'echet mean}  of
+$Q$, and is labeled $\mu_{\mathcal F}(Q).$ If $j:\mathcal M \to \mathbb
+R^N$ is an embedding, the Fr\'echet mean (set) with respect to the
+induced chord distance is called the {\em extrinsic mean (set)}\index{extrinsic mean (set)} of
+$Q$. If the extrinsic mean exists, it is labeled
+$\mu_{j,E}(Q),$ or $\mu_E(Q)$ or $\mu_j,$ or $\mu_E.$
+\end{definition}
+%
+
+In general, the Fr\'echet mean
+set\index{Fr\'echet mean
+set} was introduced and first studied by Ziezold (1977) \cite{Zi:1977}.
+
+
+Here we consider a general metric space $\mathcal M,$ that is
+embedded in a numerical space as a closed subset, with the distance
+on $\mathcal M$ induced by the Euclidean distance in the numerical
+space, where $\mathcal M$ is embedded. If $j:\mathcal M \to
+\mathbb{R}^N$ is such an embedding, so that $\mathcal M$ with the
+induced chord distance is complete as a metric space, it follows
+that $j(M)$ is a {\it closed} subset (or a closed submanifold in
+case $\mathcal M$ is a manifold ) of $\mathbb{R}^N.$
+\begin{definition}\label{nonfocal-point}
+Assume $\rho_0$ is the Euclidean distance in $\mathbb R^N.$ A point
+$x$ of $\mathbb R^N$ such that there is a {\it unique} point $p$ in
+$M$ for which $\rho_0(x,j(M)) = \rho_0(x, j(p))$ is called
+$j$-nonfocal\index{$j$-nonfocal point}. A point which is not $j$-nonfocal is said to be
+$j$-focal\index{$j$-focal point}.
+\end{definition}
+For example, the only focal point of $S^m$ in $\mathbb R^{m+1}$ is
+the origin.\\
+A probability measure $Q$ on $\mathcal M$ induces a probability
+measure $j(Q)$ on $\mathbb R^N.$
+\begin{definition}\label{nonfocal} A probability measure $Q$ on $\mathcal M$ is
+said to be $j$-nonfocal\index{$j$-nonfocal probability measure}  if the mean $\mu$ of $j(Q)$ is a
+$j$-nonfocal point.
+\end{definition}
+If $x$ is a $j$-nonfocal point, its {\it projection} on $j(\mathcal
+M)$ is the unique point $y = P_j(x) \in j(\mathcal M)$ with
+$\rho_0(x,j(M)) = \rho_0(x, y).$
+%
+\begin{theorem}\label{t:extrinsic-mean}
+If $\mu$ is the mean of $j(Q)$ in $\mathbb R^N$. Then (a)~{\it the
+extrinsic mean set is the set of all points $p\in \mathcal M$, with
+$\rho_0(\mu,j(p)) = \rho_0 (\mu,j(\mathcal M))$ and (b) If
+$\mu_{j,E}(Q)$ exists then $\mu$ exists and is $j$-nonfocal and
+$\mu_{j,E}(Q) =j^{-1}(P_j(\mu))$.}
+\end{theorem}
+%
+\begin{theorem} \label{t:extrinsic-generic} The set of  focal points of a submanifold  $\mathcal M$ of
+$\mathbb R^N$ that has no flat points (points of zero curvature) with the induced Riemannian structure, is a closed subset of $\mathbb R^N$  of Lebesgue
+measure $0$.
+\end{theorem}
+
+\begin{definition} \label{extrinsic-sample-mean-def} Consider an embedding $j:\mathcal M\to \mathbb R^N.$
+Assume $(x_1,...,x_n)$ is a sample from  a $j$-nonfocal probability
+measure $Q$ on $\mathcal M$, and the function $p\to \sum^n_{r=1}
+\|j(p) - j(x_r)\|^2$ has a unique minimizer on $\mathcal M$; this
+minimizer is the {\it extrinsic sample mean}\index{extrinsic sample mean as projection of the mean vector}.\end{definition}
+%
+From Theorem \ref{t:extrinsic-mean} the {\it extrinsic sample mean} is
+given by
+\begin{equation}\label{extrinsic-sample-mean} \overline{x}_E := j^{-1} \left(
+P_j(\overline{j(x)})\right)
+\end{equation}
+%
+\begin{theorem} \label{t:consist-extrinsic-mean} (Bhattacharya and Patrangenaru(2003)\cite{BhPa:2003}). Assume $Q$ is a nonfocal probability measure on the manifold $
+\mathcal M$  and $X = \{ X_1, \dots , X_n\}$ are i.i.d.r.o.'s from
+$Q$. (a)~If the sample mean $\overline X$ is a $j$-nonfocal point
+then the extrinsic sample mean is given by
+$j^{-1}(P_j(\overline{X})).$ (b)~$\overline{X}_E$ is a strongly
+consistent estimator of $\mu_{j,E}(Q)$. \end{theorem}
+%
+
+\begin{remark} In particular from Theorem \ref{t:extrinsic-mean} , if $Q$ is focal, the extrinsic mean set has at least
+two points. Therefore by the consistency of the
+extrinsic sample mean set theorem, this set may have more than one point, and a
+sequence of selections from the extrinsic sample mean set may not
+have a limit.
+\end{remark}
+
+\begin{corollary} Assume $\mathcal M$, $Q$ and the equivariant embedding
+$j$ are as in Theorem \ref{t:extrinsic-generic}(b). Then the extrinsic
+sample mean is a strongly consistent estimator of the intrinsic mean
+of $Q$.
+\end{corollary}
+
+%{\color{green} stopped here Mar 16, 5:01 pm . CLT extrinisic}
+From the asymptotic result for the Fr\'echet sample means in Bhattacharya and Patrangenaru(2005)\cite{BhPa:2005} one may derive a CLT for extrinsic sample
+means. In this section however we use
+another approach which, for extrinsic means, is simpler to apply and
+generally less
+restrictive. \\
+%
+Recall that the extrinsic mean $\mu_{j,E}(Q)$ of a nonfocal probability
+measure $Q$ on a manifold $\mathcal M$ w.r.t. an embedding $j:M \to
+\mathbb R^N $, when it exists, is given by
+$\mu_{j,E}(Q)=j^{-1}(P_j(\mu))$, where $\mu$ is the mean of $j(Q)$
+and $P_j$ is the projection on $j(\mathcal M)$ (see Bhattacharya and
+Patrangenaru (2003)\cite{BhPa:2003}, Proposition 3.1, for example). Often the
+extrinsic mean will be denoted by $\mu_E(Q)$, or simply $\mu_E$,
+when $j$ and $Q$ are fixed in a particular context. To insure the
+existence of the extrinsic mean set, in this section
+we will assume that $j(\mathcal M)$ is closed in $ \mathbb R^N $.
+%
+Assume $(X_1,...,X_n)$ are i.i.d. $\mathcal M$-valued random objects
+whose common probability distribution is $Q$, and let $
+\overline{X}_E :=  \mu_E(\hat Q_n) $ be the {\it extrinsic sample
+mean}. Here $\hat Q_n = {1\over n} \sum^n_{j=1} \delta_{X_j}$ is the
+empirical
+distribution. Two different CLT's for the extrinsic sample mean are currently available.
+The first one, concerns a distribution on a {\it submanifold} $\mathcal M$ of
+$\mathbb R^N$ ( with $j$ the inclusion map ) and was derived by
+Hendriks and Landsman (1996, 1998)\cite{HENDRIKS:1996169}\cite{HENDRIKS:1998227}. Independently, Patrangenaru
+(1998)\cite{Pa:1998} derived a CLT for distribution on an embedded manifold, using a
+different estimator. Differentiable manifolds that are not
+apriori submanifolds of $\mathbb R^N$ arise in new areas of data
+analysis such as in shape analysis, in high level image analysis, or
+in signal and image processing (see e.g. Dryden and Mardia (1998)\cite{DrMa},
+Kendall (1984, 1995)\cite{Kend:1984}\cite{Kendall:1995}, Kendall et. al. (1999)\cite{kendall:1999},
+Goodall(1991)\cite{Goodall:1991}, Srivastava and Klassen (2001)\cite{Srivastava:2001}, Mardia and
+Patrangenaru (2001a)\cite{Mardia:2001a}). These manifolds, known under the names of
+shape spaces and projective shape spaces, are quotient spaces of
+submanifolds of $\mathbb R^N$ ( spaces of orbits of actions of Lie
+groups ), rather than submanifolds of $\mathbb R^N$. Our approach
+is a generalization of the adapted frame method of Patrangenaru
+(1998)\cite{Pa:1998} to closed embeddings in $\mathbb R^N.$ This method leads to
+an appropriate dimension reduction in the CLT and, thereby, reduces
+computational intensity. This method extends the results of Fisher
+et. al. (1996)\cite{Fisher:1996} who considered the case $M=S^m.$ \\
+%
+\par Assume $j$ is an embedding of an $m$ dimensional manifold $\mathcal M$ such that
+$j(\mathcal M)$ is closed in $\mathbb R^N$, and $Q$ is a $j$-nonfocal
+probability measure on $\mathcal M$ such that $j(Q)$ has finite moments of
+order two (or of sufficiently high order as needed). Let $\mu$ and
+$\Sigma$ be, respectively, the mean and covariance matrix of $j(Q)$
+regarded  as a probability measure on $\mathbb R^N$. Let
+$\mathcal{F}$ be the set of focal points of $j(\mathcal M),$ and let  $P_j :
+\mathcal{F}^c \to j(\mathcal M)$ be the projection on $j(\mathcal M)$. $P_j$ is
+differentiable at $\mu$ and has the differentiability class of
+$j(\mathcal M)$ around any nonfocal point. In order to evaluate the
+differential $d_\mu P_j$ we consider a special orthonormal frame
+field that will ease the computations. Assume $p \rightarrow
+(f_1(p), \dots ,f_m(p))$ is a  local frame field on an open subset of
+$\mathcal M$ such that, for each $ p \in M$, $(d_pj(f_1(p)), \dots ,d_pj(f_m(p)))$
+are orthonormal vectors in $\mathbb R^N$. A local frame field
+$(e_1(y),e_2 (y) ,\dots, e_N(y))$ defined on an open neighborhood $U
+\subseteq \mathbb R^N$ is {\it adapted to the embedding $j$ } if it
+is an orthonormal frame field and
+\begin{equation} \label{e:adapted-frame}
+(e_r(j(p)) = d_pj(f_r(p)), r = 1, \dots, m, \forall p \in j^{-1}(U).
+\end{equation}
+%
+Let $e_1,e_2 ,\dots, e_N$  be the canonical  basis of $\mathbb R^N$
+and assume $(e_1(y),e_2 (y) , \dots, e_N(y))$ is an adapted frame
+field around $P_j(\mu)=j(\mu_E).$ Then $d_\mu P_j(e_b) \in
+T_{P_j(\mu)}j(\mathcal M)$ is a linear
+ combination of \\
+ $e_1(P_j(\mu)),e_2(P_j(\mu)), \dots,e_m(P_j(\mu))$:
+ %
+\begin{equation}
+d_\mu P_j (e_b) = \sum_{a = 1}^m \left(d_\mu P_j(e_b)\right) \cdot e_a
+\left(P_j(\mu)\right)e_a\left( P_j(\mu)\right), \forall b = 1, \dots, N.
+\end{equation}
+%
+By the delta method,  $n^{1\over 2} (P_j(\overline{j(X)}) -
+P_j(\mu))$ converges in distribution to a random vector $V$ having a $\mathcal N_N(0, \Sigma_\mu)$ distribution. Here
+$\overline{j(X)} = \frac{1}{n}\sum_{i=1}^{n}j(X_i)$ and
+%
+\begin{eqnarray}\label{eq:sigma-mu}
+{\Sigma}_\mu = \left[ \sum^m_{a=1} d_\mu P_j (e_b) \cdot e_a(P_j
+(\mu)) e_a (P_j (\mu)) \right]_{b=1,...,N} \Sigma \nonumber \\
+\left[ \sum^m_{a=1} d_\mu P_j (e_b) \cdot e_a (P_j (\mu)) e_a(P_j(\mu))
+\right]_{b=1,...,N}^T,
+\end{eqnarray}
+where $\Sigma$ is the covariance matrix of $j(X_1)$ w.r.t. the
+canonical basis $e_1, \dots, e_N.$
+%
+The asymptotic distribution $\mathcal N_N( 0 , \Sigma_{\mu} )$ is degenerate
+and can be regarded as a distribution on $T_{P_j(\mu)}j(\mathcal M)$, since
+the range of $d_\mu P_j$ is  $T_{ P_j(\mu)}j(\mathcal M)$.  Note that
+%
+$$d_\mu P_j (e_b) \cdot e_a(P_j(\mu)) =0, \quad \hbox{for}\quad
+a = m + 1,\dots, N. $$
+%
+We provide below a CLT, which applies to an arbitrary embedding, leading to
+pivots and are independent of the chart used.\\
+%
+The tangential component $tan(v)$ of $ v \in \mathbb R^N$
+ w.r.t. the basis $e_a (P_j
+(\mu))\in T_{P_j (\mu)}j(\mathcal M), a = 1,\dots, m$ is given by
+%
+\begin{equation}\label{e:tan-comp}
+tan(v) = (e_1 (P_j (\mu))^T v \dots e_m (P_j (\mu))^T v )^T.
+\end{equation}
+%
+Then the random vector
+$(d_{\mu_{E}}j)^{-1}(tan(P_j(\overline{j(X)})-P_j(\mu)))$ has the following
+covariance matrix w.r.t. the basis $f_1(\mu_E),\cdots, f_m(\mu_E)$:
+%
+\begin{eqnarray}\label{eq:ext-cov}
+\Sigma_{j,E} = (e_a(P_j(\mu))^T\Sigma_{\mu}e_b(P_j(\mu)))_{1 \leq a,b
+\leq m}=
+\nonumber \\
+\left[ \sum d_\mu P_j (e_b) \cdot e_a (P_j(\mu)) \right]_{a=1,...,m}
+\Sigma
+ \left[ \sum d_\mu P_j (e_b) \cdot e_a(P_j
+(\mu))\right]_{a = 1,\dots, m}^T .
+\end{eqnarray}
+%
+\begin{definition}
+The matrix $\Sigma_{j,E}$ given by \eqref{eq:ext-cov} is the {\it extrinsic
+covariance matrix } of the $j$-nonfocal distribution $Q$ ( of $X_1$
+) w.r.t. the basis$f_1(\mu_E),\dots, f_m(\mu_E)$.
+\end{definition}
+%
+When $j$ is fixed in a specific context, the subscript $j$ in
+$\Sigma_{j,E}$ may be omitted . If, in addition, rank $\Sigma_{\mu}
+=m$, $\Sigma_{E}$ is invertible and we define the $j$-{\it
+standardized mean vector}
+%
+\begin{equation}\label{eq:standard-ext-sample-mean}
+\overline{Z}_{j,n}=:n^{1\over 2}{\Sigma_{E}}^{-\frac{1}{2}}
+({\overline{X}^{1}}_j \dots {\overline{X}^{m}}_j)^T.
+\end{equation}
+%
+\begin{proposition}\label{p:5-1}Assume $\{X_r\}_{r = 1,...,n}$ are i.i.d.r.o.'s from the $j$-nonfocal distribution $Q$, with
+finite mean $\mu =E(j(X_1)),$ and  assume the extrinsic covariance matrix
+$\Sigma_{j,E}$ of $Q$ is finite. Let $(e_1(y),e_2(y) ,\dots,e_N(y))$
+be an orthonormal frame field adapted to  $j$. Then (a) the
+extrinsic sample mean $\overline{X}_{j,E}$ has asymptotically a normal
+distribution in the tangent space to $\mathcal M$ at $\mu_{j,E}(Q)$ with mean $0$
+and covariance matrix $n^{-1}\Sigma_{j,E}$ ,
+ and (b) if $\Sigma_{j,E}$
+is nonsingular, the j-standardized mean vector $\overline{Z}_{j,n}$
+given in \eqref{eq:standard-ext-sample-mean} converges in distribution to a $\mathcal N_m( 0_m ,I_m)$-distributed random vector.
+\end{proposition}
+%
+\par As a particular case of Proposition \ref{p:5-1}, when $j$ is the inclusion map
+of a submanifold of $\mathbb R^N,$ we get the following result for
+nonfocal distributions on an arbitrary closed submanifold $\mathcal M$ of
+$\mathbb R^N$:\\
+%
+\begin{corollary}\label{c:ext-chi-embedding}  Assume $M \subseteq \mathbb R^N$ is a closed $m$ dimensional
+submanifold  of $\mathbb R^N$. Let $\{X_r\}_{r = 1,\dots,n}$ be i.i.d.r.o.'s
+from the nonfocal distribution $Q$ on $\mathcal M$ with the finite mean vector
+$\mu = E(X_1)$ and covariance matrix $\Sigma.$ Let $(e_1(y),e_2(y), \dots, e_N(y))$ be an orthonormal frame
+field adapted to  $\mathcal M$. Let $\Sigma_E := \Sigma_{j,E} $, where $j:M
+\to \mathbb R^N$ is the inclusion map. Then (a)
+$n^{\frac{1}{2}}tan(j(\overline{X}_E)-j(\mu_E))$ converges in distribution to
+$\mathcal N_m( 0_m ,\Sigma_E),$ and (b) if $\Sigma$ induces a nonsingular
+bilinear form on $T_{j({\mu}_E)}j(\mathcal M),$ then
+$\|\overline{Z}_{j,n}\|^2$ in \eqref{eq:standard-ext-sample-mean} converges in distribution to the chi-square
+distribution $\chi^2_m$.
+\end{corollary}
+%
+\begin{remark}\label{r5:7} The CLT for extrinsic sample means as stated
+in Proposition \ref{p:5-1} or Corollary \ref{c:ext-chi-embedding} can not be used to construct
+confidence regions for extrinsic means, since the population
+extrinsic covariance matrix is unknown. In order to find a
+consistent estimator of $\Sigma_{j,E}$, note that $\overline {j(X)}$
+is a consistent estimator of $\mu$, $d_{\overline{j(X)}}P_j$
+converges in probability  to  $d_\mu P_j$, and
+$e_a(P_j(\overline{j(X)}))$  converges in probability to
+$e_a(P_j(\mu))$ and, further, $$S_{j,n} = n^{-1} \sum (j(X_r) -
+\overline{j(X)})(j(X_r) - \overline{j(X)})^T$$ is a consistent
+estimator of $\Sigma$. It follows that
+%
+\begin{eqnarray}\label{E:3.7}
+\left[ \sum_{a=1}^m d_{\overline{j(X)}} P_j (e_b) \cdot
+e_a(P_j(\overline{j(X)}))e_a(P_j(\overline{j(X)}))\right]S_{j,n} \nonumber \\
+\left[ \sum_{a=1}^m d_{\overline{j(X)}} P_j (e_b) \cdot
+e_a(P_j(\overline{j(X)}))e_a(P_j(\overline{j(X)}))\right]^T
+\end{eqnarray}
+%
+is a consistent estimator of  $\Sigma_{\mu}$, and
+$tan_{P_j(\overline{j(X)})}v$ is a consistent estimator of $tan(v).$
+\end{remark}
+
+If we take the components of the bilinear form associated
+with the matrix \eqref{E:3.7} w.r.t.\\
+%
+$e_1(P_j(\overline{j(X)})),e_2(P_j(\overline{j(X)})),...,e_m(P_j(\overline{j(X)}))$,
+we get a consistent estimator of $\Sigma_{j,E}$, called the {\em the sample extrinsic covariance matrix }, given by
+%
+\begin{eqnarray}\label{eq:sample-ext-cov}
+S_{j,E,n}=\left[\left[ \sum d_{\overline{j(X)}} P_j (e_b) \cdot
+e_a(P_j(\overline{j(X)}))\right]_{a=1,...,m}\right]
+\cdot S_{j,n} \nonumber \\
+\left[\left[\sum d_{\overline{j(X)}} P_j (e_b) \cdot
+e_a(P_j(\overline{j(X)}))\right]_{a=1,\dots,m}\right]^T,
+\end{eqnarray}
+%
+and obtain the following results:
+%
+\begin{theorem}\label{t:asymptot-ext-m} Assume $j: M \to \mathbb R^N$ is a closed embedding
+of $\mathcal M$ in $\mathbb R^N$. Let $\{X_r\}_{r=1,...,n}$ be a  random
+sample from the $j$-nonfocal distribution $Q$, and let $\mu
+=E(j(X_1))$ and  assume $j(X_1)$ has finite second order moments and
+the extrinsic covariance matrix $\Sigma_{j,E}$ of $X_1$ is
+nonsingular. Let $(e_1(y),e_2(y) ,\dots,e_N(y))$ be an orthonormal
+frame field adapted to  $j$. If the sample extrinsic covariance matrix $S_{j,E,n}$ is given by \eqref{eq:sample-ext-cov},
+then for $n$ large enough $S_{j,E,n}$ is nonsingular ( with probability
+converging to one ) and (a) the statistic
+\begin{equation}\label{eq:T2-on-man-extr}
+n^{1\over 2} S_{j,E,n}^{-{1\over 2}} tan(P_j(\overline{j(X)})
+-P_j(\mu))
+\end{equation}
+ converges in distribution to  $N_m( 0_m ,I_m)$,  so that
+\begin{equation}\label{confidence-one-sample}
+n \|S_{j,E,n}^{-{1\over 2}} tan(P_j(\overline{j(X)}) -P_j(\mu))\|^2
+\end{equation}
+converges in distribution to  $\chi^2_m,$ and (b) the statistic
+\begin{equation}
+n^{1\over 2} S_{j,E,n}^{-{1\over 2}} tan_{P_j(\overline{j(X)})}
+(P_j(\overline{j(X)}) - P_j(\mu))
+\end{equation}
+ converges in distribution to  $N_m( 0_m ,I_m)$,  so that
+\begin{equation}\label{confidence-one-sample2}
+n \|S_{j,E,n}^{-{1\over 2}} tan_{P_j(\overline{j(X)})}
+(P_j(\overline{j(X)}) -P_j(\mu))\|^2
+\end{equation}
+converges in distribution to  $\chi^2_m.$
+\end{theorem}
+%
+\begin{corollary}\label{conf-reg} Under the hypothesis of Theorem \ref{t:asymptot-ext-m}, a confidence
+region for $\mu_E$ of asymptotic level $1 - \alpha$ is given by (a)
+$C_{n,\alpha}:=j^{-1}(U_{n,\alpha}),$ where $U_{n,\alpha}=\{\mu \in
+j(\mathcal M): n \|S_{j,E,n}^{-{1\over 2}} tan(P_j(\overline{j(X)})
+-P_j(\mu))\|^2 \leq \chi_{m,1-\alpha}^2\},$ or by (b)
+$D_{n,\alpha}:=j^{-1}(V_{n,\alpha}),$ where $V_{n,\alpha}=\{\mu \in
+j(\mathcal M): n \|S_{j,E,n}^{-{1\over 2}} tan_{P_j(\overline{j(X)})}
+(P_j(\overline{j(X)}) - P_j(\mu))\|^2 \leq \chi_{m,1-\alpha}^2\}.$
+\end{corollary}
+%
+\begin{remark} \label{r:notation} To simplify the notation, $\forall a = 1, \dots n,$ let $Y_a = j(X_a).$  Then, if $\bar Y_n$ is the sample mean vector of the i.i.d.r.vec.'s $Y_1, \dots, Y_n,$
+\begin{equation} \label{eq:delta-meth-4-p}
+\sqrt{n}[P_j(\bar Y_n) - P_j(\mu)] = \sqrt{n}[(D P_j)_{\mu}(\bar Y_n - \mu)] + o_P(1) \to_d \mathcal N_N(0,\Sigma_\mu) \ \text{as} n \to \infty,
+\end{equation}
+where, from \eqref{eq:sigma-mu}, we have
+\begin{equation}\label{eq:sigma-mu2}\Sigma_\mu = (D P_j)_{\mu} \Sigma (D P_j)_{\mu}^T.
+ \end{equation}
+  %
+ In equation \eqref{eq:sigma-mu2}, $(D P_j)_{y}$ is the $N \times N$ Jacobian matrix of $P_j$ at $y.$
+
+Given that $P_j:U \subset \R^N \to j(\mathcal M)$ is a differentiable function between manifolds ( here $U$ is an open subset of the set of nonfocal points), it follows that the differential  $d_{\mu}P_j$ maps $\R^N$ to $T_{P_j(\mu)}(j(\mathcal M)),$ regarded as a subspace of $T_{P_j(\mu)}(\R^N) = \R^N.$  For this reason it was convenient to express the values of this differential on the canonical basis of $T_{P_j(\mu)}(\R^N) = \R^N$ as linear combinations of a  basis in of $T_{P_j(\mu)}(j(\mathcal M)).$  Therefore, in \eqref{eq:sigma-mu}, we selected  a convenient local section of the bundle of orthonormal frames of $\mathcal M, $ say $ y \to ( e_1(y), e_2(y), \dots, e_m(y) )$  of the subspace $T_{y}(j(\mathcal M)) \subset  T_y(\R^N) = \mathbb R^N$ (for $y$ in a neighborhood of $P_j(\mu)$ in $j(\mathcal M)$). The following proposition then follows from \eqref{eq:delta-meth-4-p}
+%
+\begin{proposition} \label{p:ext-clt-ambient} Assume $Q$ is $j$ nonfocal, and $E\|Y_1\|^2 < \infty.$  Let $B$ denote the $m \times N$ matrix whose rows $e_i^T(P_j(\mu)), i = 1, \dots ,m,$  form an orthonormal basis of $T_{P_j(\mu)}(j(\mathcal M))$ regarded as a subspace of
+$R^N.$ Then
+%
+\begin{equation} \label{eq:clt-ext}
+\sqrt{n}[B(P_j(\bar Y_n) - P_j(\mu))] \to_d \mathcal N_m(0_m,\Sigma_E) \text{as}\ n \to \infty.
+\end{equation}
+Also, writing $B_n$ for the $m \times N$ matrix whose rows are $e_i^T(P_j(\bar Y_n)), i = 1, \dots ,m,$ one has
+\begin{equation} \label{eq:slutsky-clt-ext}
+\sqrt{n}[B_n (P_j(\bar Y_n) - P_j(\mu))] \to_d \mathcal N_m(0_m,\Sigma_E) \ \text{as}\ n \to \infty.
+\end{equation}
+\end{proposition}
+%
+{\em Proof.} Equation \eqref{eq:clt-ext} follows from Proposition \ref{p:5-1}, while \eqref{eq:slutsky-clt-ext} follows from \eqref{eq:clt-ext} and a Slutsky type argument (see Theorem \ref{thm:gen-slutsky}).
+%
+\begin{remark}\label{r:positive-c} The {\em extrinsic covariance matrix } of $Q$ w.r.t. the orthogonal basis $e_1(P_j(\mu)), \dots, e_m(P_j(\mu))$ is $\Sigma_E = B\Sigma_\mu B^T.$ Note that \eqref{eq:clt-ext} expresses the asymptotic multivariate normal distribution $N_m(0_m, n^{-1}\Sigma_E)$ of the coordinates  $(V_{1n}, \dots, V_{mn})^T$  of the random vector
+$tan (P_j(\bar Y_n)-P_j(\mu)) $ with respect to the basis $e_a^T(P_j(\mu)), a = 1, \dots ,m.$ Under broad conditions, the extrinsic covariance matrix $\Sigma_E$ is a nonsingular $m \times m$ matrix.  For this it is sufficient to require that the distribution of $tan P_{j}(Y_1) $  does not have support on a  $(m-1)$- dimensional subspace of $T_{P_j(\mu)}(j(\mathcal M)).$
+\end{remark}
+%
+The following is a consequence of Theorem \ref{t:asymptot-ext-m}:
+%
+\begin{theorem}\label{t:asymptotics-ext}
+Let the hypothesis of Theorem \ref{t:asymptot-ext-m} hold. Then (a) one has the following :
+\begin{eqnarray} \label{eq:ext-clt-nonsing}
+\sqrt{n}[B_n(P_j(\bar Y_n) - P_j(\mu))] \to_d V \sim \mathcal N_m(0,\Sigma_E) \ \text{as} \ n \to \infty, \ \text{and} \nonumber \\
+{n}[B_n(P_j(\bar Y_n) - P_j(\mu))]^T\hat ({S_{j,E}})^{-1}[B_n(P_j(\bar Y_n) - P_j(\mu))]\to_d T \sim \chi_m^2,\ \nonumber \\ \text{as}\ n \to \infty.
+\end{eqnarray}
+%
+Here ${S_{j,E}},$ is the {\em sample extrinsic covariance matrix }given by
+\begin{equation} \label{e:ext-sample-cova}
+{S_{j,E}} = B_n(D P)_{\bar Y_n} \hat \Sigma (D P)_{\bar Y_n}^TB_n^T,
+\end{equation}
+$\hat \Sigma$ being the sample covariance matrix of $Y_i, i = 1, \dots, n.$ Also, (b) a confidence region for { $P_j(\mu)$ } of asymptotic level $ 1-\alpha$  is given by
+%
+\begin{eqnarray} \label{e:conf-reg-ext-mean}
+C_{1 - \alpha} = \nonumber \\
+= \{ \nu \in j(\mathcal M), {n}[B_n(P_j(\bar Y_n) - \nu)]^T {S_{j,E}}^{-1}[B_n(P_j(\bar Y_n) - \nu)] \le \\
+\le \chi^2_m(1 - \alpha).\nonumber
+\end{eqnarray}
+\end{theorem}
+\end{remark}
+
+\par Theorem \ref{t:asymptot-ext-m} and Corollary \ref{conf-reg} involve pivotal statistics. The
+advantages of using pivotal statistics in bootstrapping for
+confidence regions are well known (See, e.g., Hall (1997)\cite{Ha:1997}). \\
+%
+\par At this point we recall the steps that one takes to obtain
+a bootstrapped statistic from a pivotal statistic. If
+$\{X_r\}_{r = 1,...,n}$ is a random sample from  the unknown
+distribution $Q$, and $\{X^*_r\}_{r = 1,...,n}$ is a random sample
+from the empirical $\hat Q_n$, conditionally given
+$\{X_r\}_{r=1,..,.n}$, then  the statistic
+%
+$$T(X,Q) = n \|S_{j,E,n}^{-{1\over 2}}
+tan(P_j(\overline{j(X)}) -P_j(\mu))\|^2$$
+%
+given in Theorem \ref{t:asymptot-ext-m}.a  has the bootstrap analog
+%
+$$T(X^*,\hat{Q}_n) = n\|{S^*_{j,E,n}}^{-{1\over 2}}
+tan_{P_j(\overline{j(X)}))}(P_j(\overline{j(X^*)}) -
+P_j(\overline{j(X)}))\|^2.$$
+%
+Here ${S^*_{j,E,n}}$ is obtained from $S_{j,E,n}$ substituting $X^*_1,.....,
+X^*_n$ for $X_1,.....X_n$, and $T(X^*,\hat{Q}_n)$ is obtained from
+$T(X,Q)$ by substituting $X^*_1,.....,  X^*_n$ for $X_1,...., X_n$,
+$\overline{j(X)})$ for $\mu$
+and ${S^*_{j,E,n}}$ for $S_{j,E,n}$. \\
+%
+The same procedure can be used for the vector valued statistic
+%
+$$V(X,Q) = n^{1\over 2} S_{j,E,n}^{-{1\over 2}}
+tan(P_j(\overline{j(X)}) -P_j(\mu)),$$
+%
+and as a result we get the bootstrapped statistic
+%
+$$V^*(X^*,\hat{Q}_n) = n^{1\over 2}{S^*_{j,E,n}}^{-{1\over 2}}
+tan_{P_j(\overline{j(X)}))}(P_j(\overline{j(X^*)}) -
+P_j(\overline{j(X)})).$$
+%
+\par For the rest of this section, we will assume that $j(Q)$, when
+viewed as a measure on the ambient space $\mathbb R^N$, {\it has
+finite moments of sufficiently high order}. We have the following results (see Bhattacharya and Patrangenaru(2005)\cite{BhPa:2005}:
+%
+\begin{theorem}\label{t5-boot}Let $\{X_r\}_{r=1,...,n}$ be a  random sample
+from the $j$-nonfocal distribution $Q$ which has a nonzero
+absolutely continuous component w.r.t.\ the volume measure on $\mathcal M$
+induced by $j$. Let $\mu =E(j(X_1))$ and  assume  the covariance
+matrix $\Sigma$ of $j(X_1)$ is defined and the extrinsic covariance
+matrix $\Sigma_{j,E}$ is nonsingular and let $p \to (e_1(p),e_2(p)
+,\dots,e_N(p))$ be an orthonormal frame field adapted to  $j$. Then
+the distribution function of
+%
+$$n\|S_{j,E,n}^{-{1\over 2}} tan(P_j(\overline{j(X)}) -P_j(\mu))\|^2$$
+%
+can be approximated by the bootstrap distribution function of
+%
+$$n\| {S^*_{j,E,n}}^{-{1\over2}} tan_{P_j(\overline{j(X)})}
+(P_j(\overline{j(X^*)}) - P_j(\overline{j(X)}))\|^2$$ with a
+coverage error ${\it 0}_p(n^{-2}).$
+ \end{theorem}
+%
+\par One may also use nonpivotal bootstrap confidence
+regions, especially when $S_{j,E,n}$ is difficult to compute(see Bhattacharya and Patrangenaru(2005)\cite{BhPa:2005}).\\
+%
+\begin{remark}\label{r5:8} Note that Corollary \ref{c:ext-chi-embedding}(b) provides a computationally
+simpler scheme than Corollary \ref{c:ext-chi-embedding}(a) for large sample confidence
+regions; but for bootstrap confidence regions Theorem \ref{t5-boot}, which is
+the bootstrap analog of Corollary \ref{c:ext-chi-embedding}(a), yields a simpler method.
+The corresponding $100(1-\alpha)\%$ confidence region is
+$C^*_{n,\alpha}:=j^{-1}(U^*_{n,\alpha})$ with $U^*_{n,\alpha}$ given
+by
+%
+\begin{equation}
+U^*_{n,\alpha}=\{\mu \in j(\mathcal M): n \|S_{j,E,n}^{-{1\over 2}}
+tan(P_j(\overline{j(X)})-P_j(\mu))\|^2 \leq c^*_{1-\alpha}\},
+\end{equation}
+where $c^*_{1-\alpha}$ is the upper $100(1-\alpha)\%$ point of the
+values
+%
+\begin{equation}
+n\| {S^*_{j,E,n}}^{-{1\over2}} tan_{P_j(\overline{j(X)})}
+(P_j(\overline{j(X^*)}) - P_j(\overline{j(X)}))\|^2
+\end{equation}
+%
+among the bootstrap resamples. One could also use the bootstrap
+analog of the confidence region given in Corollary \ref{c:ext-chi-embedding}(b) for which
+the confidence region is
+%
+$D^*_{n,\alpha}:=j^{-1}(V^*_{n,\alpha})$ with $V^*_{n,\alpha}$ given
+by
+%
+\begin{equation}\label{e:bootstrap-c-r}
+V^*_{n,\alpha}=\{\mu \in j(\mathcal M): n \|S_{j,E,n}^{-{1\over 2}}
+tan_{P_j(\overline{j(X)})}(P_j(\overline{j(X)})-P_j(\mu))\|^2 \leq
+d^*_{1-\alpha}\},
+\end{equation}
+where $d^*_{1-\alpha}$ is the upper $100(1-\alpha)\%$ point of the
+values
+%
+\begin{equation}\label{e:bootstrap-c-r-2}
+n\| {S^*_{j,E,n}}^{-{1\over2}} tan_{P_j(\overline{j(X^*)})}
+(P_j(\overline{j(X^*)}) - P_j(\overline{j(X)}))\|^2
+\end{equation}
+%
+among the bootstrap resamples. The region given by \eqref{e:bootstrap-c-r}, \eqref{e:bootstrap-c-r-2} has
+coverage error $O_p(n^{-2}).$ \end{remark}
+%
+\begin{theorem}\label{t:clt-on-spider}(Hotz et. al. (2013))\cite{Hotzetal:2013}. Assume $w_0 = 0.$ (i) If there exists $a \in \overline{1,p}$ such that $w_a\nu_a > \sum_{b \neq a}w_b \nu_b$ then $\mu_{X_1,I} \in L_a$ and, for $n$ large enough $\bar X_{n,I}\in L_a $ and $\sqrt{n}(\bar X_{n,I}-\mu_{X_1,I})$ has asymptotically a normal distribution.
+(ii) If there exists $ a \in \overline{1,p}$ such that $w_a\nu_a = \sum_{b \neq a}w_b \nu_b,$ then, after folding the legs $L_b, b\neq a,$ into one half line opposite to $L_a$,
+$\sqrt{n}(\bar X_{n,I})$ has asymptotically the distribution of the absolute value of a normal distribution.
+(iii) If $\forall a \in \overline{1,p}, w_a\nu_a < \sum_{b \neq a}w_b \nu_b,$ then $\mu_{X_1,I}=C$ and there is $n_0$ s.t. $\forall n \ge n_0,$ then $ \bar X_{n,I} = 0$ a.s..
+\end{theorem}
+\begin{remark} Under the assumptions of Theorem \ref{t:clt-on-spider} (iii), we say that the sample mean is {\em sticky}.  Theorem \ref{t:clt-on-spider} was recently extended to C. L. T. on {\em open books} (Hotz et. al (2013))\cite{Hotzetal:2013}. Its proof is based on the idea of using the so called {\em Tits metrics} (see Gromov (1999), p.11)\cite{Gromov:1999}.
+\end{remark}
+%
+
+\section[Homotopy and Homology]{Homotopy and Homology}\label{sc3.4}
+
+In this section we present a technical overview of homology as used in
+our procedures. For a detailed treatment see
+Greenberg and Harper (1981)\cite{GreenbergHarper:1981} , Milnor (1963)\cite{Milnor:1963}  and Spanier (1981)\cite{Spanier:1981}.
+
+\subsection{Background on algebraic topology} \label{ssc3.3.1}
+
+In algebraic topology, one associates to topological spaces and continuous functions between them, algebraic objects and morphisms between these objects. This association is {\em functorial} in the sense of {\em category theory}(see Mac Lane (1998, Ch I)\cite{MacLane:1998}, therefore, as a result, two spaces having the same {\em{homotopy type}} one associates isomorphic objects.
+
+%
+Assume $(M,\tau_M), (N, \tau_N)$ are topological spaces and $\mathcal C(M,N)$ is the space of continuous
+ functions from $(M,\tau_M)$ to $(N, \tau_N).$ A {\em{homotopy} } between $f_0, f_1\in \mathcal C (M,N)$ is a continuous function $F: [0, 1]\times M \to N,$ such that
+$F(a,x) = f_a(x), \forall a =0, 1, \forall x \in M.$ Notation $f_0 \cong f_1$
+We say that $(M,\tau_M)$ and $(N, \tau_N)$ have the same {\em{homotopy type}} if there are continuous functions
+$f \in \mathcal C (M,N), g \in \mathcal C (N,M)$ such that $g\circ f \cong Id_M , f \circ g \cong Id_N.$
+
+ {\em Homology} is an algebraic functor for ``counting holes in various dimensions" in
+ topological spaces. Roughly speaking, the homology of $X$, denoted $H_\ast(X)$,
+ is a sequence of commutative groups ($\mathbb Z$ -  modules) $\{H_k(X): k = 0, 1, 2, 3, \ldots\}$,
+ where $H_k(X)$ is called the $k$-dimensional homology group of $X$. The
+rank of $H_k(X)$ (as a $\mathbb Z$-module), called the $k$-th Betti number of $X$, $\beta_k,$ is a
+ coarse measurement of the number of different holes in the space $X$
+ that can be ``sensed" by using subcomplexes of dimension $k$. The $k$-th Betti number of $X$ can
+ be also interpreted as the dimension $\beta_k$ of the vector space $H_k(X, \mathbb R),$ if real coefficients
+ are used instead.
+
+For example, if $M$ is a topological space, $\beta_0$ is equal to the number of
+connected components of $M$. These are the types of features (holes)
+in $M$ that can be detected by using points and edges-- with this
+construction one is answering the question: are two points connected
+by a sequence of edges or not? The simplest basis for $H_0(M, \mathbb R)$
+consists of a choice of vertices in $M$, one in each {\em path-component}
+of $M$ (the points $p_0, p_1$ on $M$ are in the same path-component, if there is a
+continuous map $\gamma : [0, 1] \to M,$ with $\gamma(0) = p_0, \gamma(0) = p_1$). Likewise, the simplest basis for $H_1(M)$ consists of loops
+in $M$, each of which surrounding a $1D$ hole in $M$. For example, if $M$
+is a graph, then the space $H_1(M, \mathbb R)$ is a vector space, whose dimension encodes the number of ``independent" cycles in the graph.
+%
+\subsection{Homology} \label{ssc3.4.1}
+
+There are numerous variants of homology: here we begin by using simplicial homology with integer coefficients.
+ Given a set $V$, a {\em $k$-simplex } is an unordered subset
+ $\{v_0, v_1, \ldots, v_k\}$ where $v_i \in V$ and $v_i \neq v_j$ for
+ all $i \neq j$. The faces of this $k$-simplex consist of all
+ $(k-1)$-simplices of the form $\{v_0, \ldots, v_{i-1}, v_{i+1},
+ \ldots, v_k\}$ for some $0\leq i \leq k$. Geometrically, the
+ $k$-simplex can be described as follows: given $k+1$ points in $\R^m$
+ ($m\geq k$), the $k$-simplex is a convex body bounded by the union of
+ $(k - 1)$ linear subspaces of $\R^m$ of defined by all possible
+ collections of $k$ points (chosen out of these $k+1$ points).
+ Topologically, a $k$-simplex in $(M,\tau_M)$ is a continuous function from a geometric $k$-simplex to
+ $(M,\tau_M).$
+
+  A {\em{simplicial complex}}{} is a collection of simplices with vertices $V$, which is closed with respect to
+ inclusion of faces. A {\em triangulated surface} gives a concrete example,
+ where the vertices of the triangulation correspond to $V$. The
+ orderings of the vertices correspond to an orientation.  Any abstract
+ simplicial complex on a (finite) set of points $V$ has a {\em geometric
+ realization} in some $\R^m$.  Let ${X}$ denote a simplicial
+ complex.
+
+Let $X$ denote a simplicial complex. Define for each $k \geq 0$, the
+$\mathbb Z$-module $S_k(X)$ whose basis is the set
+of oriented $k$-simplices of $X$; that is, a $k$-simplex $\{v_0,
+\ldots , v_k\}$ together with an order type denoted $[v_0, \ldots ,
+v_k]$ where a change in orientation corresponds to a change in the
+sign of the coefficient: $[v_0, \ldots , v_i, \ldots , v_j , \ldots
+, v_k] = -[v_0, \ldots , v_j , \ldots , v_i, \ldots , v_k]$ if odd
+permutation is used. For $k$ larger than the dimension of $X$, we set $S_k(X) = 0$. The
+boundary map is defined to be the linear transformation $\partial_k :
+S_k(X) \rightarrow S_{k-1}(X)$ which acts on basis elements $[v_0, \ldots
+, v_k]$ via
+
+\begin{equation} \label{eq:boundary}
+\partial_k[v_0, \ldots , v_k] :=
+\sum_{i=0}^k (-1)^i[v_0, \ldots, v_{i-1}, v_{i+1}, \ldots , v_k].
+\end{equation}
+This gives rise to a {\em chain complex}: a sequence of $\mathbb Z$-modules and
+linear transformations
+
+\begin{equation} \label{eq:chain-complex}\cdots \stackrel{\partial_{k+2}}{\rightarrow} S_{k+1}(X) \stackrel{\partial_{k+1}}{\rightarrow}  S_k(X) \stackrel{\partial_{k}}{\rightarrow}  S_{k-1}(X) \cdots \stackrel{\partial_{k-1}}{\rightarrow}  S_2(X)\stackrel{\partial_2}{\rightarrow}  S_1(X) \stackrel{\partial_1}{\rightarrow}  S_0(X)
+\end{equation}
+
+Consider the following two submodules of $S_k(X)$: the cycles ($Z_k(X)$,
+subcomplexes without boundary) and the boundaries ($B_k(X)$,
+subcomplexes which are themselves boundaries) formally defined as:
+
+\begin{itemize}
+
+    \item $k-\mbox{cycles}$: $Z_k(X) =
+    \mbox{ker}(\partial_{k}:S_k(X)\rightarrow S_{k-1}(X))$
+
+    \item $k-\mbox{boundaries}$: $B_k(X) =
+    \mbox{im}(\partial_{k+1}:S_{k+1}(X)\rightarrow S_{k}(X))$
+
+\end{itemize}
+
+One may show that $\partial_{k}\circ\partial_{k+1} = 0$; that
+is, the boundary of a chain has empty boundary. It follows that
+$B_k(X)$ is a $\mathbb Z$-submodule of $Z_k(X)$. This has great implications.  The
+$k$-cycles in $X$ are the basic objects which count the presence of
+a ``hole of dimension k'' in $X$. But, certainly, many of the
+$k$-cycles in $X$ are measuring the same hole; still other cycles do
+not really detect a hole at all -- they bound a subcomplex of
+dimension $k + 1$ in $X$.  We say that two cycles $\zeta$ and $\eta$
+in $Z_k(X)$ are homologous if their difference is a boundary:
+
+$$[\zeta]=[\eta]\,\,\,\leftrightarrow\,\,\, \zeta-\eta\in B_k(X).$$
+
+The $k$-dimensional homology of $X$, denoted $H_k(X)$ is the
+quotient $\mathbb Z$ -module
+
+\begin{equation}\label{defhomology}
+H_k(X):=\frac{Z_k(X)}{B_k(X)}.
+\end{equation}
+
+Specifically, an element of $H_k(X)$ is an equivalence class of
+homologous $k$-cycles. This inherits the structure of a $\mathbb Z$ -module
+in the natural way $[\zeta]+[\eta] = [\zeta+\eta]$ and
+$c[\zeta]=[c\zeta]$.
+% for $c\in Z_2$.
+% remark: we don't specify the ground ring anywhere else. If we need to
+% specify, I would choose $\Z$ over $\Z_2$.
+
+\begin{remark}\label{r:chain-complex-indep} By arguments utilizing {\em barycentric subdivision}, one may show that
+the homology $H_\ast(M)$ is independent of the choice of the simplicial complex on $M.$ For a
+simple example, the reader is encouraged to contemplate the
+``physical'' meaning of $H_1(M)$. Elements of $H_1(M)$ are
+equivalence classes of (finite collections of) oriented cycles in
+the $1$-skeleton of $M$, the equivalence relation being determined
+by the $2$-skeleton of $M.$\end{remark}
+%
+\begin{remark} \label{r:functoriality} Note that singular homology is functorial.
+Let $f : X \rightarrow X'$ be a continuous simplicial map: $f$ takes
+each $k$-simplex of $X$ to a $k'$-simplex of $X'$, where $k'\leq k$.
+Then, the map $f$ induces a linear transformation $S_k(f) : S_k(X)
+\rightarrow S_k(X')$. One can show that $S_k(f)$ takes
+cycles to cycles and boundaries to boundaries; hence there is a
+well-defined linear transformation $H_k(f): H_k(X) \to H_k(Y).$
+\end{remark}
+For the category of topological spaces and continuous maps, {\em{functoriality}} means that if $f:M \to N, g:N \to P$ are continuous functions then
+$H_k(g\circ f) = H_k(g) \circ H_k(f).$
+
+An {\em exact sequence} is a sequence
+\begin{equation}\label{eq:exact}
+        \cdots \to H_{k}\to ^{{\!\!\!\!\!\!i_{k}}}H_{k-1}\to ^{{\!\!\!\!\!\!j_{k}}}H_{1}\to ^{{\!\!\!\!\!\!\partial _{k}}}H_{0} .
+        \end{equation}
+         of groups $H_k, k \ge 0,$ and homomorphisms $j_k$, such that the kernel of $j_{k-1}$ equals the range of $j_k.$ The exact sequence is short, if it contains at most three nonzero terms.
+         %
+
+Given a subset $A \subset M,$ of a topological space, with the induced topology, one may form the short exact sequence
+\begin{equation} \label{eq:singular-pair}
+    0\to S_{*}(A)\to S_{*}(M)\to S_{*}(M)/S_{*}(A)\to 0
+\end{equation}
+where $S_{*}(M)$ denotes the simplicial complex on $M.$ The boundary map on $S_{*}(M)$ leaves $S_{*}(A)$ invariant and therefore induces a boundary map on the quotient complex. The corresponding homology, $H_k(M,A)=H_{k}(S_{*}(M)/S_{*}(A)),$ is called {\em relative simplicial homology} of the pair $(M,A),$ and is denoted by $H_{k}(M,A).$ Note that relative homology is given by the relative cycles, chains whose boundaries are chains on A, modulo the relative boundaries (chains that are homologous to a chain on A, i.e. chains that would be boundaries, modulo A again).
+
+If $(M,A),$ are as above and $U$ is a subset of $A,$ we say that $U$ {\em can be excised} if the inclusion map of the pair $(M \backslash U,A \backslash U )$ into $(M, A)$ induces an isomorphism on the relative homologies $H_k(M,A)$ to $H_k(M \backslash U,A \backslash U ).$
+\begin{theorem}(Excision theorem). If the closure of $U$ is contained in the interior of $A,$ then $U$ can be excised.
+\end{theorem}
+The {\em Eilenberg-Steenrod (E-S) axioms} (see Eilenberg and Steenrod (1952)\cite{Eilenberg:1952}) apply to a {\em{homology theory,}} sequence of functors $H_{k}, k \in \mathbb N,$ from the category of pairs $(M, A)$ of topological spaces to the category of abelian groups, together with a natural transformation $\partial :H_{{k}}(M,A)\to H_{{k-1}}(A, \emptyset)$ called the boundary map. These axioms are:
+\begin{itemize}
+\item {\em Homotopy axiom}: Homotopic maps induce the same map in homology. That is, if $g:(M,A)\rightarrow (N,B)$ is homotopic to $h:(M,A)\rightarrow (N,B)$, then their induced maps are the same.
+    \item {\em Excision axiom}: If $(M, A)$ is a pair and closure of $U$ is contained in the interior of $A,$ then $U$ can be excised.
+        \item {\em Dimension axiom}: Let $\diamond$ be the one-point space; then $H_{k}(\diamond)=0 \forall k\neq 0.$
+\item {\em Additivity axiom:} If $M = \sqcup_\alpha M_\alpha ,$ the disjoint union of a family of topological spaces $M_{{\alpha }},$ then $H_{k}(M)\cong \bigoplus _{{\alpha }}H_{k}(M_{{\alpha }}).$
+ \item {\em Exactness axiom}: Each pair $(M, A)$ induces a long exact sequence in homology, via the inclusions $i:A\to M$ and $j:M\to (M,A),$ where $M$ is the shorthand for $(M,\empty):$
+\begin{equation}\label{eq:exact-pair}
+        \cdots \to H_{k}(A)\to ^{{\!\!\!\!\!\!i_{k}}}H_{k}(M)\to ^{{\!\!\!\!\!\!j_{k}}}H_{k}(M,A)\to ^{{\!\!\!\!\!\!\partial _{k}}}H_{{n-1}}(A)\to \cdots .
+        \end{equation}
+\end{itemize}
+The {\em coefficient group} of a homology theory is $H_0(\diamond).$ The following result is due to Milnor (1962)\cite{Milnor:1962} .
+
+ \begin{theorem}\label{t:ht} Let $H_k, k \in \mathbb N$ be an additive homology theory on the
+category $\mathcal W$ consisting of all pairs $(X, A)$ such that
+both $X$ and $A$ have the homotopy type of a CW-complex; and all continuous
+maps between such pairs, with coefficient group $G.$ Then for each
+ $(X, A)$ in $\mathcal W,$ there is a natural isomorphism between $H_k(X, A)$ and the
+k-th singular homology group of $(X, A)$ with coefficients in G.
+\end{theorem}
+%
+We are now showing that the homotopy axiom holds true for the {\em{singular cubic homology}}. Assume that the coefficient group is the additive group of integers $\mathbb Z.$ We consider the cube $I^k,$ where $I = [0,1],$ and the set of {\em singular cubes} in a topological space $(M,\tau):$
+$ I_k(M) = \{F: I^k \to M, F \text{continuous}\}.$
+ Consider the chain complex $\mathcal C_k(M)$ generated by $I_k(M)$, and the corresponding boundary operators
+ $\partial_k : C_k(M) \to C_{k-1}(M), $
+ \begin{equation}\label{e:del singular cube}
+ (\partial_k F)(t^1, \dots, t^{k-1}) = \sum_{j=1}^k(-1)^j (F(t^1, \dots, 1_j, \dots t^{k-1}) - F(t^1, \dots, 0_j, \dots t^{k-1})).
+ \end{equation}
+ The singular cubic homology groups are given by $H_k(M) = \frac{Ker \partial_k}{Im \partial_{k-1}}$. \\
+ %
+ Consider the {\em cubical complexes} $C_*(M)$ and $C_*(N)$.
+Let $f : M \rightarrow M$ be a continuous map: $f$ takes
+each $k$-cube in $X$ to a $k$-cube of $Y$.
+Then, the map $f$ induces a linear transformation $f_{k} : C_k(M)
+\rightarrow C_k(N)$.
+%
+\begin{definition}\label{d:chain-homo} Given chain complexes $(A, \partial^A), (B, \partial^B)$ and chain complexes morphisms $f, g:A \to B,$ a {\em chain homotopy} from $f$ to $g$ is a collection of maps $h_k : A_k \to B_{k + 1}$ such that
+$ f_k - g_k = \partial^B_{k + 1} h_k + h_{k - 1} \partial^{A}_k,$ or simply $f - g = \partial^B h + h \partial^A.$
+\begin{equation}
+\xymatrix@+3em{
+{\dots} \ar[r]^{\partial^A_{k + 2}}
+        & A_{k + 1}
+                \ar[r]^{\partial^A_{k + 1}}
+                \ar@<0.5ex>[d]^{g_{k + 1}}
+                \ar@<-0.5ex>[d]_{f_{k + 1}}
+                \ar[dl]|*+<1ex,1ex>{\scriptstyle h_{k + 1}}
+        & A_k
+                \ar[r]^{\partial^A_k}
+                \ar@<0.5ex>[d]^{g_k}
+                \ar@<-0.5ex>[d]_{f_k}
+                \ar[dl]|*+<1ex,1ex>{\scriptstyle h_k}
+        & A_{k - 1}
+                \ar[r]^{\partial^A_{k - 1}}
+                \ar@<0.5ex>[d]^{g_{k - 1}}
+                \ar@<-0.5ex>[d]_{f_{k - 1}}
+                \ar[dl]|*+<1ex,1ex>{\scriptstyle h_{k - 1}}
+        & {\dots}
+                \ar[dl]|*+<1ex,1ex>{\scriptstyle h_{k - 2}}\\
+{\dots} \ar[r]^{\partial^B_{k + 2}}
+        & B_{k + 1} \ar[r]^{\partial^B_{k + 1}}
+        & B_k \ar[r]^{\partial^B_k}
+        & B_{k - 1} \ar[r]^{\partial^B_{k - 1}}
+        & {\dots}
+}
+\end{equation}
+\end{definition}
+From definition \ref{d:chain-homo}, if we apply the identity $f - g = \partial^B h + h \partial^A$ to a boundary $\partial^A a,$ the result is a boundary, an immediate proof of
+\begin{proposition}\label{p:homo-iso} If $h$ is a homotopy from $f$ to $g$ between chain complexes, then the induced maps in homology are equal, $f_{*} = g_{*}.$
+\end{proposition}
+Note that if $H: I\times M \to N$ is a homotopy between two continuous maps $f, g: M \to N$, then the map
+$h_k:C_k(M)\to C_{k+1}(N)$ given by
+\begin{equation}\label{e:homo-induced-chain-level}
+h_k([F]) = [H\circ( Id_I\times F)].
+\end{equation}
+is a chain homotopy from $f_*$ to $g_*,$ thus the induced maps in the cubic singular homology  $H_k(f), H_k(g): H_k(C_*M) \to H_k(C_*N)$ are equal.
+Moreover the definition of the relative cubic homology of a pair $(M, A)$ is similar with the simplicial counterpart. One may form the short exact sequence
+\begin{equation} \label{eq:cubic-pair}
+    0\to C_{*}(A)\to C_{*}(M)\to C_{*}(M)/C_{*}(A)\to 0
+\end{equation}
+The boundary map on $C_{*}(M)$ leaves $C_{*}(A)$ invariant and therefore induces a boundary map on the quotient complex. The corresponding homology, $H_k(M,A)=H_{k}(C_{*}(M)/C_{*}(A)),$ is called {\em{relative singular cubic homology}} of the pair $(M,A),$ and by abuse of notation, is also denoted by $H_{k}(M,A).$ From \eqref{eq:cubic-pair} and from the long exact sequences of homology \eqref{eq:exact} of the pairs $(M, A),$ and $(N,B),$ due to the fact that
+$H_k(f) = H_k(g), $ in the absolute homology, and a {\em {five lemma}} type of argument, one can show that $H_k(f) = H_k(g), $ in the relative homology, thus proving the Homotopy axiom, for the singular cubic homology. The other E-S axioms are easier to prove, and are left to the reader.
+
+%
+\begin{definition}\label{d:homology-of-map}
+If $f: X \to X'$ is a morphism of cubical chain complexes, the sequence of homomorphism $H_k(f): H_k(X) \rightarrow H_k(X'),\,\, f_k([\zeta]) = [C_k(f)(\zeta)], k = 0, 1, \dots$ are homology homomorphisms induced by $f.$
+\end{definition}
+%
+A {\em{homotopy equivalence}} is a continuous function $f: M \to M,$ for which there is a  function $g : N \to M,$ such that $g \circ f \cong Id_M , f \circ g \cong Id_N.$\\
+%
+Due to functoriality and the homotopy axiom, it follows that if $f: M \to N$ is a homotopy equivalence, then
+$H_k(f):H_k(M) \to H_k(N)$  induces an isomorphism
+and, in particular, the ranks of the homology groups , called ( Betti numbers ) are equal, that is
+$rk H_k(M) = rk H_k(N).$ Therefore the Betti numbers are homotopy invariants.
+
+ %
+Assume $p_0$ is a point on a topological space $M,$ and
+${\mathcal C}(M, p_0) = \{f: \mathbb S^1 \to M, f(1) = p_0, f \text{continuous}\}.$
+ A point base preserving homotopy in $(M,p_0)$ is a homotopy $H: I \times \mathbb S^1  \to M, H(t, 1) = p_0, \forall t \in I$ The {\em fundamental group} of a connected topological space $M$, $\pi_1(M),$ is set of all point base preserving homotopy classes of functions $f \in {\mathcal C}(M, p_0).$ The fundamental group has a group structure can be obtained by extending the composition structure given by $[f]*[g]=[h],$ where
+\begin{equation}\label{e:pi1-structure}
+h(e^{2\pi t}) = \left\{
+\begin{array}{ll}
+f(e^{4\pi t}),  & \mbox{for}~0 \le t \le 0.5  \\
+&\\
+%
+g(e^{2\pi (2t-1)}),  & \mbox{for} 0.5 \le t \le 1
+\end{array}
+\right.
+\end{equation}
+By way of example, $\pi_1(\mathbb S^1)= \mathbb Z.$
+Given a topological space $M$, its {\em{$k$dimensional homotopy group}}, $\pi_k(M),$ set of all homotopy classes of functions $f:\mathbb S^k \to M,$ has a group structure. This group structure can be obtained by extending the composition structure $*$ of $\pi_1(M)$ to higher dimensions.
+
+ In the category of topological spaces and continuous functions, a map $\pi\colon E\to B$ {\em has the homotopy lifting property (h.l.p.) with respect to $M$} if: for any homotopy $f: I \times M \to B\,$ and for any map $\tilde f_0\colon M\to E $ lifting $f_0 = f|_{\{0\} M\times M}$ (i.e., so that $f_0 = \pi\tilde f_0\,$), there exists a homotopy $\tilde f\colon I \times M \to E$ lifting $f\,$ (i.e., so that $f = \pi\tilde f\,$) with $\tilde f_0 = \tilde f|_{M\times\{0\}}\,.$
+A {\em {fibration}} is a map $f: E \to B$, that has the h.l.p. with respect to any topological space $M.$ The {\em fiber} of this fibration (over a point $b_0$ in $B)$ is $F = F_{b_0} = f^{-1}(\{b_0\}),$ where,
+given such a fibration, there is a {\em long exact sequence of morphisms} :
+\begin{equation}\label{e:exact-se}
+\dots \to \pi_k(F) \to \pi_k(E) \to \pi_k(B) \to \pi_{k-1}(F) \to \dots \to \pi_0(B).
+\end{equation}
+Note that the last two arrows are not morphisms; they are functions.
+
+Two  points $u_1, u_2$ on $S({\bf H})$ represent the same point on $P({\bf H})$ iff there is a complex number $z$ of modulus 1, such that $u_2 = z u_1.$ Thus $P({\bf H})$ is a quotient $P({\bf H}) = S({\bf H})/{\mathbb S}^1,$ and one may consider the {\em fibration}
+\begin{equation}\label{e:exact-se-proj-H} {\mathbb S}^1 \to S({\bf H}) \to P({\bf H}).
+\end{equation}
+From the exact sequence of the fibration \eqref{e:exact-se-proj-H}, it follows that $\pi_2(P({\bf H}))=\mathbb Z$
+and all the other homotopy groups of $P({\bf H})$ are trivial.
+
+ %
+ The homotopy group $\pi_k(M,p_0)$ can be also described in terms of continuous functions between pairs, as set of homotopy classes of continuous functions from $(I^k, \partial I^k) \to (M, p_0),$ therefore one may define the {\em{Hurewicz map}} $H_k: \pi_k(M) \to H_k(M)$ by associating to the homotopy class of $F: I^k \to M,$ its corresponding singular cubic homology class.
+ \begin{theorem}\label{t:hur} (Hurewicz) If $M$ is (k - 1)-connected, the Hurewicz map is an isomorphism $\forall j \le k$ when $k \ge 2$ and also the Hurewicz homomorphism is an {\em epimorphism} from $\pi_{k+1}(M)$ to $H_{k+1}(M)$ whenever $M$ is $(k - 1)$-connected, for $k \ge 2.$
+ \end{theorem}
+ As an application of Theorem \ref{t:hur}, one may compute the homotopy groups of $\mathbb P(H).$
+% 

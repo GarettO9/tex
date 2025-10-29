@@ -1,0 +1,165 @@
+% This is a "bare-bones" thesis template file.  For examples of how to
+% use a few more LaTeX features, look in the 'sample' folder.  Read
+% the User Guide for documentation of the 'fsuthesis' class features.
+
+\documentclass[11pt,expanded,copyright]{fsuthesis}
+
+% Additional packages may be loaded here.
+\usepackage{amsfonts,amsmath,amsthm,amssymb,times}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{upgreek}
+\usepackage{enumerate}
+\usepackage{color}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{rotating}
+\usepackage{makeidx}
+\usepackage{float}
+\usepackage[all]{xypic}
+\usepackage[hidelinks]{hyperref}
+
+
+
+\def\ds{\displaystyle}
+
+\newtheorem{theorem}{THEOREM}[section]
+\newtheorem{lemma}{LEMMA} [section]
+\newtheorem{definition}{DEFINITION}[section]
+\newtheorem{corollary}{COROLLARY}[section]
+\newtheorem{problem}[theorem]{PROBLEM}
+\newtheorem{remark}{REMARK}[section]
+\newtheorem{property}{PROPERTY}[section]
+\newtheorem{algorithm}{Algorithm}[section]
+\newtheorem{proposition}{PROPOSITION}[section]
+\newtheorem{notation}{NOTATION}[section]
+\newtheorem{example}{Example}[section]
+\hyphenation{mul-ti-va-riate} \hyphenation{con-fi-gu-ra-tion}
+\hyphenation{pro-ba-bi-li-ty} \hyphenation{re-pe-ti-tion}
+\hyphenation{a-na-ly-sis} \hyphenation{ma-ni-fold}
+\hyphenation{e-xam-ple} \hyphenation{pro-ducts}
+\hyphenation{a-xi-al} \hyphenation{a-no-ther}
+\hyphenation{ne-ce-ssa-ri-ly}\hyphenation{ca-me-ra}
+\hyphenation{cor-res-pon-ding} \hyphenation{vi-sua-lize}
+\hyphenation{re-fe-ren-ces} \theoremstyle{definition}
+\newcommand{\bfalpha}{{\pmb \alpha}}
+\newcommand{\bfbeta}{{\pmb \beta}}
+\newcommand{\bfdelta}{{\pmb \delta}}
+\newcommand{\bfell}{{\pmb \ell}}
+\newcommand{\bfvailon}{{\pmb ilon}}
+\newcommand{\bfgamma}{{\pmb \gamma}}%{\mbox{\boldmath $\gamma$}}
+\newcommand{\bfmu}{{\pmb \mu}}%{\mbox{\boldmath $\mu$}}
+\newcommand{\bfnu}{{\pmb \nu}}
+\newcommand{\bfpi}{{\pmb \pi}}
+\newcommand{\bfPhi}{{\pmb \Phi}}
+\newcommand{\bfTheta}{{\pmb \Theta}}%{\mbox{\boldmath $\Theta$}}
+\newcommand{\bftheta}{{\pmb \theta}}%{\mbox{\boldmath $\theta$}}
+\newcommand{\bfOmega}{{\pmb \Omega}}%{\mbox{\boldmath $\Omega$}}
+\newcommand{\bfxi}{{\pmb \xi}}%{{\pmb \xi}}
+\newcommand{\bfzeta}{{\pmb \zeta}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\kmax}{kmax}
+\DeclareUnicodeCharacter{2009}{\,}
+
+% Do NOT use 'geometry' or 'setspace' packages! They will
+% mess up the spacing provided by 'fsuthesis'.
+
+\title{Topological Data Analysis for Medical Imaging and RNA Data Analysis on
+Tree Spaces }
+\author{Chen Shen}
+\college{College of Arts and Sciences}
+\department{Department of Statistics} % Delete if no department
+\manuscripttype{Dissertation}                % [Thesis, Dissertation, Treatise]
+\degree{Doctor of Philosophy}
+\degreeyear{2021}
+\defensedate{March 10, 2021}
+
+%\subject{My Topic}
+%\keywords{keyterm1; keyterm2; keyterm3; ...}
+
+\committeeperson{Victor Patrangenaru}{Professor Directing Dissertation}
+\committeeperson{Xiuwen Liu}{University Representative}
+\committeeperson{Jonathan Bradley}{Committee Member}
+\committeeperson{Chao Huang}{Committee Member}
+
+\clubpenalty=9999
+\widowpenalty=9999
+
+\begin{document}
+
+\frontmatter
+\maketitle
+\makecommitteepage
+
+%\begin{dedication}
+%\end{dedication}
+
+\begin{acknowledgments}
+I am very grateful to my major professor, Dr. Victor Patrangenaru, for giving me the great opportunity to work in the vibrant area of Topological Data Analysis and Phylogenetic Tree Analysis. With professor Patrangenaru’s guidance and constant support, I conducted some interesting and meaningful work. I would like to thank Professors Xiuwen Liu, Jonathan Bradley, and Chao Huang for their patience and encouragement during this process and their many great comments that helped significantly improve the quality of the presentation in my dissertation.
+I am thankful to my peers, Ms. Yunfan Wang, Mr. Yifang Deng, Ms. Seunghee Choi, Mr.Hwiyoung Lee, Mr. Roland Moore, Mr. Aaid Algahtani, and Mr. Adam Dixon, for their assistance and great contributions to our Object Data Analysis working group, that considerably helped advance my research.
+Lastly, but certainly not least, I want to thank my parents and my family for all their love and support throughout the years.
+
+\end{acknowledgments}
+
+
+\tableofcontents
+%\listoftables
+\listoffigures
+%\listofmusex
+
+%\begin{listofsymbols}
+%\end{listofsymbols}
+
+
+%\begin{listofabbrevs}
+%\end{listofabbrevs}
+
+\begin{abstract}
+The ideas from algebraic topology to study object data distributions are applied to present a framework for using persistence landscapes to vectorized objects developed in Patrangenaru et al.(2019)\cite{Paetal:2019}.  These methods are applied to analyze data from The Cancer Imaging Archive (TCIA), using a technique developed earlier for regular digital images. One of this study aims is tumor analysis from medical images, including brain images from CPTAC Glioblastoma patients. The result shows Persistence Landscape could capture topological features and distinguishes tumor groups well. Besides topological object data analysis, asymptotics on stratified spaces is also introduced and developed in this study. A stratified space is a metric space that admits a filtration by closed subspaces, such that the difference between the $d$-th indexed subspace and the $(d-1)$ indexed subspace is empty or is a $d$-dimensional manifold, called the $d$-th stratum. Examples of stratified sample spaces, which are not themselves manifolds, include similarity shape spaces, affine shape spaces, projective shape spaces, phylogenetic tree spaces, and graphs. The behavior of the Fr\'echet sample means is different around the singular Fr\'echet mean points in some cases of stratified spaces, such as the open books. The asymptotic results for the Fr\'echet sample mean are extended from data on spiders, which are open books, to a more general class of stratified spaces that are not open books. Phylogenetic tree spaces are typically stratified spaces, including genetic information from nucleotide data, such as DNA, RNA data. Coronavirus disease 2019 (Covid-19) is an infectious disease caused by severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2). The raw RNA sequences from SARS-CoV-2 are studied. The ideas from the phylogenetic tree and statistical analysis on stratified spaces are applied to study distributions on phylogenetic tree spaces. A framework is also presented for computing mean and applying Central Limit Theorem(CLT)to provide statistical inference on data. We apply these methods to analyze RNA sequences of SARS-CoV-2 from multiple sources. By building sample trees and applying the following statistical analysis, we could conclude the evolutionary results from comparing SARS-CoV-2 with other coronaviruses.
+
+\end{abstract}
+
+\mainmatter
+
+\input chapter1-03-11a
+\input chapter2-03-13
+\input chapter3-03-13
+\input chapter4-03-13
+\input chapter5-03-13
+\input chapter6-03-12
+
+\appendix
+\input data-03-12
+\input code-03-12
+
+
+
+
+% You have your choice of bibliography sections, either
+% hand-crafted or BibTeX.
+
+% This is the "hand-crafted" bibliography/references section:
+%\begin{references}
+%Mybib, Sample. \textit{An Example of a Bibliographic Entry
+% Created Manually}. Tallahassee, Florida: Fornish and Frak, 2010.
+
+%Smith, Marigold. \textit{Lots and Lots of Bibliographic Entries
+% and How to Display Them}. Tallahassee, Florida: Gibson and Goulash, 2010.
+%\end{references}
+
+% Or use the BibTeX bibliography/references section below.  View the
+% file 'myrefs.bib' to get a feel for what these entries may look
+% like.  See the document in the 'sample' folder for more citation and
+% BibTeX examples.
+
+\bibliographystyle{plain}
+\bibliography{myreferences_chen_03_11}
+
+\begin{biosketch}
+The author was born in Changshu, China. His education prior to coming to Florida State University took place in Chengdu, China, and Birmingham, UK. Upon graduation from high school, he continued his education at the Southwestern University of Finance and Economics, where he obtained a Bachelor in sciences in Economics. After graduating from the Southwestern University of Finance and Economics, he worked one year and then attended the University of Birmingham, UK, where he obtained a Master of Science by studying Mathematics, Operational Research, Statistics, and Econometrics. Immediately after, he moved to Tallahassee, FL, to pursue the doctoral program in Statistics at the Florida State University. The author's current research interests revolve around Topological Data Analysis and Statistical Data Analysis on Stratified Spaces.
+\end{biosketch}
+
+\end{document}

@@ -1,0 +1,609 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\title{An Inferential Method for Clustering Modern Latin Script Languages using Tree Spaces}
+\author{Vic Patrangenaru and Garett Ordway}
+\date{1 December 2023}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{caption}
+\usepackage[pdftex]{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{multirow}
+\usepackage[a4paper, total={5.5in, 9.5in}]{geometry}
+\usepackage{biblatex}
+\addbibresource{citations.bib}
+\bibliography{citations}
+\begin{document}
+
+\maketitle
+\begin{abstract}
+The Indo-European Tree traces modern languages back to the Proto-Indo-European root. Swadesh's cognates played a large role in developing that historical perspective. Clustering methods generally lack inference. This paper will introduce use of inference on tree spaces for language clustering where trees are built using an average linkage method for clustering based on Levenshtein distances between samples from languages which use the Latin Script. This paper ahows that ...
+\end{abstract}
+\section*{Introduction}
+
+Lexicostatistics and glottochronology have settled much of the debate about the history of languages.
+
+Swadesh list of cognates: 235 to 207 to 100
+
+Other lists.
+
+Other methods for language evolutions.
+
+Modern languages have evolved over time and have consistently borrowed from neighboring languages leading to a myriad of etymological backgrounds in each language.
+
+Inference using Tree Spaces
+
+\section*{Methods (and Data)}
+\subsection*{a) Data Collection}
+
+
+
+\subsection*{b) Levenshtein Distance}
+
+
+\subsection*{c) Agglomerative Clustering}
+
+
+\subsection*{d) Inference of Tree Spaces}
+
+\section*{Results}
+\subsection*{Longitudinal Data Analysis}
+\begin{center}
+\begin{tabular}{ |p{2cm}||r|r|r|r|r|}
+ \hline
+  \multicolumn{6}{|c|}{\textbf{Model Summaries}} \\
+ \hline
+ Coefficients & Estimate & EHW S.E. & EHW $z$ & LZ S.E. & LZ $z$\\
+ \hline
+ \multicolumn{6}{|c|}{\textbf{a)} Dementia $\sim$ BMI, Ind. Covariance Matrix} \\
+ \hline
+ Intercept   & -1.9199  & 0.0567 &   -33.8779 & 0.0920 & -20.8578 \\
+ BMI &   -0.0436  & 0.0021  & -20.9724 & 0.0034 & -12.7272 \\
+ \hline
+ \multicolumn{6}{|c|}{\textbf{b)} Dementia $\sim$ BMI, Exch. Covariance Matrix} \\ 
+ \hline 
+ Intercept   & -1.3565  & 0.0689 &   -19.6744 & 0.0907 & -14.9589 \\
+ BMI &   -0.0590  & 0.0026  & -22.9662 & 0.0034 & -17.3887 \\
+ \hline
+ \multicolumn{6}{|c|}{\textbf{c)} Dementia $\sim$ BMI, Unstr. Covariance Matrix} \\ 
+ \hline 
+ Intercept   & -1.6748  & 0.0632 &   -26.5035 & 0.0879 & -19.0540 \\
+ BMI &   -0.0492  & 0.0023  & -21.1067 & 0.0033 & -14.9884 \\
+ \hline
+ \multicolumn{6}{|c|}{\textbf{d)} Dementia $\sim$ BMI*Age, Ind. Covariance Matrix} \\ 
+ \hline 
+ Intercept   & -9.9763  & 0.3788 &   -26.3364 & 0.05449 & -18.3076 \\
+ BMI &   0.0488  & 0.0136  & 3.5816 & 0.0196 & 2.4943 \\
+ Age &   0.0985  & 0.0051  & 19.4342 & 0.0072 & 13.5871 \\
+ BMI\(\colon\)Age &  -0.0008  & 0.0002  & -4.0644 & 0.0003 & -2.8346 \\
+ \hline
+ \multicolumn{6}{|c|}{\textbf{e)} Dementia $\sim$ BMI*Age, Exch. Covariance Matrix} \\ 
+ \hline 
+ Intercept   & -9.6137  & 0.4145 &   -23.1923 & 0.4985 & -19.2852 \\
+ BMI &   0.0288  & 0.0150  & 1.9193 & 0.01816 & 1.5834 \\
+ Age &   0.0994 & 0.0054  & 18.4101 & 0.0065 & 15.3184 \\
+ BMI\(\colon\)Age &   -0.0006  & 0.0002  & -3.0328 & 0.0002 & -2.5003 \\
+ \hline
+  \multicolumn{6}{|c|}{\textbf{f)} Dementia $\sim$ BMI*Age, Unstr. Covariance Matrix} \\ 
+ \hline 
+ Intercept   & -9.9710  & 0.4333 &   -23.0131 & 0.5367 & -18.5789 \\
+ BMI &   0.0462  & 0.0156  & 2.9526 & 0.0194 & 2.3802 \\
+ Age &   0.1008 & 0.0057  & 17.6442 & 0.0071 & 14.2317 \\
+ BMI\(\colon\)Age &   -0.0008  & 0.0002  & -3.7495 & 0.0003 & -3.0085 \\
+ \hline
+  \multicolumn{6}{|c|}{\textbf{g)} Dementia $\sim$ BMI(Category), Unstr. Covariance Matrix} \\ 
+ \hline 
+ Intercept   & -3.0923  & 0.0195 & -158.4290 & 0.0238 & -130.1365 \\
+ BMI catC1 &   -0.2321  & 0.0337  & -6.8881 & 0.0375 & -6.1966 \\
+ BMI catC2 &  -0.2007 & 0.0498  & -4.0287 & 0.0568 & -3.5364 \\
+ BMI catC3 &  -0.2928  & 0.0694  & -4.2201 & 0.0798 & -3.6695 \\
+ BMI catHW &    0.3202 & 0.0261  & 12.2598 & 0.0291 & 10.9982 \\
+ BMI catUW &   1.0256  & 0.0590  & 17.3979 & 0.0646 & 15.8696 \\
+ \hline
+   \multicolumn{6}{|c|}{\textbf{h)} Dementia $\sim$ BMI(Category) + Age, Unstr. Covariance Matrix} \\ 
+ \hline 
+  Intercept   & -8.8156  & 0.0978 & -90.1367 &  0.1196 & -73.7176 \\
+ BMI catC1 &   -0.0509  & 0.0369  & -1.3812 & 0.0401 & -1.2707 \\
+ BMI catC2 &  0.1177 & 0.0546  & 2.1549 & 0.0609 & 1.9312 \\
+ BMI catC3 &  0.1957  & 0.0755  & 2.5907 & 0.0856 & 2.2869 \\
+ BMI catHW &  0.1279  &  0.0285 & 4.4908 & 0.0311 & 4.1193 \\
+ BMI catUW &  0.5848  & 0.0645  & 9.0617 & 0.0673 & 8.6892 \\
+ Age & 0.0799 &  0.0012 & 63.4422 & 0.0015 & 51.5928 \\
+  \hline 
+\end{tabular}
+\captionof{table}{Generalized estimation equation coefficients and errors.}
+\end{center}
+
+
+\subsection*{Survival Analysis}
+\subsubsection*{Kaplan Meier Curve}
+
+\begin{figure}[H]
+  \begin{subfigure}[h]{.55\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{kma.jpeg}
+    \captionsetup{justification=centering}
+    \caption*{Figure 1: KM curve with survival time as years.}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[h]{.55\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{kmb.jpeg}
+    \captionsetup{justification=centering}
+    \caption*{Figure 2: KM curve with survival time as age.}
+  \end{subfigure}
+ \medskip
+\end{figure}
+\begin{center}
+\begin{figure}[H]
+  \begin{subfigure}[h]{.55\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{kmd.jpeg}
+    \captionsetup{justification=centering}
+    \caption*{Figure 3: KM curve with survival time as years stratified by BMI category.}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[h]{.55\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{kmc.jpeg}
+    \captionsetup{justification=centering}
+    \caption*{Figure 4: KM curve with survival time as age stratified by BMI category.}
+  \end{subfigure}
+ \medskip
+\end{figure} 
+The maximum for Years, which represents the time the individual has been in the study, is 22 since the data began in 1996 and is from 2018. Several individuals in the data set are over 100 years old. \\
+\end{center}
+
+
+\subsubsection*{Cox Model}
+\begin{center}
+\begin{tabular}{ |p{2cm}||r|r|r|r|r|}
+ \hline
+  \multicolumn{6}{|c|}{\textbf{Model Summaries}} \\
+ \hline
+ Variable & coef & exp(coef) & robust se & $z$ & p-value\\
+ \hline
+ \multicolumn{6}{|c|}{\textbf{a)} Surv(years, dementia) $\sim$ BMI} \\
+ \hline
+ BMI   & -0.0342  & 0.9664 & 0.0026 & -12.89 & \(<\)2e-16 \\
+ \hline
+ \multicolumn{6}{|c|}{\textbf{b)} Surv(years, dementia) $\sim$ BMI + Age} \\ 
+ \hline 
+ BMI   & -0.0295 & 0.9710 & 0.0027 & -10.94   & \(<\)2e-16 \\
+ Age &   0.0093  & 1.0094  & 0.0014 & 6.55 & 5.74e-11 \\
+ \hline
+ \multicolumn{6}{|c|}{\textbf{c)} Surv(years, dementia) $\sim$ BMI * Age} \\ 
+ \hline 
+ BMI &   0.0762  & 1.0792  & 0.0166 & 4.587 & 4.50e-06 \\
+ Age &   0.0478  & 1.0490  & 0.0062 & 7.762 & 8.33e-15 \\
+ BMI\(\colon\)Age &  -0.0015  & 0.9985  & 0.0002 & -6.419 & 1.37e-10  \\
+  \hline 
+ \multicolumn{6}{|c|}{\textbf{d)} Surv(age, dementia) $\sim$ BMI} \\
+ \hline
+ BMI   & 0.0331  & 1.0336 & 0.0024 & 13.63 & \(<\)2e-16 \\
+ \hline
+ \multicolumn{6}{|c|}{\textbf{e)} Surv(years, dementia) $\sim$ BMI(Category)} \\
+ \hline
+ BMI catC1  & -0.2440  & 0.7993 & 0.04357 & -5.144 & 2.68e-07 \\
+ BMI catC2  & -0.1773  & 0.8376 & 0.0628 & -2.811 & 0.004931 \\
+ BMI catC3  &  -0.2796   & 0.7561 & 0.0833 & -3.361 & 0.000755 \\
+ BMI catHW  & 0.2308  & 1.2596 & 0.0327 & 7.067 & 1.58e-12 \\
+ BMI catUW  & 0.5168  & 1.6766 & 0.0698 &  7.402 & 1.35e-13 \\
+ \hline
+ \multicolumn{6}{|c|}{\textbf{f)} Surv(age, dementia) $\sim$ BMI(Category)} \\
+ \hline
+ BMI catC1  & 0.1583  & 1.1715 & 0.0442 & 3.583 & 0.000339 \\
+ BMI catC2  & 0.4292  & 1.5360 & 0.0637 & 6.739 & 1.60e-11 \\
+ BMI catC3  &  0.5933   & 1.8100 & 0.0834 & 7.113 & 1.14e-12 \\
+ BMI catHW  & -0.1757  & 0.8389 & 0.0330 & -5.331 & 9.76e-08 \\
+ BMI catUW  & -0.1859  & 0.8304 & 0.0685 &  -2.715 & 0.0066 \\
+ \hline
+\end{tabular}
+\captionof{table}{Cox Proportional Hazard Model coefficients, errors, and p-values.}
+\end{center}
+\subsubsection*{Log Rank Tests}
+\begin{center}
+\begin{tabular}{|c||c|c|c|}
+\hline
+   Variable & $\chi^2$ Statistic & df & p-value \\
+   \hline
+   BMI & 772 & 481 & $<$6e-16 \\
+   BMI cat & 210 & 5 & $<$2e-16 \\
+   \hline
+\end{tabular} 
+\captionof{table}{Log Rank Tests.}
+\end{center}
+
+
+
+\section*{Discussion}
+\subsection*{Longitudinal Data Analysis}
+Logistic regression models were calculated using the \texttt{GEE} package in R with the cluster robust standard error and three working covariance structures (independent, exchangeable, and unstructured). These models were analyzed to determine the effect of BMI (both continuous and categorical) on dementia. Some models included age as a covariate as well.
+
+Table 3a, 3b, and 3c contain the results for the logistic regression model of dementia on BMI, where BMI is a continuous variable. The independent, exchangeable, and unstructured working covariance matrices were used respectively. The coefficients calculated with each type of covariance matrix were slightly different, but both the intercept and coefficient for BMI were significant (\(|z| > 1.96\)) for all three models. Since the data is assumed to have dependence within clusters and each data point is measured at a different time, the unstructured covariance matrix is the best option. The remaining discussion of the results in Table 3 will focus on the models using the unstructured covariance matrix. 
+The coefficient for BMI in 3c is \(-0.0492\), which suggests that as BMI increases, there is a decrease in probability of having dementia. For example, using the coefficients from model 3c, the probability of having dementia with a BMI of 20 (healthy) and a BMI of 40 (obese) are as follows: 
+\begin{align*}
+    P(y=1|\mbox{BMI} = 20) &= \frac{e^{-1.6748-0.0492(20)}}{1 + e^{ -1.6748-0.0492(20)}} = 0.0654 \\
+    P(y=1|\mbox{BMI} = 40) &= \frac{e^{-1.6748-0.0492(40)}}{1 + e^{-1.6748-0.0492(40)}} = 0.0255
+\end{align*}
+So, there is a higher probability of having dementia given a lower BMI than there is given a higher BMI. 
+
+Table 3d, 3e, and 3f contain results for the logistic regression model of dementia on the interaction of BMI and age. Again, 3d, 3e, and 3f use the independent, exchangeable, and unstructured covariance matrices respectively. When regressing on the interaction of BMI and age, the results change from the previous model (3c). The covariates BMI and age both have positive coefficients suggesting an increase in probability of having dementia. Also, the \(|z|\) value for the BMI coefficient in 3f is much smaller than it was in model 3c (2.3802 vs 14.9884). This suggests that BMI is less significant when the model also includes the continuous variable age. Similarly, the probabilities of having dementia can be calculated given different BMI and ages using the coefficients in model 3f. Testing four combinations of age and BMI give the following probabilities: 
+\begin{align*}
+    P(y=1|\mbox{BMI} = x_1, \mbox{Age} = x_2) &= \frac{e^{-9.9710 + 0.0462 BMI + 0.1008 Age - 0.0008 BMI*Age}}{1 + e^{-9.9710 + 0.0462 BMI + 0.1008 Age - 0.0008 BMI*Age}} \\
+    P(y=1|\mbox{BMI} &= 20, \mbox{Age} = 40) = 0.0035 \\
+    P(y=1|\mbox{BMI} &= 20, \mbox{Age} = 80) = 0.0942 \\
+    P(y=1|\mbox{BMI} &= 40, \mbox{Age} = 40) = 0.0046\\
+    P(y=1|\mbox{BMI} &= 40, \mbox{Age} = 80) = 0.0679
+\end{align*}
+
+The example above illustrates the interaction of age and BMI. Participants with a lower age(40), have a smaller probability of having dementia when they have a lower BMI(20). Participants with a higher age(80), have a smaller probability of having dementia when they have a higher BMI(40). So, it is better to have a lower BMI when the participant is younger and it seems better to have a higher BMI when the participant is older.  
+
+The last two models in Table 3 are the logistic regression models of dementia on BMI as a categorical variable using the Unstructured covariance matrix. The categories for BMI are the same as the categories explained in the introduction given by the NIH and WHO. The category overweight (BMI of 25-29.9) was used as the reference group. For 3g which does not include Age, the coefficients for class 1 obese, class 2 obese, and class 3 obese are negative. This suggests that having a BMI in one of these categories leads to a lower chance of having dementia. On the other hand, the coefficients for the healthy weight and under weight categories are positive suggesting that a BMI in one of these categories leads to an increase in probability of having dementia. 
+
+Similarly to before, when the variable age is added into the model, the results are different from the results of the model not including age. 3h is the logistic regression model for dementia on categorical BMI and continuous age. The coefficients for class 2 obese, class 3 obese, healthy weight, and under weight are all positive. This suggests that having a BMI \(\leq 24.9\) or a BMI \(\geq 35\) leads to an increases in probability of having dementia. In other words, having too low of a BMI or too high of a BMI can increase the probability of having dementia. This is why we might propose the possibility of a quadratic relationship between BMI and dementia. It is also important to note that the coefficients for class 1 and class 2 obese are not significant at the \(\alpha = 0.05\) level. The class 1 obese category has a negative coefficient suggesting a slight decrease in chance of having dementia. But again, this coefficient is not significant. Age has a coefficient of 0.0799 with a robust \(z\) value of 51.5928. Age is more significant than the individual categories of BMI. Also, an increase in age leads to an increase in probability of having dementia. 
+
+Overall, in the models not including age, the conclusion is a larger BMI corresponds with a smaller probability of having dementia. In the models that include both BMI and age, the conclusion is that having a really low BMI or a really high BMI corresponds with a larger probability of having dementia and also a larger age corresponds with a larger probability of having dementia. Since, age is a strong predictor for dementia, it is important to include it in the models instead of only analyzing the effect of BMI on dementia. 
+
+\subsection*{Survival Analysis}
+We used the \texttt{survival} package in R with the functions \texttt{survfit, coxph,} and \texttt{survdiff} to generate the models in this analysis. Referencing the previous results, the top two Kaplan-Meier curves Figures 1 and 2 show the Survival function over time for both Years in the study and Age. Since the data are collected biennially, the curves appear as step function that experience drops that get progressively bigger over the course of the study (as the person ages). For the Age of the individual, dementia is very rare before the age of 60, but becomes fairly common for individuals nearing 100. 
+
+The next set of Kaplan-Meier curves Figures 3 and 4 are split based on BMI category (as opposed to continuous which would have too many lines!) and show the opposing views of BMI's effect on dementia. If we only look at the number of years in the study, Underweight individuals have the quickest decline in the Survival function while obese individuals experience the slowest decline. This may not take into account the fact that many more obese individuals are censored relative to healthy and underweight individuals; thus, the proportions do not drop as quickly because fewer are diagnosed with dementia but are rather censored. The Kaplan-Meier curve with Age as the time to event may help illustrate this where the trends are completely reversed. Class 2 and 3 obese individuals experience a quick decline beyond the age of 60 while underweight, healthy weight, and overweight  experience a slower decline at least through age 80. Part of this may be due to the differences in sample sizes for each type of individual at each age where each person diagnosed with dementia for a smaller sample size takes more value off the survival function than for a larger sample size. This could be an effective argument for Class 2 and 3 obese against Healthy and Overweight individuals, but Underweight is the smallest subgroup in the sample which repels the sample size argument. 
+
+A few examples will be helpful in illustrating these curves. A person who has been the study for 12 years has a survival function estimate of 0.85 (probability of having not been diagnosed with dementia in the prior 10 years). A person who is 80 years old has a survival function of 0.82. A person who is underweight and has been in the study for 12 years has a survival function of 0.77 while a person who is class 3 obese and has been in the study for 12 years has a survival function of 0.88. A person who is underweight and 80 years old has a survival function of 0.87 while a person who is class 3 obese and 80 years old has a survival function of 0.73. This begins to illustrate the difference in choice of time to event. 
+
+The Cox Proportional Hazards models in Table 4 also demonstrate this issue. Models a-c and e use the time to event as number of years in the study before being diagnosed with dementia. We have concerns about using that measure without justification. Individuals do not seem to start being included in the study for any reason separate from their Age. Models d and f use the time to event as Age. BMI is used as a continuous covariate in models a-d and as a categorical variable in models e-f. In the categorical model, the category ``Overweight" is considered the reference level. 
+
+In model a, the BMI has a negative coefficient meaning that as BMI increases the risk of being diagnosed with dementia decreases at each time point of being in the study. Comparing that with model d, where the time to event is the Age of the individual, the BMI has a positive coefficient where an increase in BMI would indicate an increase in the risk of being diagnosed with dementia. Unlike in the longitudinal analysis where we observed a somewhat quadratic effect of BMI categories on dementia (both low BMI and high BMI are bad when accounting for age), the survival analysis reveals more linear trends that go in opposite directions depending on which type of time is used. For continuous BMI relative to time in the study, the coefficient is negative which indicates a decrease in the hazard function as BMI increases (a good thing!). So, regardless of how many years in the study, for every 1 unit increase in BMI, the hazard function decreases by a factor of 0.966 (using $e^\beta$ where $\beta=-0.034$). But when the time is Age of the participant, then for every 1 unit increase in BMI, the hazard function increases by a factor of 1.034. If we consider the categories of BMI with Overweight as the reference level, when the time is years in the study, an individual who is underweight experiences an increase by a factor of 1.677 (relative to an Overweight person), but when the time is Age, an individual who is underweight experiences a decrease by a factor of 0.830 (relative to an Overweight person). Similar comparisons could be run for the Cox model using other weight categories as the reference level. 
+
+In summary, this discussion has attempted to show the disparity in Survival Analyses that occur when using different types of time to event. Whether or not BMI delays the onset of dementia seems to be dependent on whether the time to dementia is the time elapsed in the study or the Age of the individual.
+
+\section*{Conclusion}
+
+Both a longitudinal data analysis and a survival analysis were conducted to determine what the relationship is between BMI and dementia. When analyzing the affect of BMI on dementia only, there is a relationship between an increase in BMI and a decrease in risk of dementia/probability of having dementia. However, this conclusion changes when the important variable of age is also included. Additionally, when BMI is changed to a categorical variable using the NIH and WHO definitions, a possible quadratic relationship is observed. In survival analysis, the relationship between BMI and dementia differ depending on whether the origin of time is the entrance into the study or being born. The reason for these contradicting conclusions is unclear. Since BMI is attempting to be a measure of fatness, maybe a smaller study could be run which takes more exact measurements of body composition. Researchers could use caliper measurements or DEXA (dual energy X-ray absorptiometry) for a smaller sample to get estimates of adipose tissue, bone density, and muscle mass. 
+
+A reason for an increase in BMI leading to a lower risk of dementia could be a confounding factor such as hypertension medication \cite{DW17}. People who are classified as overweight may be taking this medication, and some research shows that this medication is leading to an improvement in cognitive function. Future research may reveal other possible confounders that currently are undetected. 
+
+There have been studies that associated higher levels of education and wealth with lower levels of dementia \cite{DW17}. Some further experimenting could be done for patients who are on the borderline of having dementia with an impaired cognitive status. For example, a treatment could be imposed that requires participants to work puzzles or some sort of activity that increases cognitive activity. In addition to higher levels of education, people who exercise regularly are also believed to have a lower risk of developing dementia. So another idea would be to impose a treatment of exercise for patients who are on the border line of dementia. The challenge with this may be the fact that as people age, issues with other parts of the body might make it difficult to exercise regularly.
+
+While this paper did not reach a definitive decision, it attempted to prompt additional inquiry and study of the relationship between physical and cognitive health. The aging American population is a commonly studied group. As Americans lifespans continue to be extended, extending their healthspans becomes an increasingly important topic. The HRS is a valuable resource for researchers investigating changes in many areas including cognitive function. 
+
+\printbibliography
+\newpage
+\section*{Appendix}
+\begin{verbatim}
+dat <- read.csv("~/Downloads/20221014original_data.csv")
+#CLEAN DATA
+dat$HHIDPN <- as.factor(dat$HHIDPN)
+dat$HHID <- as.factor(dat$HHID)
+dat$PN <- as.factor(dat$PN)
+dat$RAGENDER <- as.factor(dat$RAGENDER)
+dat$RAHISPAN <- as.factor(dat$RAHISPAN)
+dat$RARACEM <- as.factor(dat$RARACEM)
+dat$race_AA <- as.factor(dat$race_AA)
+dat$race_other <- as.factor(dat$race_other)
+library(splitstackshape)
+library(tidyr)
+library("dplyr")
+library(stringr)
+library(survival)
+library(ggplot2)
+library("foreign")
+library("gee")
+library("MASS")
+library("gridExtra")
+library(ggfortify)
+#change age
+dat$AGEYE_1996_R3 <- dat$R3AGEY_E
+dat$AGEYE_1998_R4 <- dat$R4AGEY_E
+dat$AGEYE_2000_R5 <- dat$R5AGEY_E
+dat$AGEYE_2002_R6 <- dat$R6AGEY_E
+dat$AGEYE_2004_R7 <- dat$R7AGEY_E
+dat$AGEYE_2006_R8 <- dat$R8AGEY_E
+dat$AGEYE_2008_R9 <- dat$R9AGEY_E
+dat$AGEYE_2010_R10 <- dat$R10AGEY_E
+dat$AGEYE_2012_R11 <- dat$R11AGEY_E
+dat$AGEYE_2014_R12 <- dat$R12AGEY_E
+dat$AGEYE_2016_R13 <- dat$R13AGEY_E
+dat$AGEYE_2018_R14 <- dat$R14AGEY_E
+#change dementia
+dat$dementia_1996_R3 <- dat$dementia_96_R3
+dat$dementia_1998_R4 <- dat$dementia_98_R4
+dat$dementia_2000_R5 <- dat$dementia_00_R5
+dat$dementia_2002_R6 <- dat$dementia_02_R6
+dat$dementia_2004_R7 <- dat$dementia_04_R7
+dat$dementia_2006_R8 <- dat$dementia_06_R8
+dat$dementia_2008_R9 <- dat$dementia_08_R9
+dat$dementia_2010_R10 <- dat$dementia_10_R10
+dat$dementia_2012_R11 <- dat$dementia_12_R11
+dat$dementia_2014_R12 <- dat$dementia_14_R12
+dat$dementia_2016_R13 <- dat$dementia_16_R13
+dat$dementia_2018_R14 <- dat$dementia_18_R14
+#change bmi
+dat$BMI_1996_R3 <- dat$BMI_R3_96
+dat$BMI_1998_R4 <- dat$BMI_R4_98
+dat$BMI_2000_R5 <- dat$BMI_R5_00
+dat$BMI_2002_R6 <- dat$BMI_R6_02
+dat$BMI_2004_R7 <- dat$BMI_R7_04
+dat$BMI_2006_R8 <- dat$BMI_R8_06
+dat$BMI_2008_R9 <- dat$BMI_R9_08
+dat$BMI_2010_R10 <- dat$BMI_R10_10
+dat$BMI_2012_R11 <- dat$BMI_R11_12
+dat$BMI_2014_R12 <- dat$BMI_R12_14
+dat$BMI_2016_R13 <- dat$BMI_R13_16
+dat$BMI_2018_R14 <- dat$BMI_R14_18
+dat <- subset(dat,select=-c(BMI_R3_96,BMI_R4_98,BMI_R5_00,
+                                        BMI_R6_02,BMI_R7_04,BMI_R8_06,
+                                        BMI_R9_08,BMI_R10_10,BMI_R11_12,
+                                        BMI_R12_14,BMI_R13_16,BMI_R14_18,
+                                        dementia_96_R3,dementia_98_R4,dementia_00_R5,
+                                        dementia_02_R6,dementia_04_R7,dementia_06_R8,
+                                        dementia_08_R9,dementia_10_R10,dementia_12_R11,
+                                        dementia_14_R12,dementia_16_R13,dementia_18_R14,
+                                        R3AGEY_E,R4AGEY_E,R5AGEY_E,
+                                        R6AGEY_E,R7AGEY_E,R8AGEY_E,
+                                        R9AGEY_E,R10AGEY_E,R11AGEY_E,
+                                        R12AGEY_E,R13AGEY_E,R14AGEY_E))
+
+pdatt <- merged.stack(data=dat,
+                      id.vars = c("HHIDPN","HHID","PN","RAGENDER",
+                                  "RAHISPAN", "RARACEM",	"race_AA",	
+                                  "race_other",	"RAEDYRS"),
+                      var.stubs = c("AGEYE_",	"dementia_",	"BMI_"),
+                      sep = "var.stubs",
+                      keep.all = FALSE)
+#Make categories for BMI
+for (i in 1:nrow(pdatt)){
+  if (is.na(pdatt$BMI_[i]) == TRUE){
+    pdatt$BMI_cat[i] = NA
+  }
+  else if (pdatt$BMI_[i]<18.5){
+    pdatt$BMI_cat[i] = "UW"
+  }
+  else if (pdatt$BMI_[i]>=18.5 & pdatt$BMI_[i]<25){
+    pdatt$BMI_cat[i] = "HW"
+  }
+  else if (pdatt$BMI_[i]>=25 & pdatt$BMI_[i]<30){
+    pdatt$BMI_cat[i] = "OW"
+  }
+  else if (pdatt$BMI_[i]>=30 & pdatt$BMI_[i]<35){
+    pdatt$BMI_cat[i] = "C1"
+  }
+  else if (pdatt$BMI_[i]>=35 & pdatt$BMI_[i]<40){
+    pdatt$BMI_cat[i] = "C2"
+  }
+  else {
+    pdatt$BMI_cat[i] = "C3"
+  }
+}
+#Make categories for Education
+for (i in 1:nrow(pdatt)){
+  if (is.na(pdatt$RAEDYRS[i]) == TRUE){
+    pdatt$RAEDYRS_cat[i] = NA
+  }
+  else if (pdatt$RAEDYRS[i]<12){
+    pdatt$RAEDYRS_cat[i] = "Less than HS"
+  }
+  else if (pdatt$RAEDYRS[i]=12){
+    pdatt$RAEDYRS_cat[i] = "HS"
+  }
+  else {
+    pdatt$RAEDYRS_cat[i] = "College"
+  }
+}
+#Make Categories for Age
+for (i in 1:nrow(pdatt)){
+  if (is.na(pdatt$AGEYE_[i]) == TRUE){
+    pdatt$AGEYE_cat[i] = NA
+  }
+  else if (pdatt$AGEYE_[i]<45){
+    pdatt$AGEYE_cat[i] = "Young Adult"
+  }
+  else if (pdatt$AGEYE_[i]>=45 & pdatt$AGEYE_[i]<65){
+    pdatt$AGEYE_cat[i] = "Middle Age"
+  }
+  else {
+    pdatt$AGEYE_cat[i] = "Older Adult"
+  }
+}
+#Make survival data
+counter = 1
+k = 1
+flag = TRUE
+for (i in 1:nrow(pdatt)){
+  if (flag == TRUE){
+    if (counter == 1){
+      curr_row <- as.data.frame(pdatt[i,])
+      if (is.na(pdatt$dementia_[i]) == FALSE & pdatt$dementia_[i] == 1){
+        flag = FALSE
+      }
+    }
+    if (counter > 1){
+      curr = pdatt$dementia_[i]
+      if (is.na(curr) == FALSE & curr == 0){
+        curr_row <- as.data.frame(pdatt[i,])
+      }
+      else if (is.na(curr) == FALSE & curr == 1){
+        curr_row <- as.data.frame(pdatt[i,])
+        flag = FALSE
+      }
+    }
+    if (counter < 12){
+      counter = counter + 1
+    }
+    else{ 
+      if (k ==1){
+        pdsurv <- curr_row
+      }
+      else{
+        pdsurv <- rbind(pdsurv, curr_row)
+      }
+      counter = 1
+      k = k+1
+      flag = TRUE
+    }
+  }
+  else{
+    if (counter < 12){
+      counter = counter + 1
+    }
+    else{
+      if (k ==1){
+        pdsurv <- curr_row
+      }
+      else{
+        pdsurv <- rbind(pdsurv, curr_row)
+      }
+      counter = 1
+      k=k+1
+      flag = TRUE
+    }
+  }
+}
+
+dat2 <- dat[order(dat$HHIDPN),]
+for (i in 1:nrow(dat2)){
+  curr <- as.data.frame(dat2[i,])
+  if (is.na(curr$AGEYE_1996_R3) == FALSE){
+    init <- 1996
+  }
+  else if (is.na(curr$AGEYE_1998_R4) == FALSE){
+    init <- 1998
+  }
+  else if (is.na(curr$AGEYE_2000_R5) == FALSE){
+    init <- 2000
+  }
+  else if (is.na(curr$AGEYE_2002_R6) == FALSE){
+    init <- 2002
+  }
+  else if (is.na(curr$AGEYE_2004_R7) == FALSE){
+    init <- 2004
+  }
+  else if (is.na(curr$AGEYE_2006_R8) == FALSE){
+    init <- 2006
+  }
+  else if (is.na(curr$AGEYE_2008_R9) == FALSE){
+    init <- 2008
+  }
+  else if (is.na(curr$AGEYE_2010_R10) == FALSE){
+    init <- 2010
+  }
+  else if (is.na(curr$AGEYE_2012_R11) == FALSE){
+    init <- 2012
+  }
+  else if (is.na(curr$AGEYE_2014_R12) == FALSE){
+    init <- 2014
+  }
+  else if (is.na(curr$AGEYE_2016_R13) == FALSE){
+    init <- 2016
+  }
+  else if (is.na(curr$AGEYE_2018_R14) == FALSE) {
+    init <- 2018
+  }
+  if (i == 1){
+    init_age <- as.data.frame(init)
+  }
+  else{
+    init1 <- as.data.frame(init)
+    init_age <- rbind(init_age,init1)
+  }
+}
+
+pdsurv2 <- cbind(pdsurv, init_age)
+for (i in 1:nrow(pdsurv2)){
+  max <- as.numeric(str_split(pdsurv2$.time_1[i], "_")[[1]][1])
+  min <- pdsurv2$init[i]
+  time <- max - min
+  if (i == 1){
+    years <- as.data.frame(time)
+  }
+  else{
+    diff1 <- as.data.frame(time)
+    years <- rbind(years, diff1)
+  }
+}
+pdsurv3 <- cbind(pdsurv2, years)
+
+#demographics
+table(pdsurv3$RAGENDER)
+table(pdsurv3$RARACEM)
+table(pdsurv3$RAEDYRS_cat)
+table(pdsurv3$AGEYE_cat)
+table(pdsurv3$BMI_cat)
+table(pdsurv3$BMI_cat,pdsurv3$AGEYE_cat,pdsurv$dementia_)
+
+# part 1 
+gee_a <- gee(dementia_ ~ BMI_, id = HHIDPN, family = binomial(link="logit"), 
+             corstr = "independence", data = pdatt)
+summary(gee_a)
+gee_b <- gee(dementia_ ~ BMI_, id = HHIDPN, family = binomial(link="logit"), 
+             corstr = "exchangeable", data = pdatt)
+summary(gee_b)
+gee_c <- gee(dementia_ ~ BMI_, id = HHIDPN, family = binomial(link="logit"), 
+             corstr = "unstructured", data = pdatt)
+summary(gee_c)
+gee_d <- gee(dementia_ ~ BMI_ * AGEYE_, id = HHIDPN, family = binomial(link="logit"), 
+             corstr = "independence", data = pdatt)
+summary(gee_d)
+gee_e <- gee(dementia_ ~ BMI_ *AGEYE_, id = HHIDPN, family = binomial(link="logit"), 
+             corstr = "exchangeable", data = pdatt)
+summary(gee_e)
+gee_f <- gee(dementia_ ~ BMI_ *AGEYE_, id = HHIDPN, family = binomial(link="logit"), 
+             corstr = "unstructured", data = pdatt)
+summary(gee_f)
+gee_g <- gee(dementia_ ~relevel(as.factor(BMI_cat), ref = "OW"), id = HHIDPN, 
+             family = binomial(link="logit"), corstr = "unstructured", data = pdatt)
+summary(gee_g)
+gee_h <- gee(dementia_ ~ relevel(as.factor(BMI_cat), ref = "OW")+AGEYE_, id = HHIDPN, 
+             family = binomial(link="logit"), corstr = "unstructured", data = pdatt)
+summary(gee_h)
+
+
+#part 2
+
+km_a = survfit(Surv(time, dementia_)~1, data = pdsurv3)
+plot(km_a, bty = "n", xlab = "Years", ylab = "Survival Function", main = "Survival Curve")
+
+km_b = survfit(Surv(AGEYE_, dementia_)~1, data = pdsurv3)
+plot(km_b, bty = "n", xlab = "Age", ylab = "Survival Function", main = "Survival Curve")
+
+km_c = survfit(Surv(AGEYE_, dementia_)~BMI_cat, data = pdsurv3)
+plot(km_c, bty = "n", xlab = "Age", ylab = "Survival Function", main = "Survival Curve",
+     col = 1:6)
+legend("bottomleft", 
+       c("Class 1 Obese", "Class 2 Obese", "Class 3 Obese",
+         "Healthy Weight", "Overweight", "Underweight"),
+       col = 1:6, lty =1, bty = "n")
+km_d = survfit(Surv(time, dementia_)~BMI_cat, data = pdsurv3)
+plot(km_d, bty = "n", xlab = "Years", ylab = "Survival Function", main = "Survival Curve",
+     col = 1:6)
+legend("bottomleft", 
+       c("Class 1 Obese", "Class 2 Obese", "Class 3 Obese",
+         "Healthy Weight", "Overweight", "Underweight"),
+       col = 1:6, lty =1, bty = "n")
+
+summary(km_c)
+cox_a <- coxph(Surv(time, dementia_) ~ BMI_, robust = TRUE, data=pdsurv3)
+summary(cox_a)
+cox_b <- coxph(Surv(time, dementia_) ~ BMI_ + AGEYE_, robust = TRUE, data=pdsurv3)
+summary(cox_b)
+cox_c <- coxph(Surv(time, dementia_) ~ BMI_ * AGEYE_, robust = TRUE, data=pdsurv3)
+summary(cox_c)
+cox_d <- coxph(Surv(AGEYE_, dementia_) ~ BMI_, robust = TRUE, data=pdsurv3)
+summary(cox_d)
+cox_e <- coxph(Surv(time, dementia_) ~ relevel(as.factor(BMI_cat), ref = "OW"), 
+robust = TRUE, data=pdsurv3)
+summary(cox_e)
+cox_f <- coxph(Surv(AGEYE_, dementia_) ~ relevel(as.factor(BMI_cat), ref = "OW"), 
+robust = TRUE, data=pdsurv3)
+summary(cox_f)
+
+lrt_a <- survdiff(Surv(time,dementia_) ~ BMI_, data = pdsurv3)
+lrt_a
+lrt_b <- survdiff(Surv(time, dementia_) ~ BMI_cat, data=pdsurv3)
+lrt_b
+
+\end{verbatim}
+\end{document}

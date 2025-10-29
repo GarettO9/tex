@@ -1,0 +1,164 @@
+\chapter{Data Analysis on Stratified Spaces}
+Much work in the field of statistics involves the sample mean. Different spaces necessitate different approaches. Here, the 3-spider representing a simple dendrogram or phylogenetic tree is a specific case. Following from the methodology of clustering, means for each leaf of the tree can be calculated. The k-th folded mean of each leaf is then calculated by considering values on each leaf to be positive if the value is on the leaf and negative if the value is on a different leaf. This is done through a projection. The possible values of the means will be considered in the details to follow as well as the appropriate Central Limit Theorems.
+
+\section{Sticky C.L.T. on Spiders}
+
+Results in this section are presenting  an elementary proof of the {\em Sticky CLT} in Hotz et al(2013)\cite{Hotzetal:2013}. To define a Spider, consider an arbitrary nonempty set $K$ of size at least $3$ and, for each of its elements, $i$, define the ray(leg) $L_i=\{(i,x):x\in [0,\infty)\}$. The Spider is formed by identifying the origins $(i,0),$ foal all $i \in K,$ which corresponds to joining the rays together at a common center $C$ (see figure \ref{fig:spider}).
+
+\[
+S_K=\{(i,x):i\in K,x\in [0,\infty )\}
+\]
+where $(i,0),\dots,(j,0)$ for all $i,j \in K$, the equivalence class of all points of the form $(i,0)$, we denote by $C$, named {\em center of the spider}.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale = 0.6]{spider_sp.png}
+\end{center}
+\caption{Spider, $S_p$}%
+\label{fig:spider}%
+\end{figure}
+
+Assume $X_i,i=1,\dots,n$ are i.i.d. random objects on a spider $S_K$, having legs $L_i,i=1,\dots,K$ and center $C$. Further, assume the intrinsic mean $\mu_I$ exists and the intrinsic variance is finite. Any probability measure $Q$ on $S_K$ decomposes uniquely as a weighted sum of probability measures $Q_K$ on the legs $L_K$ and an atom $Q_0$ at $C$. More precisely, there are nonnegative real numbers $\{w_k\}_{k=0}^p$ summing to 1 such that, for any Borel set $A\subseteq S_p$ , the measure $Q$ takes the value
+\[
+Q(A)=w_0Q_0(A\cap C)+\sum_{k=1}^p w_k Q_k(A\cap L_k).
+\]
+
+Assume $w_0=0$ and $x\in L_a$, the Fr\'echet function $F_X(x) = F(x) = E(\rho^2(X,x)).$ If there exists an unique minimizer for the Fr\'echet function $F(x)$, the minimizer is called intrinsic mean $\mu_I$ (based on the intrinsic distance $\rho$). If on each leg, the distance is Euclidean, $F(x)$ is defined as follows,
+\begin{align*}
+ F(x) &= \sum_{i=1,i\neq a}^K \int_0^{\infty} (x+u)^2w_iQ_i(du) + \int_0^{\infty}(x-u)^2w_aQ_a(du) \\
+ &= x^2\sum_{i=1}^K \int_0^{\infty}w_iQ_i(du) +2x[\sum_{i=1,i\neq a}^K  \int_0^{\infty} uw_iQ_i(du) -  \int_0^{\infty} uw_aQ_a(du)]+ \sum_{i=1}^K  \int_0^{\infty}u^2w_iQ_i(du)\\
+ &=x^2+2[\sum_{i=1,i\neq a}^K v_i - v_a]x +const.
+\end{align*}
+where $v_i= \int_0^{\infty}uw_iQ_i(du)$.
+
+The minimizer of the quadratic form is the first sample moment denoted $x^*_a=v_a-\sum_{i\neq a}v_i$, where $x_a \in L_a =\{(a,u):u\in [0,\infty)\}$. Thus, we have three situations:(i) $x^*_a>0$ for some unique $a\in \{1,...,K\}$, (ii) $x^*_a=0$ for some unique $a\in \{1,...,K\}$, and (iii) $x^*_a<0$ $\forall a$. In case (i), we have $\mu_I$ well defined on $L_a$, then the classical C.L.T is applied. In case (ii), we can fold the other legs into that half line opposite to $L_a$ and then apply C.L.T. Since the negative part is undefined, so the result goes to a positive truncated normal distribution. In case (iii), for any $a\in \{1,\dots,K\}$, we have $\mu_I=C$, which shows that intrinsic mean $\mu_I$ sticks to the center $C$.
+
+\begin{enumerate}
+  \item $x^*_a>0$ for some (unique) $a\in \{1,\dots,K\}$, then $\mu_I \in L_a$ and  due to the consistency of the intrinsic sample mean, for $n$ large enough $\bar{X}_{I,n} \in L_a$ and $\sqrt{n}(\bar{X}_{I,n}-\mu_I)$ has asymptotically a normal distribution.
+  \item $x^*_a=0$ for some (unique) $a\in \{1,\dots,K\}$, then after folding the legs $L_i,i\neq a$, into one half line opposite to $L_a$, $\sqrt{n}(\bar{X_n}-\mu_I)$ has asymptotically a positive truncated normal distribution.
+  \item $x^*_a<0$ for all $a\in \{1,\dots,K\}$, then $\mu_I=C$ and there is $n_0$ s.t. $\forall n \geq n_0$, then $\bar{X}_{I,n}=C$ a.s.
+\end{enumerate}
+
+\section{Sticky C.L.T. on Piece-wise Linear Stratified Spaces}
+\subsection{Graphs}
+Shen \cite{Chen:2021} gives the following instructions. Consider the simplest graph $G$ (see figure \ref{fig:graph}), which is formed from a spider $S_3$ with finite legs and connected two legs. Assume $X_i,i=1,\dots,n$ are i.i.d. random objects on $G$. Denote a weighted sum of probability measures $Q_k$ on the legs $L_k$ and an atom $Q_0$ at $C$. To build Fr\'echet function, we could cut $L_4$ at a point then bend the two pieces to form new legs $\tilde{L_2}$ and $\tilde{L_3}$(see figure 9), and then rescale legs to unit length. Thus, $X_i,i=1,\dots,n$ are i.i.d. random objects on $G$ with probability measures $\tilde{Q_k}$ on the legs $\tilde{L_k}$, ${\{\tilde{w_k}\}}^p_{k=0}$ summing to 1.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale = 0.6]{graph.png}
+\end{center}
+\caption{Graph, $G$}%
+\label{fig:graph}%
+\end{figure}
+
+Therefore, the problem become s computing intrinsic mean on unit-length spider $S_3$. Assume $x\in L_a$, the Fr\'echet function is defined as follows,
+\begin{align*}
+  F(x) &= \sum_{i=1,i\neq a}^3 \int_0^1 (x+u)^2\tilde{w_i}\tilde{Q_i}(du)+\int_0^1(x-u)^2\tilde{w_a}\tilde{Q_a}(du) \\
+   &= x^2+2[\sum_{i=1,i\neq a}^3 \tilde{v_i}-\tilde{v_a}]x+const.
+\end{align*}
+where $\tilde{v_i}=\int_0^1u\tilde{w_i}\tilde{Q_i}(du)$.
+
+The intrinsic mean $\mu_I$ on the graph $G$ would follow a sticky C.L.T., if certain inequalities hold true.
+
+\subsection{Open books}
+Consider a 2-dimension Spider, which is called Open Book(see figure \ref{fig:openbook}). The Open Book is formed by joining half spaces(leaves), which are defined as $L_i=\{(i,x_1,x_2):x_1,x_2\in [0,\infty)\} i=1,\dots,K$, together at the spine $S=[0,\infty)$.
+\[
+O_K = \{(i,x_1,x_2):i\in K, x_1,x_2\in [0,\infty)\}.
+\]
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale = 0.8]{open_book.png}
+\end{center}
+\caption{Open Book, $O_K$}%
+\label{fig:openbook}%
+\end{figure}
+
+Before discussing the Fr\'echet function and stickiness of the intrinsic mean, one have to define the distance $d(\textbf{x},\textbf{y})$. If two points $\textbf{x}=(x_1,x_2),\textbf{y}=(y_1,y_2)$ are on the same leaf, the distance between two points $d(\textbf{x},\textbf{y})=\|\textbf{x}-\textbf{y}\|$. If two points $\textbf{x},\textbf{y}$ are on the different leaves(see figure 11), one could replace point $\textbf{x}$ by $\textbf{x'}$ onto the half space opposite to $L_a$, then the distance is defined as $d(\textbf{x},\textbf{y})=\|\textbf{x'}-\textbf{y}\|$, where $\textbf{x'}=(x_1,-x_2)$.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale = 0.8]{d_open_book.png}
+\end{center}
+\caption{Distance between points on different leaves}%
+\label{fig:op_diffleaves}%
+\end{figure}
+
+Assume $X_i, i=1,\dots,n$ are i.i.d. random objects on $O_k$. Denote a weighted sum of probability measure $Q_k$ on the legs $L_k$ and an atom $Q_0$ at $C$. Further, assume the intrinsic mean $\mu_I$ exists and the intrinsic variance is finite. W.L.O.G., assume $w_0=0$ and $x\in L_a$, the Fr\'echet function is defined as follows,
+
+\begin{align*}
+  F(\textbf{x}) & =  \sum_{i=1,i\neq a}^K \int_{O_K} \|\textbf{x'}-\textbf{u}\|^2w_iQ_i(d\textbf{u})+ \int_{O_K} \|\textbf{x}-\textbf{u}\|^2w_aQ_a(d\textbf{u}) \\
+   & =\|\textbf{x}\|^2-\sum_{i\neq a} 2\int_o^{\infty}\langle \textbf{x'},\textbf{u}\rangle w_iQ_i(d\textbf{u})-2\int_o^{\infty}\langle \textbf{x},\textbf{u}\rangle w_aQ_a(d\textbf{u})+\sum_{i=1}^K \int_0^{\infty}\|\textbf{u}\|^2w_iQ_i(d\textbf{u})\\
+   & =x_1^2-2[\sum_{i=1}^K \int_0^{\infty}u_1w_iQ_i^{(1)}(du_1)]x_1+x_2^2-2[\int_0^{\infty}u_2w_aQ_a^{(2)}(du_2)-\sum_{i\neq a}\int_0^{\infty}u_2w_iQ_i^{(2)}(du_2)]x_2+const. \\
+   & =x_1^2-2\sum_{i=1}^K v_i^{(1)}x_1+x_2^2-2[v_a^{(2)}-\sum_{i\neq a}v_i^{(2)}]x_2+const.
+\end{align*}
+where $v_i^{(j)}=\int_0^{\infty}uw_iQ_i^{(j)}(du)$.
+
+To minimize $F(\textbf{x})$ is to minimize the quadratic form for $x_1,x_2$ and the solution is $x_1^*=\sum_{i=1}^K v_i^{(1)}, x_2^*=v_a^{(2)}-\sum_{i\neq a}v_i^{(2)}$. Since $v_i^{(j)} \geq 0, x_1^*$ is always non-negative. Thus, one could apply C.L.T. on $x_1^*$ . However, for $x_2^*$, one have to discuss the three situations as did for the spider spaces. Therefore, in this case, if one separate the space into two directions, the stickiness of intrinsic mean would only occur on one direction, which is in a lower dimensional space. If for all a, $v_a^{(2)}<\sum_{i\neq a}v_i^{(2)}$, the intrinsic mean would stick to the spine S, but still has one direction free, mathematically, the intrinsic mean would follow a univariate normal distribution on the spine $S$.
+
+Also, we could consider 2D version graphs(see figure \ref{fig:2dgraph}). To discuss the stickiness, we could cut along a line on the top surface, then bend and re-scale to form an open book structure with boundaries. Therefore, the intrinsic mean would stick to the spine if for all $a, v_a^{(2)}<\sum_{i\neq a}v_i^{(2)}$.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale = 0.4]{2Dgraph.png}
+\end{center}
+\caption{Distance between points on different leaves}%
+\label{fig:2dgraph}%
+\end{figure}
+
+
+\subsection{General case}
+Consider a piece-wise linear stratified space $M_K$, which is formed by joining n-dimensional half space $L_i=\{(i,x_1,\dots,x_n):x_1,\dots,x_n \in [0,\infty)\} i=1,\dots,K$, together at a m-dimensional space $(m<n)$. Let $d=n-m$, the space $M_K$ is defined as
+\[
+M_K=\{(i_1,\dots,i_d,x_1,\dots,x_n):i_1,\dots,i_d \in K,x_1,\dots,x_n \in [0,\infty)\}.
+\]
+Assume $x\in L_a$, the Fr\'echet function is defined as
+\[
+F(x)=\sum_{k=d+1}^n[x_k^2-2\sum_{i=1}^K v_i^{(k)}x_k]+\sum_{l=1}^d[x_l^2-2[v_a^{(l)}-\sum_{i\neq a}v_i^{(l)}]x_l]+const.
+\]
+ Assume $E_l: \exists a\in \{1,\dots,K\}, v_a^{(l)} \geq \sum_{i\neq a}v_i^{(l)},$ and $\neg E_l : \forall a \in \{1,\dots,K\}, v_a^{(l)} < \sum_{i\neq a}v_i^{(l)},l =1,\dots, d.$
+
+
+\begin{enumerate}
+\item For all $l=1,\dots,d$, $E_l$ occurs, for $n$ large enough, with probability 1, $\bar{X}_{I,n} \in L_a$ and $\sqrt{n}(\bar{X}_{I,n}-\mu_I) \to N_+$, where $N_+=max(0,N(0,\Sigma))$.
+\item For some $l=1,\dots,d, \neg E_l$ occurs, $\mu_I$ would stick to a lower dimensional spine space and asymptotically, $\sqrt{n}(\bar{X}_{I,n}-\mu_I)$ would follow a multivariate normal distribution on the low dimensional spine space
+\end{enumerate}
+\section{Sample Mean on $\mathcal{T}_3$ \label{s:3}}
+Results in this section are presenting  an elementary proof of the {\em Sticky CLT} in Hotz et al(2013)\cite{Hotzetal:2013}. To define a Spider, consider an arbitrary nonempty set $K$ of size at least $3$ and, for each of its elements, $i$, define the ray(leg) $L_i=\{(i,x):x\in [0,\infty)\}$. The Spider is formed by identifying the origins $(i,0),$ for all $i \in K,$ which corresponds to joining the rays together at a common center $C$ (see figure \ref{fig:spider}).
+
+\[
+S_K=\{(i,x):i\in K,x\in [0,\infty )\}
+\]
+where $(i,0),\dots,(j,0)$ for all $i,j \in K$, the equivalence class of all points of the form $(i,0)$, we denote by $C$, named {\em center of the spider}.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale = 0.4]{spider_sp.png}
+\end{center}
+\caption{Spider $S_p$}%
+\label{fig:spider}%
+\end{figure}
+
+Assume $X_i,i=1,\dots,n$ are i.i.d. random objects on a spider $S_K$, having legs $L_i,i=1,\dots,K$ and center $C$. Further, assume the intrinsic mean $\mu_I$ exists and the intrinsic variance is finite. The sample mean of each leaf must be found by finding what Hotz et al calls the $k^{th}$ folded average \begin{equation*}
+    \eta_{k,N}=\frac{1}{N}\sum_{n=1}^N F_kp_n
+\end{equation*}
+for $N$ points $\{p_n\}_{n=1}^N\subset \mathcal{O}$. Following from the theory presented earlier, at most one of these folded averages can be nonnegative. \\
+Any probability measure $Q$ on $S_K$ then decomposes uniquely as a weighted sum of probability measures $Q_K$ on the legs $L_K$ and an atom $Q_0$ at $C$. More precisely, there are nonnegative real numbers $\{w_k\}_{k=0}^p$ (probability weights) summing to 1 such that, for any Borel set $A\subseteq S_p$ , the measure $Q$ takes the value
+\[
+Q(A)=w_0Q_0(A\cap C)+\sum_{k=1}^p w_k Q_k(A\cap L_k).
+\]
+
+Assume $w_0=0$ and $x\in L_a$, the Fr\'echet function $F_X(x) = F(x) = E(\rho^2(X,x)).$ If there exists an unique minimizer for the Fr\'echet function $F(x)$, the minimizer is called intrinsic mean $\mu_I$ (based on the intrinsic distance $\rho$). If on each leg, the distance is Euclidean, $F(x)$ is defined as follows,
+\begin{align*}
+ F(x) &= \sum_{i=1,i\neq a}^K \int_0^{\infty} (x+u)^2w_iQ_i(du) + \int_0^{\infty}(x-u)^2w_aQ_a(du) \\
+ &= x^2\sum_{i=1}^K \int_0^{\infty}w_iQ_i(du) +2x[\sum_{i=1,i\neq a}^K  \int_0^{\infty} uw_iQ_i(du) -  \int_0^{\infty} uw_aQ_a(du)]+ \sum_{i=1}^K  \int_0^{\infty}u^2w_iQ_i(du)\\
+ &=x^2+2[\sum_{i=1,i\neq a}^K v_i - v_a]x +const.
+\end{align*}
+where $v_i= \int_0^{\infty}uw_iQ_i(du)$.
+
+
+The sample variance of the tree must be calculated as well using the mean determined above. The sample variance is calculated differently depending on whether the mean is non-sticky. Furthermore, when the mean is non-sticky, the folding map must be used for the data points to get the correct deviations. \begin{equation*}
+    s^2=\begin{cases} \frac{1}{n-1}\sum_{n=1}^N(F_kp_n-\bar{x}_I)^2 & \text{ if }\bar{x}_I>0 \\
+    \frac{1}{n-1}\sum_{n=1}^Nx_n^2 & \text{ if }\bar{x}_I=0
+    \end{cases}
+\end{equation*}

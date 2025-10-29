@@ -1,0 +1,300 @@
+\chapter{Novel $\mathcal{T}_4$}
+Billera, Holmes, and Vogtmann discuss the idea of 4-leaf phylogenetic tree and the space that is created when quadrants are glued together along the boundaries. A 4-leaf tree will have 15 possible quadrants extending from the origin and 10 boundaries gluing those quadrants together. The 15 quadrants are the 15 $n$-trees that have 2 joins, while the 10 boundaries are the trees with only 1 join and the origin is the tree with no joins (splits). Several representations of the space of 4-leaf trees have been given (see figures \ref{f:ts} and \ref{f:t4_mine} where cuts have been made to show the space, and the Petersen graph is generated with the intersection of a small sphere in $\mathbb R^{10}$ centered at the origin with $T_4$. An edge of the Petersen graph is the transverse intersection of one quadrant with a sphere, thus there are $15$ edges, and a vertex is the point where one of the coordinate axes pierces the sphere, therefore there are $10$ vertices (see  figure \ref{f:Petersen}). Since we find these representations unsatisfactory, we present a novel representation of $\mathcal{T}_4$ that we are calling a Projective Excavated Dodecahedron. 
+
+\section{Projective Excavated Dodecahedron}
+\subsection{General Notions}
+To visualize this, we have constructed a new shape that we are calling a projective excavated dodecahedron (PED for short). A dodecahedron is a Platonic solid with 12 pentagonal faces, 20 vertices, and 30 edges. Then, let each vertex of a pentagon be connected to the center of each face so that when the centers of the faces are pushed downward toward the center of the dodecahedron, an excavated dodecahedron is formed by new pentagonal pyramids. While the Greeks new of Platonic solids, this excavated dodecahedron may be due to Coxeter's \textit{Regular Polytopes} \cite{Coxeter_1973} and Wenninger's \textit{Polyhedron Models} \cite{Wenninger_1974} where the pentagonal pyramid edges extending toward the center are the same lengths as the base edges forming groups of 5 equilateral triangles (sides of the pyramids). From the ratio given later, we can see that these equilateral triangles do not yet reach the center $\left(r_c>a\right)$. If the faces are pushed all the way to the center of the excavated dodecahedron, an interesting relationship is found. The isosceles edges of each triangle are now radii extending to the sphere that is circumscribed around the dodecahedron through the vertices of the excavated dodecahedron. Now, Coxeter defines the ratio of the circumscribed sphere's radius $r_c$ and the length of a face edge $a$ on the dodecahedron to be \begin{equation*}
+    r_c=\frac{\phi\sqrt{3}}{2}a\approx1.401a
+\end{equation*} where $\phi=\frac{1+\sqrt{5}}{2}$ is the golden ratio! Furthermore, using the law of cosines, the interior angle between the two radii and opposite the exterior edge of the dodecahedron is \begin{equation*}
+    \alpha=\arccos\left(\frac{2r^2-\frac{r^2}{1.401^2}}{2r^2}\right)\approx \arccos\left(0.745\right)\approx41.8^{\circ}\approx 0.730\text[radians]
+\end{equation*} no matter the size of dodecahedron since the $r^2$ cancels from numerator and denominator. It can be quite easy to get carried away trying to find alternate representations including where the square of the golden ratio is the golden ratio plus one, but the standard angle measurements for $\alpha$ will suffice for our purposes. For our purposes, we consider each radius at the edge of a triangle to be the glue point between two triangles, and the center to be the origin where all triangles are glued together. This gives 20 interior boundaries of the 30 triangles. We first built a physical representation, see \ref{f:t4_q5} and \ref{f:t4_t3}. To help with the digital representation, we consult Paeth (1991) \cite{Paeth_1991} who gives exact coordinates of 20 vertices for the dodecahedron. He describes the beautiful relationship that can be seen in the dodecahedron. Instead of using these vertices to build the pentagonal faces, triangles are drawn from the origin to vertices that are connected. The opposite triangles that are reflections of one another are graphed in the same color. See Figure \ref{fig:D_ped}.
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[scale=0.4]{desmos_ped.png}
+\end{center}
+\caption{Digital PED}%
+\label{fig:D_ped}%
+\end{figure}
+
+Now, we do note that, in this representation, the triangles are bounded at the top, and we would need another isosceles triangle of the same dimensions placed with its base along the top of the existing triangles and facing away from the origin to have the same area as the $\mathcal{Q}_5$ representation. See Figure \ref{fig:t4_ext} for this comparison between the unit quadrant in the Cartesian plane and the transformation to the PED using the function described in \ref{s:5.2.1}. Without the orthogonality between the two axes, a new name besides ``quadrant" should be chosen to note the distinction. It was a fun challenge to name something that I hadn't seen used previously. While it is a rhombus, the plural is challenging: rhombi or rhombuses? It resembles a kite, but that is not quite fancy enough for my tastes. Calling it a ``squadrant" for squished quadrant would be fun, but a bit childish. Finally, I believe it looks like a diamond, and I think it is a valuable contribution, so that will be its name. Diamonds are typically multifaceted, just like the PED will be.
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[scale=0.3]{t4_extended_zoom.png}
+\end{center}
+\caption{$\mathcal{Q}_5\rightarrow$ PED}%
+\label{fig:t4_ext}%
+\end{figure}
+
+If we extend the triangular faces outside the PED to get diamonds that match the quadrants, the following shape occurs, we'll call it the Spiky PED.
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[scale=0.3]{ped_extended.png}
+\end{center}
+\caption{Spiky PED}%
+\label{fig:spikyped}%
+\end{figure}
+
+In the Spiky PED, half of these 30 diamonds are reflections. In theory, the radii extend indefinitely from the center (to the maximum edge length for leaf joins), meaning that the boundaries of the PED are simply representative. The diamonds are then only formed if the face edges of the dodecahedron are left in place to join adjacent vertices. While the PED is orientable in any direction, it is easiest to fix either an excavated face or a 3-spider as the north pole. I built the original PED by hand and have these two orientations in figures \ref{f:t4_q5} and \ref{f:t4_t3}. This allows an equator to be drawn separating a northern and southern hemisphere which, again, are reflections of one another. Regarding reflections, since the PED contains 15 unique diamonds extending from $(0,\infty)$ that are glued together along 10 unique edges, any point on the northern hemisphere has a corresponding (simultaneous) point on the southern hemisphere on the reflected quadrant. These two reflected points are not different points which would hurt the case for homeormphism between the Spiky PED and the original BHV representations. They are the same point. So when finding a distance between two points, the shortest distance may cross into what appears to be the other hemisphere, but the hemispheres are arbitrary!
+
+The $15=5!!$ diamonds then represent all of the ways a 4-leaf phylogenetic tree can be created with 2 joins (splits) . The $10={4\choose3}+{4\choose2}$ radii (boundaries) represent all of the ways a 4-leaf phylogenetic tree can be created with only 1 join (split). Future work may ask how many subtrees of $n$ leaves are possible. It seems to be a combinatorial problem in nature and may have a tractable formula. The origin, or cone point, represents the 4-leaf phylognetic tree with 0 joins (splits). As a point on a diamond gets closer to a boundary, we can say it is being contracted, as one of the interior edge distances goes to zero. A ``full" phylogenetic tree (\textit{n}-tree) will have $n-2$ joins (interior edges). Any trees with fewer joins are where our Spiky PED glues diamonds together. 
+
+\subsection{Specific Labeling}
+Barden, Owen, and Le \cite{Barden_2013} give the generic ideas for $\mathcal{T}_4$ in terms of compatible edges. If two edges of a tree are $i$ and $j$, then the two neighboring trees through edge $i$ will have the other edges of $i_1$ and $i_2$ while neighboring trees through edge $j$ will have the other edges of $j_1$ and $j_2$. Then, passing through those trees will fall onto additional trees that have edges of $k_{11},k_{12},\ldots,k_{22}$. We modify the perspective slightly and choose to identify specific Trees (triangles, full $n$-trees with 2 joins) that are adjacent through specific Boundaries (trees with only 1 join). We have identified the Diamonds by $L_i$ where $i=1,2,\ldots,15$ and Boundaries by $b_j$ where $j=1,2,\ldots,10$. Each Diamond has two Boundaries, and Boundary connects three Diamonds. Some may prefer to focus on Diamonds while others prefer Boundaries. In my opinion, focusing on the tree wholly leads to a Diamond-centric view of the PED, while focusing on the branching relates more with an Boundary-centric view. This is not the only way to specifically label the Spiky PED, but there are a finite number of possible ways to do.
+
+\begin{table}[h]
+    \centering
+    \caption{Diamonds with Boundaries}
+    \begin{tabular}{||c|c||c|c||c|c||} \hline
+      Diamond   & Boundaries & Diamond & Boundaries & Diamond & Boundaries \\ \hline
+      $L_1$ & $b_1,b_2$ & $L_6$ & $b_1,b_6$ & $L_{11}$ & $b_8,b_9$ \\ \hline
+      $L_2$ & $b_1,b_3$ & $L_7$ & $b_6,b_7$ & $L_{12}$ & $b_9,b_{10}$ \\ \hline
+      $L_3$ & $b_3,b_4$ & $L_8$ & $b_7,b_8$ & $L_{13}$ & $b_4,b_{10}$ \\ \hline
+      $L_4$ & $b_4,b_5$ & $L_9$ & $b_3,b_8$ & $L_{14}$ & $b_6,b_{10}$ \\ \hline
+      $L_5$ & $b_5,b_2$ & $L_{10}$ & $b_2,b_9$ & $L_{15}$ & $b_5,b_7$ \\ \hline
+    \end{tabular}
+    
+    \label{tab:LwE}
+\end{table}
+\begin{table}[h]
+    \centering
+    \caption{Boundaries with Diamonds}
+    \begin{tabular}{||c|c||c|c||} \hline
+      Boundary & Diamonds & Boundary & Diamonds \\ \hline
+      $b_1$ & $L_1,L_2,L_6$ & $b_6$ & $L_6,L_7,L_{14}$ \\ \hline
+      $b_2$ & $L_1,L_5,L_{10}$ & $b_7$ & $L_7,L_8,L_{15}$ \\ \hline
+      $b_3$ & $L_2,L_3,L_9$ & $b_8$ & $L_8,L_9,L_{11}$ \\ \hline
+      $b_4$ & $L_3,L_4,L_{13}$ & $b_9$ & $L_{10},L_{11},L_{12}$ \\ \hline
+      $b_5$ & $L_4,L_5,L_{15}$ & $b_{10}$ & $L_{12},L_{13},L_{14}$ \\ \hline
+    \end{tabular}
+    \label{tab:EwL}
+\end{table}
+
+In this Boundary orientation, we find a $\mathcal{T}_3$, 3-spider or open book, that, if data were only present on those three Diamonds, could present a simpler analysis. Now with these connections built to specifically define the Diamonds and Boundaries, we construct more tables in \ref{s:analyzingt4} that define additional useful relationships. The Spiky PED allows for an easier visual representation. We have given pictorial representations of $\mathcal{T}_4$ in two different configurations previously as well as in a Petersen graph. The PED shows all Diamonds ($n$-trees with 2 joins) and Boundaries (trees with only 1 join) properly glued and oriented all while extending from the cone point, albeit hemispherically duplicated and without orthogonal quadrants.
+
+In a specific application then, we define Diamonds and Boundaries by the trees that they represent.
+
+\section{Data on $\mathcal{T}_4$}
+\subsection{Defining the Points}\label{s:5.2.1}
+No matter the representation, initially, a point on any quadrant will have two non-negative values similar to the first quadrant of the familiar Cartesian plane. These two values will indicate the distance between the second and third leaf joins on a phylogenetic tree if looking from the leaves toward the root or the first and second splits if looking from the root toward the leaves. BHV defines these as interior edges $e_i$ with some length $l_i$ \cite{BILLERA:2001}. The order in which the species cluster (or split) determines which of the 15 leaves the data point falls onto assuming a full $n$-tree. Some singularities of the space exist when one or both of the values (interior edge lengths) are zero. If one value is zero, the point lies on an axis (boundary) between two trees (it is not a full $n$-tree). This may occur in one of two situations:
+\begin{itemize}
+    \item{when 3 species cluster ``first" simultaneously (they are equidistant from one another), meaning the first edge length is zero, and a fourth species clusters at some later time and}
+    \item{when 2 species cluster ``first" and the final 2 species join the first cluster at the same time rendering the second edge length to be zero.}
+\end{itemize}
+If both edge lengths are zero, the point lies at the origin. Thus, we have 3 possibilities: a point on a quadrant (Diamond), an axis (Boundary), or at the origin. It is important to note that cluster distance is not the same as interior edge length. The interior edge length subtracts the cluster distance for the join minus the cluster distance for the previous join.
+
+Now, a point on the Spiky PED can be considered $\mathbf{x}=\begin{pmatrix} x \\ y \\ L_i \end{pmatrix}$ where $(x,y)$ indicates the interior edge lengths and $L_i$ indicates the Diamond number. For a generic Diamond $L_i$, a point can be just $\mathbf{z}=\begin{pmatrix} x \\ y \end{pmatrix}$. To shrink the angle between axes from the typical $90^\circ$ or $\frac{\pi}{2}$ angle to the $\alpha\approx41.8^\circ\approx 0.730$ while keeping the diagonal $y=x$ in place, we take $f=\begin{pmatrix}f_1 & f_2\end{pmatrix}$ where $f_1=\begin{pmatrix} \cos \left(\frac{\pi}{4}-\frac{\alpha}{2}\right) \\ \sin \left(\frac{\pi}{4}-\frac{\alpha}{2}\right)\end{pmatrix}$ and $f_2=\begin{pmatrix} \cos \left(\frac{\pi}{4}+\frac{\alpha}{2} \right)\\ \sin \left(\frac{\pi}{4}+\frac{\alpha}{2}\right)\end{pmatrix}$. Since we have a known angle $\alpha$ at the origin between the two axes, we can solve the $\cos$ and $\sin$ to get a symmetric matrix with 0.9128 on the diagonal and 0.4083 off the diagonal. So our linear transformation from a quadrant in $\mathcal{Q}_5$ to a Diamond in the Spiky PED is given to four decimals by the matrix \begin{equation*}
+    f=\begin{pmatrix}
+        0.9128 & 0.4083 \\ 0.4083 & 0.9128
+    \end{pmatrix}.
+\end{equation*}
+So a transformed point on Diamond $L_i$ is \begin{equation*}
+    \mathbf{z}_t=f\mathbf{z}
+\end{equation*}This will keep points on the diagonal, on the diagonal, although they would appear farther from the origin. Points that are at $(1,1)$ on the typical quadrant will shift to $(1.32,1.32)$ on the Diamond. Additionally, points on an axis would stay on an axis (a Boundary). To plot points on the Spiky PED, also identify which Diamond or Boundary the point belongs on. From the Spiky PED, the inverse function would map back to the BHV representation's quadrants \begin{equation*}
+    f^{-1}=\begin{pmatrix}
+        1.3696 & -0.6126 \\ -0.6126 & 1.3696
+    \end{pmatrix}.
+\end{equation*}
+
+\emph{Remark} Lower-dimension $\mathcal{T}_4$ using projection and extrinsic analysis. While $\mathcal{T}_4$ has a known embedding in $\mathbb{R}^{10}$, we can embed it into a lower dimension. Let SPED$\overset{j}{\rightarrow}$Sym(3) called $\widetilde{\text{SPED}}\subset \mathbb{R}^3$ where $j([x])=xx^T$. Now $j$ is well defined since if $x\sim y$ where $x=-y$ then $j([y])=yy^T=(-x)(-x)^T=xx^T=j([x])$. Finally, since dim Sym(3)$=6<10$, a dimension reduction has been performed. This leads to an extrinsic analysis for $\mathcal{T}_4$.
+
+\subsection{Analyzing the Points} \label{s:analyzingt4}
+One way to work with multiple points on the space is to find the distance between the points. On a space, a geodesic distance should be used. Billera, Holmes, and Vogtmann \cite{BILLERA:2001} discuss some geodesic distances. A geodesic distance is defined as the shortest path between any two points. On $\mathcal{T}_4$, we want an intrinsic distance meaning we must move along the shape. Each tree (Diamond) will have 4 adjacent (neighbor) trees, 2 through each Boundary. These neighbors represent small changes in tree structure, a 1 join change. (At the moment the inner edge disappears, the point is on a Boundary.) With the current tree and 4 neighbor trees accounted for, this leaves 10 non-adjacent trees. $\mathcal{T}_4$ has two types of non-adjacent trees that we will call \emph{neighbor of neighbor} trees and \textit{distant} trees. The neighbor of neighbor trees are defined generically by Barden, Le, and Owen \cite{Barden_2013} using compatible edge terminology. Each tree has 8 neighbor of neighbors. And the original tree shares a pentagon $\mathcal{Q}_5$ with 4 of the neighbor of neighbors, two in each $\mathcal{Q}_5$ that the tree is a part of. Then 4 neighbor of neighbors are in different $\mathcal{Q}_5$ pentagons. Distant trees are the complement of trees of the union of the first three types. Each tree then has 2 distant trees from itself.
+
+%Insert several tables here - trees with neighbors, distant, and NoN AND boundary with pi/2 and pi boundaries
+
+A geodesic distance between two points may be found in one of two ways: drawing a straight line connecting the two points or by drawing a line through the origin (a straight line from the first point to the origin, and a straight line from the origin to the second point). The shorter of the two is considered the geodesic distance for those two points. This distance is an intrinsic distance since it follows the surface of the shape. The Spiky PED has the visual advantage of connectedness relative to other representations of $\mathcal{T}_4$ in this respect: all trees properly connect to each other and the origin. Two points that are in the same Diamond (tree) have their geodesic distance found by drawing a straight line between them. Two points in adjacent (neighboring) Diamonds (sharing a Boundary) have a distance found by drawing a straight line between the two points across the Boundary between the two Diamonds. For distant trees, the geodesic distance is always found by going through the cone point (origin) to the Diamonds that are distant from one another. For points that are in Diamonds that are considered to be neighbor of neighbor Diamonds, the geodesic distance may be found by going through the cone point or across the two Boundaries (through the Diamond neighboring both Diamonds containing the two points) between the two points. In the BHV representations where each tree is a quadrant, Billera, Holmes, and Vogtmann (2001) prove that, for points in neighbor of neighbor quadrants, going through the cone point is the geodesic if the angle between the points is more than $\pi$ while cutting through the neighboring tree is the geodesic if the angle between the points is less than $\pi$ \cite{BILLERA:2001}. For $\mathcal{T}_4$, this criteria for the geodesic not being through the cone point can be boiled down to $x_1x_2-y_1y_2>0$ where $x_i$ represents the first edge length of point $i$ and $y_i$ represents the second edge length of point $i$. Owen constructed an algorithm for finding the geodesic between two points. This angle measurement determining whether to go through the cone point or two edges assumes a right angle between quadrants, which our Spiky PED does not have. However, the Spiky PED can treat distances as Euclidean and use the BHV representation of distance since the Spiky PED is homeomorphic to the BHV representations. Note that the homeomorphism is obvious on the 2D stratum since each diamond is homeomorphic with a corresponding quadrant, and three neighboring diamonds are glued correspondingly to the 1D stratum in the same way that the quadrants are glued.
+
+\textit{Remark} For the extrinsic analysis, the equations of the 2D strata embedded diamonds are yet to be described in future work.
+
+So while the angle measurement as the corner of the Diamond at the origin is not $\frac{\pi}{2}$, the formula from BHV can apply. What I don't see in the BHV paper is discussion of when points fall on the axes (boundaries). For $\mathcal{T}_3$, this is a non-issue. For $\mathcal{T}_4$ using quadrants, the maximum angle a boundary may be from another is $\pi$. With 10 boundaries, each boundary has 3 boundaries that are $\frac{\pi}{2}$ away and 6 boundaries that are $\pi$ away.  %Maybe show homeomorphism. %BHV for T_4 is essentially 1st edge of 1st point times 1st edge of 2nd point - 2nd edge of 1st point times 2nd edge of second point greater than 0. %In addition to our new shape, we propose a different type of geodesic distance based on a projection of the points into a space of 3$\times$ 3 symmetric matrices. 
+
+\section{Two Applications of $\mathcal{T}_4$}
+I've collected data similar to the examples on $\mathcal{T}_3$ to see what they look like when another leaf is added. While data could have been simulated, and future work may do so, these real data examples provide a start.
+\subsection{4 Prominent SARS-Cov-2 Variants}\label{s:5.3.1}
+Here we provide an example of $\mathcal{T}_4$ for prominent SARS-Cov-2 variants. As the Covid-19 pandemic unfolded, virologists realized the need for a naming system to classify the variants. While a full discussion of the reason for specific names deserves a longer exposition than this dissertation can currently provide, we cite some resources for the classification conventions \cite{Rambaut_2020}\cite{OToole_2021}. Health organizations around the world used Greek letters to aid in discussion of concerning variants. The naming convention has been effective for storms as studied in \cite{Charlton-Perez_2019}. In looking at various lineage diagrams, I notice 4 prominent variants: alpha/gamma, beta, delta, and omicron. Each of these initial variants have many of their own smaller variants which can constitute samples of each named variant, allowing us to construct sample trees by randomly sampling a sequence from each to build a phylogenetic tree. Using a similar process of data collection from RNA sequence to clustering from the rooted $\mathcal{T}_3$ in chapter 4, I created 4-leaf phylogenetic trees for the data. 50 RNA sequences from each of the 4 variants (200 total) were randomly selected and were aligned to the Reference Sequence (what NIH considers the original SARS-Cov-2 sequence).
+
+MEGA generated a distance matrix using the p-distance, the proportion of different letters in the RNA sequence from another. With about 29,000 letters in each sequence, typical p-distances ranged from 0.15\% to 0.3\% in the $201 \times 201$ distance matrix (201 since the reference sequence was included). I exported this distance matrix to an Excel file to upload into R for analysis. In R, I built the samples of size 4. I assumed the data was already in random order since the download from the NCBI website was a randomized selection. I generated 50 sets of 4 sequences, 1 sequence per named variant, to constitute my sample $n=50$ trees. R hierarchically clustered all 50 samples using the ``single" method (which clusters the two objects with the minimum distance first and continues adding objects based on remaining minimum distances). These clusters represented the trees for analysis. Only 2 different trees (of 15 possible trees) were represented in this sample pictured below.
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[scale=0.4]{cov_t4_dendro_edges_common.png}
+\end{center}
+\caption{Most Common Clustering}%
+\label{fig:t4_cov1}%
+\end{figure}
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[scale=0.4]{cov_t4_dendro_edges_uncommon.png}
+\end{center}
+\caption{Other Clustering}%
+\label{fig:t4_cov2}%
+\end{figure}
+
+Omicron was always the farthest variant. Then Beta clustered with Alpha first 44 times and with Delta first 6 times. Interior edge lengths for the data were calculated by subtracting the distances at which the 3rd and 4th viruses joined the previous cluster. Since all the data fall on just leaves, a typical coordinate system is given without the need for visualization on the Spiky PED. 
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[scale=0.4]{horiz_cov_BAD.png}
+\end{center}
+\caption{Plotted Points for Interior Edges}%
+\label{fig:cov_edges_plot}%
+\end{figure}
+
+The 2nd interior edge length mean was easily found since Omicron was always the farthest. The distance at which it clustered subtracted the distance from the previous clustering for all 50 samples. The mean of those 50 interior edge lengths was calculated to be 0.000838. That is the red line on the graph in Figure \ref{fig:cov_edges_plot}.
+
+That Omicron was always the farthest variant reduced the $\mathcal{T}_4$ space to the $\mathcal{T}_3$ open book discussed in \ref{s:2_openbook}. The folding map was used on the three leaves Alpha, Beta, and Delta to find the three leaf means. 
+
+\begin{table}[H]
+    \centering
+    \caption{3-Leaf Means for SARS-Cov-2}
+    \begin{tabular}{||c|c||} \hline
+      Variant & Mean \\ \hline
+      Alpha & -0.000176 \\ \hline
+      Beta & -0.000192 \\ \hline
+      Delta & 0.000176 \\ \hline
+    \end{tabular}
+    \label{tab:covt4_means}
+\end{table}
+
+Based on these means, it appears that Delta is the dominant variant (not from a global pandemic perspective, just from the analysis here) on which to build the mean trees first second join. The variance for its leaf is 2.157E-08. I calculate a t-statistic to test if it is different from zero with \begin{equation*}
+    t=\frac{\sqrt{n}\bar{x}_{delta}}{s_{delta}}
+\end{equation*}
+to get a value of 8.49 which shows the significance of the Delta interior edge length mean different from zero. Similar to the previous analyses, I've included 95\% bootstrap percentile confidence intervals for all. However, the \texttt{boot} package in R rounded more than I wanted, so I scaled all interior edge lengths by 10,000. The 999 resample intervals for Delta and Omicron are in Table \ref{tab:covt4_boot}.
+
+\begin{table}[H]
+    \centering
+    \caption{Bootstrap Intervals for Mean of Interior Edges (E-04)}
+    \begin{tabular}{||c|c|c||} \hline
+      Variant & Interior Edge & Interval \\ \hline
+      Delta & 1st & (1.371,2.204) \\ \hline
+      Omicron & 2nd & (7.605,9.202) \\ \hline
+    \end{tabular}
+    \label{tab:covt4_boot}
+\end{table}
+
+Using the two interior edge length means along with the mean exterior edge for the first cluster, the following mean tree is built for the 4 variant SARS-Cov-2 data.
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[scale=0.4]{covt4_meantree.png}
+\end{center}
+\caption{Mean Tree Based on Analysis}%
+\label{fig:covt4_meantree}%
+\end{figure}
+
+I wanted to show the mean plotted on the unit quadrant and its transformation to the Spiky PED. I scaled the two interior edge length means by 1,000 to get them between 0 and 1: (0.176,0.838). Applying the transformation to the Spiky PED yields the coordinates of (0.503,0.837) pictured on Figure \ref{fig:mean_transform}.
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[scale=0.4]{transform_cov_mean_t4.png}
+\end{center}
+\caption{Transforming the Mean to the Spiky PED}%
+\label{fig:mean_transform}%
+\end{figure}
+
+\subsection{4 Indo-European Languages}
+Here I provide an example of $\mathcal{T}_4$ for language ancestry. This is much closer to a simulated data set since, as previously discussed, taking the first letter of a word as a measure of linguistic distance is a fairly contrived way to determine similarity. Using the 207 Swadesh list for English, French, German, and Irish, I randomly sorted the list and grouped words four at a time to create 50 samples of size 4 (7 words were not used). Contrary to the RNA sequences in the previous example that had all the data on only two triangles, the 4 Languages give much more variety of $n$-trees and some boundary trees. With such variety, I chose to use specifically label each Diamond and Boundary (collapsing of an interior edge) by referencing \ref{tab:LwE} and \ref{tab:EwL}. For clarity, the letters in the trees and boundaries are always placed in alphabetical order. Each hyphen represents an interior edge which is why $L_4$, $L_6$, and $L_{11}$ have a double hyphen since the interior edges are between two pairs.
+
+\begin{table}[H]
+    \centering
+    \caption{Language Trees with Boundaries}
+    \begin{tabular}{||c|c|c||} \hline
+      Diamond = Tree & Boundary 1 & Boundary 2 \\ \hline
+      $L_1$ = GI - E - F & $b_1$ = EF & $b_2$ = EGI \\ \hline
+      $L_2$ = GI - F - E & $b_1$ = EF & $b_3$ = FGI \\ \hline
+      $L_3$ = FI - G - E &  $b_3$ = FGI& $b_4$ = EG \\ \hline
+      $L_4$ = EG - - FI & $b_4$ = EG & $b_5$ = FI \\ \hline
+      $L_5$ = EG - I - F & $b_5$ = FI & $b_2$ = EGI  \\ \hline
+      $L_6$ = EF - - GI & $b_1$ = EF & $b_6$ = GI \\ \hline
+      $L_7$ = EF - G - I & $b_6$ = GI & $b_7$ = EFG \\ \hline
+      $L_8$ = FG - E - I & $b_7$ = EFG & $b_8$ = EI \\ \hline
+      $L_9$ = FG - I - E & $b_3$ = FGI & $b_8$ = EI \\ \hline
+      $L_{10}$ = EI - G - F & $b_2$ = EGI & $b_9$ = FG \\ \hline
+      $L_{11}$ = EI - - FG & $b_8$ = EI & $b_9$ = FG \\ \hline
+      $L_{12}$ = EI - F - G & $b_9$ = FG & $b_{10}$ = EFI \\ \hline
+      $L_{13}$ = FI - E - G & $b_4$ = EG & $b_{10}$ = EFI \\ \hline
+      $L_{14}$ = EF - I - G & $b_6$ = GI & $b_{10}$ = EFI \\ \hline
+      $L_{15}$ = EG - F - I & $b_5$ = FI & $b_7$ = EFG \\ \hline
+    \end{tabular}
+    \label{tab:t4_Lang_label}
+\end{table}
+\begin{table}[H]
+    \centering
+    \caption{Language Boundaries with Trees}
+    \begin{tabular}{||c|c|c|c||} \hline
+      Boundary & Tree 1 & Tree 2 & Tree 3 \\ \hline
+      $b_1$ = EF & $L_1$ = GI - E - F & $L_2$ = GI - F - E & $L_6$ = EF - - GI \\ \hline
+      $b_2$ = EGI & $L_1$ = GI - E - F & $L_5$ = EG - I - F & $L_{10}$ = EI - G - F\\ \hline
+      $b_3$ = FGI & $L_2$ = GI - F - E & $L_3$ = FI - G - E & $L_9$ = FG - I - E\\ \hline
+      $b_4$ = EG & $L_3$ = FI - G - E & $L_4$ = EG - - FI & $L_{13}$ = FI - E - G \\ \hline
+      $b_5$ = FI & $L_4$ = EG - - FI & $L_5$ = EG - I - F & $L_{15}$ = EG - F - I \\ \hline
+      $b_6$ = GI & $L_6$ = EF - - GI & $L_7$ = EF - G - I& $L_{14}$ = EF - I - G \\ \hline
+      $b_7$ = EFG & $L_7$ = EF - G - I & $L_8$ = FG - E - I & $L_{15}$ = EG - F - I \\ \hline
+      $b_8$ = EI & $L_8$ = FG - E - I & $L_9$ = FG - I - E & $L_{11}$ = EI - - FG \\ \hline
+      $b_9$ = FG & $L_{10}$ = EI - G - F & $L_{11}$ = EI - - FG & $L_{12}$ = EI - F - G\\ \hline
+      $b_{10}$ = EFI & $L_{12}$ = EI - F - G & $L_{13}$ = FI - E - G & $L_{14}$ = EF - I - G\\ \hline
+    \end{tabular}
+    \label{tab:LBwT_t4}
+\end{table}
+
+In the following dendrograms, the language is identified by its first letter: English, French, German, and Irish. The ``t4'' afterward merely helped me identify in the code which data I was working with. The two numbers at the end represent which sample is on graph.
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[scale=0.5]{n-tree typical.png}
+\end{center}
+\caption{Typical Language Tree $L_{15}$}%
+\label{fig:Typ_lang_tree}%
+\end{figure}
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[scale=0.5]{n-tree double.png}
+\end{center}
+\caption{Language Tree with Pair Joins $L_4$}%
+\label{fig:Paired_lang_tree}%
+\end{figure}
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[scale=0.5]{random pick.png}
+\end{center}
+\caption{Equidistant Pair Joins $L_{11}$}%
+\label{fig:rand_pick}%
+\end{figure}
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[scale=0.5]{boundary_FI.png}
+\end{center}
+\caption{Boundary Tree with Pairs with Second Interior Edge of 0 $b_5$}%
+\label{fig:boundary_Paired_lang_tree}%
+\end{figure}
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[scale=0.5]{boundary_i.png}
+\end{center}
+\caption{Boundary Tree of Single Language with First Interior Edge of 0 $b_2$}%
+\label{fig:Boundary_single_lang_tree}%
+\end{figure}
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[scale=0.5]{origin_lang4.png}
+\end{center}
+\caption{Origin Language Tree with Both Interior Edges of 0}%
+\label{fig:origin_lang_tree}%
+\end{figure}
+
+I have built all 50 trees and have identified all the points that are given by those trees. I've provided a brief summary of the data. \begin{itemize}
+    \item 4 points fall at the origin.
+    \item 29 points fall on boundaries. 15 of those fall on boundary 5 where EG group at some distance (interior edge length) $x_i$ from the root and FI join at the root. This may fit with typical linguistic analysis since English and German are traditionally grouped under Germanic languages while French is Latin and Irish is Celtic (Gaelic).
+    \item That leave 17 points on $n$-trees. Only 5 of the 15 trees are used, but this is a significant increase in dispersion relative to the SARS-Cov-2 variants in \ref{s:5.3.1}. 8 points are on diamond 15, EG - F - I, which may fit with typical linguistic analysis where English is closest to German, but also has French influences throughout its history.
+\end{itemize}
+
+This data will be graphed on both BHV representations and the SPED to compare visually before the mean is found in future work. Additionally, only one subset of 4 languages is used. The Swadesh list of cognates includes many additional languages which could be grouped in subsets of 4 to see what other conclusions may result.

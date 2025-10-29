@@ -1,0 +1,160 @@
+\chapter{Application to SARS-CoV-2 Phylogeny Analysis}
+
+\section{Background}
+
+The SARS-CoV-2 was first identified in Wuhan, China, in 2019. As of February22, 2021, more than 112,248,996 cases have been confirmed worldwide (see \cite{coviddata:2021}), and the number of cases keeps increasing at high rate. More than  219 countries and territories have been affected, resulting in more than  2,484,689 deaths; close to 88 million people have recovered.
+
+The virus primarily spreads via respiratory droplets produced during breathing, coughing, sneezing, singing or talking. It may also be transmitted via contaminated surfaces. The time between exposure and symptom onset is typically five days, but may range from two to fourteen days. Symptoms may include fever, cough, and shortness of breath. By mid-December 2020, National regulatory authorities have approved six vaccines for public use: two  RNA based vaccines (tozinameran from Pfizer–BioNTech and mRNA-1273 from Moderna), two conventional inactivated vaccines (BBIBP-CorV from Sinopharm and CoronaVac from Sinovac), and two viral vector vaccines (Gam-COVID-Vac from the Gamaleya Research Institute and AZD1222 from the University of Oxford and AstraZeneca). Recommended preventive measures include hand washing, social distancing, ventilating closed spaces, and monitoring and self-isolation for fourteen days if an individual suspects being infected.
+
+\section{Data Processing}
+The data we used in this paper are from multiple resources including GenBank\cite{HeZsByBoNeOySaBj:2017} for SARS-CoV\cite{SARS:2004}, MERS-CoV\cite{MERS:2012},and SARS-CoV-bat\cite{batSARS:2005} and GISAID\cite{EsBg:2017} for SARS-CoV-2\cite{SARS2:2020}. The data includes the virus name, host species, sampled date and sampled locations. From the raw data green see figure \ref{fig:rawdata}, we first align the RNA sequences with each other via Clustal Omega method  \cite{SfWaDdGjKkLwLrMhRmSjTjHg:2011}. The Clustal Omega method uses the k-tuple distance to construct the distance matrix. The vector distances in the distance matrix are then used to cluster the sequences into subclusters using a k-means approach. From the aligned RNA sequences, see figure \ref{fig:aligned} , one could compute the fraction of mismatches at aligned positions, with gaps either ignored or counted as mismatches as distances from each RNA sequence. And then apply Neighbor-joining method \cite{SnNm:1987} to build trees. The distance of inner-edge for each tree is measured by the number of equivalent aligned non-gap symbols(nucleobase) dividing the smallest number of non-gap positions in either of both sequences.
+
+\begin{figure}[H]
+\includegraphics[width=0.8\linewidth]{figures/rawdata.png}
+\caption{Example of SARS-CoV-2 RNA sequence data}%
+\label{fig:rawdata}
+\end{figure}
+
+\begin{figure}[H]
+\includegraphics[width=0.8\linewidth]{figures/aligned.png}
+\caption{Example of aligned RNA sequence data}%
+\label{fig:aligned}
+\end{figure}
+
+
+\section{Comparison with other Coronaviruses}
+In this part, we choose SARS-CoV, MERS-CoV and SARS-CoV-bat to compare with SARS-CoV-2.
+SARS-CoV is shorted for {\em severe acute respiratory syndrome coronavirus}, which  was an outbreak in June, 2003 with a global total of 8098 reported cases and 774 deaths, and a case fatality rate of $9.7\%$. The Middle East respiratory syndrome coronavirus (MERS-CoV) is another deadly coronavirus, but which is currently not presenting a pandemic threat—emerged in 2012, and has caused 2494 reported cases and 858 deaths in 27 countries and has a very high case fatality rate of $34\%$. SARS-CoV-bat is SARS-CoV from bats.
+
+We randomly pick 13 RNA sequences of SARS-CoV-2, 5 RNA sequences of SARS-CoV, 5 RNA sequences of SARS-CoV-bat and 5 RNA sequences of MERS-CoV. The tree containing all 28 samples could be built after alignment and distances computing, see figure \ref{fig:4virustree}. From the figure \ref{fig:4virustree}, one could find that MERS viruses are clustered as one group; SARS and batSARS are mixed with each other; and SARS-2 viruses are generally different from MERS, SARS, and batSARS. To further analyze the relationship of the four viruses, we want to apply the tree spaces methods we introduced in Chapter 4 to build trees with four leaves and continue to compute mean tree to conclude a result.
+\begin{figure}[H]
+\includegraphics[width=0.5\linewidth]{figures/realdistance2.jpg}
+\caption{Phylogenetic tree contains SARS-CoV, SARS-CoV-bat, MERS and SARS-CoV2 virus data}%
+\label{fig:4virustree}
+\end{figure}
+
+To compare the gene information from each coronaviruses, we randomly pick one virus' RNA sequence from each group(SARS-CoV-2, SARS-CoV, MERS-CoV and SARS-CoV-bat) to build sample phylogenetic trees. The sample tree would be a tree with 4 leaves which contains SARS-CoV-2, SARS, MERS and batSARS.
+\begin{figure}[H]
+\includegraphics[width=0.6\linewidth]{figures/egtree.jpg}
+\caption{The sample phylogenetic tree example}%
+\label{fig:sampletree}
+\end{figure}
+
+Since all sample trees are in the same orthant (same book leaf of an open book), from CLT on tree spaces we discussed last section, we could apply multivariate normal distribution and compute the sample mean tree.
+
+\begin{figure}[H]
+\includegraphics[width=0.5\linewidth]{figures/multivirusplot.jpg}
+\includegraphics[width=0.5\linewidth]{figures/multivirustree.jpg}
+\caption{Left:Sample trees on $T_4$ space, red dot: mean tree  Right: The phylogenetic mean tree}%
+\label{fig:meantree}
+\end{figure}
+
+
+From the result, one could determine that the SARS-CoV-2's RNA sequencing is closer to SARS-CoV's and batSARS's. MERS's RNA sequencing is mostly different to SARS-CoV's and SARS-CoV-2's. The inneredge 13.67 and 5.53 represent the expected genetic distance from a virus to a possible common ancestor. eg. the inneredge 13.67 represents the expected genetic  distance between MERS and the common ancestor of SARS and SARS-2 is 13.67. Furthermore, based on the theorem introduced in Chapter 4, one could compute a confidence region for the mean tree.
+
+\section{Comparison with Different Months and Locations on $T_3$ Space}
+As an RNA virus, the SARS-CoV-2 has high mutation rates, and these high rates are correlated with enhanced virulence and evolvability. Although researchers often assume that natural selection has optimized the mutation rate of RNA viruses from common knowledge, some data show that selection for faster replication is stronger and has a high possibility to make more mistakes. Moreover, mutation rates are evolvable and can respond to selection \cite{Duffy:2018}.
+
+Since its emergence in late 2019, SARS-CoV-2 has diversified into several different co-circulating variants. Researchers have grouped the variants into different clades based on specific signature mutations. For instance, the GISAID team defines 8 clades, and Rambaut et al. defines 5 major clades. One of the most significant mutations is the D614G substitution in the gene coding for the Spike protein. This variant increases infectivity of SARS-CoV-2 in vitro and may have been evolutionarily selected for increased human-to-human transmission \cite{KORBER:2020812}.
+
+Before countries closed borders at the early pandemic, we could expect well-mixed SARS-CoV-2 phylogenetic tree structures across different countries and continents. Through March and April, many countries imposed differing types of 'lockdown' where the movement was restricted, and businesses and schools closed. Those restrictions decreased between-country transmission, making it more likely that different countries have different types of SARS-CoV-2 phylogenetic tree structures. However, with the loose restrictions, the local and within-country transmission might make the tree structure more complicated.
+
+Base on the information, we try to apply the phylogenetic tree space idea to analyze the mutations of SARS-CoV-2. We would apply whole RNA sequences to consider all beneficial, neutral, and deleterious mutations occurring in both the coding and non-coding regions. The data is obtained from GISAID\cite{EsBg:2017}, which contains 400 SARS-CoV-2 sequences from 10 countries. The data would be set to different groups based on the locations and months.
+
+First, we set 3 groups for each country. The groups are divided by different months: Jan-Mar, Apr-Jun, Jul-Sep. We randomly pick one RNA sequence from the three groups for each location and then make an alignment. We repeat the step 10 times to form aligned sequences samples for comparing viruses for different countries and 20 times for comparing viruses for different continents. From those aligned sequences, we could build trees with 3 leaves. One of the sample trees for each continent are as followed \ref{fig:t3samples},
+
+\begin{figure}[H]
+\includegraphics[width=0.4\linewidth]{figures/sampletree_asia.jpg}
+\includegraphics[width=0.4\linewidth]{figures/sampletree_eu.jpg}
+\includegraphics[width=0.4\linewidth]{figures/sampletree_na.jpg}
+\caption{The sample tree examples from left to right are from Asia, Europe and America}%
+\label{fig:t3samples}
+\end{figure}
+
+Since our sample trees are on $T_3$ space, we could visualize all sample trees on a 3-spider, and we could compute the mean tree via methods we introduced in the last section. The figure \ref{fig:t3contient} showed the 20 sample trees for each continent and the corresponding mean trees.
+
+\begin{figure}[H]
+\includegraphics[width=0.6\linewidth]{figures/sample_trees_means.png}
+\caption{Sample trees on $T_3$, orange: Asia, green: Europe, blue: America }%
+\label{fig:t3contient}
+\end{figure}
+
+The mean and standard deviation calculated are as followed. We use Newick format to present the tree type: 'a' represents the sample from group Jan-Mar, 'b': Apr-Jun, and 'c': Jul-Sep. From the figure, the sample means are all very close to the origin or at the origin. The results show that the mean phylogenetic trees are close to each other and also close to the star tree, which means the difference between the viruses from different months is tiny. Another reason for mean trees closing to the origin might be the stickiness of the mean introduced in last section.
+
+\begin{table}[h]
+\begin{tabular}{l|lll}
+        & Tree Type & Mean  & Standard Deviation \\ \hline
+America & (a,b,c)   & 0     & 0.259              \\
+Asia    & ((a,c),b) & 0.008 & 0.256              \\
+Europe  & ((b,c),a) & 0.02  & 0.302
+\end{tabular}
+\end{table}
+
+We repeat the same steps for countries and have results showed as follows. From the figures below, one can find that mean trees for countries are not close to the origin except those from Asia. The mean tree stays on a particular 'leg' of the $T_3$ space could be expressed that there is a specific evolutionary or mutation pattern in that country. However, considering the standard deviations are not small enough to support a confident region locating on a particular 'leg' of the $T_3$ space. We still need more evidence to conclude significant results of a specific mutation pattern that occurred.
+
+\begin{figure}[H]
+\includegraphics[width=0.4\linewidth]{figures/Asia.png}
+\includegraphics[width=0.4\linewidth]{figures/EU.png}
+\includegraphics[width=0.4\linewidth]{figures/NA.png}
+\includegraphics[width=0.4\linewidth]{figures/blank.png}
+\caption{Sample trees on $T_3$}%
+\label{fig:t3countries}
+\end{figure}
+
+
+\begin{table}[H]
+\begin{tabular}{llll}
+\multicolumn{1}{l|}{}          & Tree Type & Mean  & Standard Deviation \\ \hline
+\multicolumn{1}{l|}{China}     & ((b,c),a) & 0.01  & 0.022              \\
+\multicolumn{1}{l|}{India}     & ((b,c),a) & 0.036 & 0.343              \\
+\multicolumn{1}{l|}{Japan}     & ((b,c),a) & 0.01  & 0.018              \\
+\multicolumn{1}{l|}{Singapore} & ((a,c),b) & 0.015 & 0.198              \\
+\end{tabular}
+\end{table}
+\begin{table}[H]
+\begin{tabular}{llll}
+\multicolumn{1}{l|}{}          & Tree Type & Mean  & Standard Deviation \\ \hline
+\multicolumn{1}{l|}{Italy}     & ((b,c),a) & 0.066 & 0.156              \\
+\multicolumn{1}{l|}{Russia}    & ((a,b),c) & 0.088 & 0.274              \\
+\multicolumn{1}{l|}{UK}        & ((b,c),a) & 0.084 & 0.44               \\
+\end{tabular}
+\end{table}
+\begin{table}[H]
+\begin{tabular}{llll}
+\multicolumn{1}{l|}{}          & Tree Type & Mean  & Standard Deviation \\ \hline
+\multicolumn{1}{l|}{Brazil}    & ((a,c),b) & 0.008 & 0.158              \\
+\multicolumn{1}{l|}{Canada}    & ((b,c),a) & 0.028 & 0.322              \\
+\multicolumn{1}{l|}{US}        & ((a,b),c) & 0.071 & 0.238
+\end{tabular}
+\end{table}
+
+
+\section{Comparison with Different Months and Locations on $T_4$ Space}
+
+Next, we want to separate the virus sequences into four groups to form phylogenetic trees with 4-leaves. We use the same data as the last section and make groups: Jan- Mar, Apr-May, Jun-Jul, and Aug-Sep. We randomly pick 1 RNA sequence from the four groups for each location and then make an alignment. We repeat the step 10 times to form aligned sequences samples for comparing viruses for different countries and 20 times for comparing viruses for different continents. From those aligned sequences, we could build trees with three leaves.
+
+Since the sample trees are in $T_4$ space, we cannot visualize the whole $T_4$ space in $R^3$. However we could project the points into the Petersen graph from the cone point to briefly visualize the samples. The figure \ref{fig:t4contients} below showed the 20 sample trees for each continent and the corresponding mean trees.
+
+
+
+\begin{figure}[h]
+\includegraphics[width=0.8\linewidth]{figures/t4_conti.png}
+\caption{Sample trees(dots) and mean trees(stars) of different continents on $T_4$ }%
+\label{fig:t4contients}
+\end{figure}
+
+We could find that samples are separated in the $T_4$ space. The mean trees of the EU and America are close to each other rather than the mean tree of Asia. The mean trees of the EU and America show a similar mutation pattern, and there is a big difference with Asia's. However, we cannot draw any conclusion from the figure since the standard deviation and significant low value of inneredge. The mean tree's inneredge is low can be explained as the stickiness of the mean, and the sample size is small.
+
+We repeat the same steps for countries and have results showed as follows, see figure \ref{fig:t4countries}
+\begin{figure}[h]
+\includegraphics[width=0.8\linewidth]{figures/t4_contr.png}
+\caption{Sample trees(dots) and mean trees(stars) of different countries on $T_4$}%
+\label{fig:t4countries}
+\end{figure}
+
+The result shows that most sample trees locate on several particular orthants. Some countries share the same tree type and are very close to each other. However, as we mentioned before, we probably need more samples to draw a significant conclusion. As more data introducing, either more samples for each country or more countries added, we would find trends for the virus' evolutionary and mutation.
+
+\section{Discussion and Future Work}
+We provided a framework for analyzing biological sequencing data in tree spaces. Since this is a new attempt from aligning sequencing data to summarizing statistical inference on tree space, there are several limitations to consider with this specific problem. First, due to the 'stickiness' mean issue introduced in Chapter 4, the results of the Covid-19  data analysis on low dimensional tree space do not perform significant results to answer or explain real-world questions. Furthermore, the process of aligning whole RNA sequencing is 'brute force' and cuts both ways: the whole sequencing contains both useful and useless information and could be considered as computational consuming.
+
+To improve the method based on the limitations above, we could first start with increasing the sample size by adding more corresponding data, building trees with more leaves,  introducing new measures (e.g., median, anti-mean) to make the statistical inference. Furthermore, instead of aligning the whole sequencing, we could align the sequencing data only from the CoDing Sequence (CDS) region. Another process of aligning protein sequencing to build trees could also be considered additional information to analyze phylogenetic trees. 

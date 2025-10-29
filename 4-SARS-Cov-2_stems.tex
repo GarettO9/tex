@@ -1,0 +1,97 @@
+\chapter{Applications to SARS-Cov-2 Stems}
+
+\section{Data Collection\label{s:4}}
+\subsection{Description of Sequence Data}
+
+The National Institute of Health (NIH) hosts the National Library of Medicine (NLM) which houses the National Center for Biotechnology Information (NCBI) \cite{NCBI_2025}. The NCBI has publicly available data including a virus database called NCBI Virus which is a community portal for viral sequence data from RefSeq, GenBank, and other NCBI repositories. \\
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.34]{ncbi_directory.png}
+\end{center}
+\caption{NCBI Website}%
+\label{fig:NCBI}%
+\end{figure}
+
+The focus of this section is the SARS-Cov-2 virus. This virus has nearly 9 million entries in the database. The NCBI Virus portal provides many download options. \\
+For this paper with the goal of analyzing stem distance differences for early Wuhan strains from 2024 strains and SARS-like bat coronaviruses from 2024 strains, 59 unique sequences from the Wuhan, China region, 54 unique Bat SARS coronavirus sequences, and 240 SARS-Cov-2 unique sequences collected in 2024 were selected. The Wuhan and Bat SARS sequences were not randomly selected from the database, but the 240 sequences from 2024 were. This will provide 80 sample trees for analysis when 40 of 59 and 40 of 54 sequences are randomly selected from Wuhan and bat sequences respectively. \\
+These sequences were combined in the same .fasta file and opened in the Molecular Evolutionary Genetics Analysis (MEGA) software \cite{Tamura_2021}. The MEGA software aligns the viral sequences before further analysis using either the MUSCLE \cite{Edgar_2004} or ClustalW \cite{Thompson_1994} algorithms (this process can take significant time; use a strong computer). The NCBI recognized reference sequence for SARS-Cov-2 was first with Wuhan sequences followed by bat sequences with 2024 sequences last. By putting all sequences in the same file with the reference sequence first, the alignment is given for all sequences.
+
+\begin{figure}[h]
+\begin{center}
+\includegraphics[scale=0.33]{alignment.png}
+\end{center}
+\caption{Alignment Output from MEGA}%
+\label{fig:Alignment}%
+\end{figure}
+
+This shows the alignment of RNA sequences where sequences with different letters (color corresponds to letter) indicate a mutation at that spot. For the RNA sequence data, see the github link in Appendix A. There are two files one containing MEGA-aligned RNA sequences extracted from NCBI in the file format .mas, and one Excel file including distances between aligned RNA sequences.
+\subsection{Distance Calculations}
+With the sequences aligned, distances between sequences can be calculated. The default distance calculation in MEGA is p-distance. This gives the proportion of differences between two sequences (pairwise). Each sequence is approximately 29,000 letters long. If two viruses differed at 1,000 positions over 29,000 positions, the p-distance would be 1,000/29,000 or approximately 0.0345 (3.45\%). Two identical sequences would, by definition of any distance, have a p-distance of 0. Sequences that are more alike will have a smaller p-distance. MEGA generated a giant distance matrix ($353 \times 353$) for all pairwise distances. This distance matrix was exported to an Excel file for use in R.
+\subsection{Sample Creation}
+In R, the 80 samples of size 4 were created by randomly selecting 40 Wuhan virus sequences and 40 bat virus sequences using the \emph{sample} function in R. Then, 3 virus sequences from 2024 were included with each of the 80 sampled virus sequences. 80 small distance matrices ($4 \times 4$) were built.
+
+Each sample of size 4 could be clustered with agglomerative hierarchical clustering using single linkage. This gave a sample phylogenetic tree of the sequences. Further analyses could investigate the mean tree shape and include additional points of interest such as specific named variants or countries.
+
+We give some examples of dendrograms built from the samples in \ref{fig:bat_sars} and \ref{fig:wuh_ref}. 
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[scale=0.6]{bat_sars_dendro.png}
+\end{center}
+\caption{Stem Distance for Bat SARS}%
+\label{fig:bat_sars}%
+\end{figure}
+
+\begin{figure}[H]
+\begin{center}
+\includegraphics[scale=0.6]{ref_sars_dendro.png}
+\end{center}
+\caption{Stem Distance for Wuhan Sequence}%
+\label{fig:wuh_ref}%
+\end{figure}
+
+The $x$-axis is informative here as the p-distance between the Wuhan sequence and the nearest SARS-Cov-2 sequence is only a little over 0.004 while the distance between the bat SARS and the nearest 2024 SARS-Cov-2 sequence is nearly 0.2, almost 50 times as large.
+
+\section{Analysis}
+The analysis focused on the ``stem" distance where the Wuhan and bat-SARS is considered the ancestor, also called the ``root," and the 2024 sequences are the descendants. The ``stem" distance is the distance between the ancestor and the closest descendant. The stem distance was recorded for each of the 80 samples and averaged to find the mean. The mean of the Wuhan samples was then compared with the mean of the bat-SARS samples. The standard deviations of the sampled stem distances were also calculated.\\
+
+\begin{table}[h]
+    \centering
+    \caption{Stem Comparison}
+    \begin{tabular}{|c|c|c|}
+   \hline Measure  & Wuhan Reference & bat-SARS \\
+    \hline Mean & 0.00432 & 0.198 \\
+    \hline Std. Dev. & 0.000313 & 0.0300 \\
+    \hline
+\end{tabular}
+    \label{tab:Stem_comp}
+\end{table}
+
+A t-statistic assuming unequal variance was created using the sample means.
+\begin{equation*}
+    t=\frac{\bar{x}_{Wuhan}-\bar{x}_{bat}}{\sqrt{\frac{s_{Wuhan}^2}{n}+\frac{s_{bat}^2}{n}}}
+\end{equation*}
+This gave a value of $t=40.9392$ which shows a clear significant difference between the mean stem distances. Additionally, 95\% bootstrap percentile confidence intervals were constructed using 999 resamples of size 40 for the mean stem distance for the Wuhan reference sequence and the mean stem distance for the bat-SARS viruses. A 95\% bootstrap percentile confidence interval was also found for the difference of means. These intervals continue to emphasize the difference between the two means.
+
+\begin{table}[h]
+    \centering
+    \caption{Bootstrap Means}
+    \begin{tabular}{|c|c|c|}
+   \hline Measure  & Lower Endpoint & Upper Endpoint \\
+    \hline Wuhan Reference Mean & 0.0042 & 0.0044 \\
+    \hline Bat-SARS Mean & 0.1884 & 0.2061 \\
+    \hline Diff of Means & 0.1838 & 0.2015 \\
+    \hline
+\end{tabular}
+    \label{tab:Covstem_Boot}
+\end{table}
+
+The sample size and independence of each sample improves on the analysis done by Moore, Patrangenaru, and Dixon in January 2021 \cite{Moore_Dixon_Patr:2021} \cite{Moore_2021}.
+
+\section{Conclusions\label{s:5}}
+The bat-SARS virus sequence is so significantly distinct from the SARS-Cov-2 virus that belief would have to be suspended to believe it is a natural ancestor. Recent work in several studies by \cite{JENKINS_2002} \cite{Longdon_2014} \cite{Longdon_2018} estimate RNA evolution at $1\times 10^{-3}$ substitutions/site/year. This would give a p-distance of 0.1 every 100 years. The bat-SARS being a p-distance over 0.18 from SARS-Cov-2 gives an estimate of 180 years of evolution in a much shorter time-frame. While not impossible, it would certainly stretch beyond reasonable belief for natural evolution. Letting the SARS-Cov-2 virus be 30,000 sites, this would equate to 30 substitutions per year.
+
+Up-front honesty about the situation by governments and mainstream media could have helped unify society around working together during the pandemic. Instead, the censoring of scientific work trying to investigate virus origins polarized groups of individuals. With the new gene editing technologies available, humans may see historic advances in the fight against disease, but as with any technology, care must be taken to ensure that it is used carefully and beneficially. Genetics research will play an important part of the future, but transparency and honest accounts are essential for proper cooperative efforts to advance society.
+
+This analysis demonstrates the possibility of analyzing stem distances in a variety of settings. While it was done with one particular RNA virus in mind, other ancestral studies may model this comparison of means. 
